@@ -1,1856 +1,472 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第九单元《溶液》综合提纲（人教版2024 · 原创精编）</title>
-<style>
-:root {
-  --bg: #f7f1e6;
-  --card: #fffdf9;
-  --ink: #2f241b;
-  --ink-soft: #5c4632;
-  --amber: #a8641c;
-  --amber-dark: #8a4f14;
-  --amber-soft: #f8ead2;
-  --leather: #7a4a2b;
-  --line: #e5d6bc;
-  --red: #a0241a;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: auto; }
-.topic-section, .card, .q-card { scroll-margin-top: 80px; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
-  font-size: 16px;
-  line-height: 1.75;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-.container { max-width: 1120px; margin: 0 auto; padding: 18px 24px 60px; }
-sub, sup { font-size: 0.72em; line-height: 0; }
-mark { background: #fff0b3; color: #2f241b; padding: 0 3px; border-radius: 3px; font-weight: 600; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>初中化学系列知识 · 互动课件与提纲合集</title>
+  <style>
+    :root {
+      --bg: #f7f1e6;
+      --bg-accent: #efe5d3;
+      --card: #fffdf9;
+      --card-hover: #ffffff;
+      --primary: #a8641c;
+      --primary-soft: rgba(168, 100, 28, 0.12);
+      --secondary: #7a4a2b;
+      --text: #2d221b;
+      --muted: #6e5a4b;
+      --border: #e3d5c0;
+      --shadow: 0 10px 28px rgba(122, 74, 43, 0.08);
+      --shadow-hover: 0 16px 36px rgba(122, 74, 43, 0.14);
+      --radius: 18px;
+    }
 
-/* Toolbar (screen only) */
-.toolbar {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(247, 241, 230, 0.96);
-  backdrop-filter: blur(6px);
-  border-bottom: 1.5px solid #dcc8a8;
-  padding: 10px 16px;
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
-  box-shadow: 0 2px 8px rgba(122, 74, 43, 0.08);
-}
-.toolbar button, .toolbar a.btn-link {
-  background: #fffdf9; color: var(--leather);
-  border: 1.5px solid #c99b62; border-radius: 20px;
-  padding: 6px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
-  text-decoration: none; transition: background .15s;
-}
-.toolbar button:hover, .toolbar a.btn-link:hover { background: #f8ead2; }
-.toolbar .sep { color: #c8b393; }
+    * {
+      box-sizing: border-box;
+    }
 
-/* Hero */
-.hero {
-  background: linear-gradient(135deg, #fbf0db 0%, #fdf8ee 65%, #f7efe0 100%);
-  border: 2px solid #d9b382; border-left: 10px solid var(--amber);
-  border-radius: 16px; padding: 28px 32px; margin: 12px 0 22px;
-}
-.hero h1 { margin: 0 0 8px; font-size: 32px; color: var(--leather); letter-spacing: 1px; }
-.hero .subtitle { font-size: 17px; color: var(--amber-dark); font-weight: 700; margin: 4px 0 12px; }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.hero-meta span { background: #fffdf9; border: 1px solid #e0c79e; color: #6b431f; border-radius: 6px; padding: 3px 10px; font-size: 13.5px; }
-.legend-line { margin-top: 12px; font-size: 14px; color: var(--ink-soft); }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(168, 100, 28, 0.10), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(122, 74, 43, 0.09), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
 
-/* TOC */
-.toc { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 22px; margin-bottom: 24px; }
-.toc h3 { margin: 0 0 8px; color: var(--leather); font-size: 17px; }
-.toc-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.toc-links a { color: var(--amber-dark); text-decoration: none; background: #faf3e6; border: 1px solid #ead7b8; border-radius: 6px; padding: 4px 10px; font-size: 14px; font-weight: 600; }
-.toc-links a:hover { background: #f5e4c6; }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
 
-/* Badges */
-.badge { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 5px; padding: 1px 8px; margin-left: 5px; vertical-align: middle; line-height: 1.6; }
-.b-key { background: #fff1cc; color: #8a4b00; border: 1px solid #e5b955; }
-.b-hard { background: #f8e4d6; color: #934117; border: 1px solid #df9c72; }
-.b-err { background: #fbe5e1; color: var(--red); border: 1px solid #e69d95; }
+    header.hero {
+      background: linear-gradient(135deg, #fffdf8 0%, #f5ead8 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
 
-/* Cards & Banners */
-.card {
-  background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
-  padding: 18px 24px; margin-bottom: 18px;
-  box-shadow: 0 2px 6px rgba(122, 74, 43, 0.04);
-}
-.card h3 { margin: 0 0 12px; font-size: 20px; color: var(--leather); border-bottom: 2px dashed #ead7b8; padding-bottom: 8px; }
-.card h4 { margin: 14px 0 6px; font-size: 17px; color: var(--amber-dark); }
-.topic-section { margin-top: 34px; }
-.topic-banner {
-  display: flex; align-items: center; gap: 18px;
-  background: #f7e9d0; border: 2px solid #cfa26b; border-left: 8px solid var(--leather);
-  border-radius: 14px; padding: 18px 24px; margin-bottom: 18px;
-}
-.topic-num { background: #fffdf9; color: var(--leather); border: 2px solid var(--amber); font-weight: 800; font-size: 17px; padding: 10px 16px; border-radius: 10px; white-space: nowrap; text-align: center; }
-.topic-banner h2 { margin: 0; font-size: 26px; color: #5c360f; }
-.topic-banner .sub { margin: 4px 0 0; font-size: 14px; color: #6b4a2a; }
+    header.hero::after {
+      content: "⚗️";
+      position: absolute;
+      right: 28px;
+      top: 18px;
+      font-size: 68px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
 
-ul.kp-list > li { margin-bottom: 10px; }
-ul li, ol li { margin-bottom: 5px; }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
 
-/* Tables */
-table { width: 100%; border-collapse: collapse; margin: 12px 0; background: #fffdf9; font-size: 15px; }
-th, td { border: 1px solid #decaa8; padding: 8px 11px; text-align: left; vertical-align: top; }
-th { background: #f5e7cc; color: #5c360f; font-weight: 700; }
-tr:nth-child(even) td { background: #fcF8f0; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(168, 100, 28, 0.22);
+    }
 
-/* Boxes */
-.warn-box { background: #fdf0ec; border-left: 5px solid #c4493a; border-radius: 8px; padding: 11px 16px; margin: 12px 0; color: #3d221d; font-size: 15px; }
-.tip-box { background: #f5f3e6; border-left: 5px solid #7d8a3a; border-radius: 8px; padding: 11px 16px; margin: 12px 0; font-size: 15px; }
-.formula { background: #f8efdd; padding: 1px 7px; border-radius: 4px; font-weight: 700; color: #5c360f; white-space: nowrap; }
-.formula-big { background: #faf2e1; border: 1px solid #e6cfa4; border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-weight: 700; color: #5c360f; font-size: 17px; text-align: center; }
-.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 4px; line-height: 1.25; }
-.frac .num { border-bottom: 1.5px solid currentColor; padding: 0 5px 1px; }
-.frac .den { padding: 1px 5px 0; }
-.note-line { font-size: 14px; color: var(--ink-soft); background: #faf5ea; border-radius: 6px; padding: 7px 12px; }
+    .badge.secondary {
+      background: rgba(122, 74, 43, 0.09);
+      color: var(--secondary);
+      border-color: rgba(122, 74, 43, 0.2);
+    }
 
-/* Mnemonic cards */
-.mnemonic-card { background: #f3f0e4; border: 2px solid #cfd8b8; border-radius: 12px; padding: 18px 22px; margin: 18px 0; }
-.mnemonic-card h3 { margin: 0 0 12px; color: #4d5c2c; font-size: 20px; }
-.chant > div { font-size: 17px; margin: 12px 0 3px; color: #33401f; }
-.chant .tag { display: inline-block; background: #e5ecd4; color: #4d5c2c; border-radius: 5px; font-size: 12.5px; font-weight: 700; padding: 1px 8px; margin-right: 8px; }
-.chant p { margin: 0 0 8px 62px; font-size: 14.5px; color: #4b4436; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 38px);
+      color: var(--secondary);
+      letter-spacing: 0.5px;
+    }
 
-/* Flow diagrams */
-.flow-box { background: #fbf7ee; border: 1px solid #e5d4b6; border-radius: 10px; padding: 14px; margin: 12px 0; }
-.flow-title { font-weight: 700; color: var(--leather); text-align: center; margin-bottom: 10px; }
-.flow-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
-.flow-node { background: #fffdf9; border: 2px solid #b89a6e; border-radius: 9px; padding: 10px 16px; font-weight: 700; text-align: center; }
-.flow-node.highlight { background: #f8ead2; border-color: var(--amber); }
-.flow-arrow { text-align: center; font-size: 22px; color: var(--amber-dark); font-weight: 700; line-height: 1.3; }
-.arr-lbl { font-size: 13px; color: #5c360f; font-weight: 600; }
-.flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 14px 0; }
-.step-card { background: #fbf3e3; border: 1.5px solid #dfc08e; border-top: 4px solid var(--amber); border-radius: 9px; padding: 10px 12px; font-size: 14px; line-height: 1.6; }
-.step-card b { color: var(--leather); font-size: 15.5px; }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 680px;
+    }
 
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin: 10px 0; }
-.sub-card { background: #fbf7ef; border: 1px solid #e6d6ba; border-radius: 10px; padding: 12px 16px; }
-.sub-card h4 { margin-top: 0; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 28px 0 22px;
+    }
 
-.judge-list { list-style: none; padding-left: 0; }
-.judge-list li { background: #fcfaf4; border: 1px solid #eadcc4; border-radius: 7px; padding: 6px 12px; margin-bottom: 6px; font-size: 15px; }
-.judge-list li > b { color: var(--red); font-size: 17px; margin-right: 6px; }
-.judge-ans { color: #4d5c2c; }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-/* MCQ */
-.fig-shared { background: #fffdf9; border: 2px solid #d6bd94; border-radius: 12px; padding: 14px 18px; margin: 12px 0 16px; text-align: center; }
-.fig-shared .cap { font-weight: 700; color: var(--leather); margin-bottom: 6px; font-size: 15.5px; }
-.group-title { font-size: 21px; color: var(--leather); background: #f4e6cb; border-left: 6px solid var(--amber); border-radius: 8px; padding: 9px 14px; margin: 24px 0 14px; }
-.q-card { background: var(--card); border: 1.5px solid var(--line); border-radius: 11px; padding: 15px 20px; margin-bottom: 14px; }
-.q-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 6px; }
-.q-stem { font-weight: 700; font-size: 16.5px; margin: 2px 0 10px; flex: 1; min-width: 250px; }
-.q-tags { font-size: 12px; color: #7a5836; background: #f8f0e0; border-radius: 5px; padding: 2px 8px; white-space: nowrap; }
-.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
-.q-opt { font-size: 15.5px; }
-.opt-letter { font-weight: 700; color: var(--leather); margin-right: 6px; }
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--secondary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-.ans-card { background: var(--card); border-left: 4px solid var(--amber); border-radius: 8px; padding: 10px 15px; margin-bottom: 9px; }
-.ans-card b.a-letter { color: #8a4b00; font-size: 17px; }
-.ans-meta { font-size: 12.5px; color: #7a5836; margin-left: 8px; }
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
 
-@media screen {
-  body.screen-hide-ans .answer-area { display: none !important; }
-}
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fffdf9;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(168, 100, 28, 0.25);
+    }
 
-/* Print */
-@page { size: A4; margin: 12mm 11mm; }
-@media print {
-  body { font-size: 12pt; background: #ffffff; }
-  .no-print { display: none !important; }
-  .container { max-width: 100%; padding: 0; }
-  .hero { padding: 16px 20px; border-radius: 8px; }
-  .hero h1 { font-size: 22pt; }
-  .topic-banner { page-break-after: avoid; break-after: avoid; }
-  .card h3, h4 { page-break-after: avoid; break-after: avoid; }
-  .card { box-shadow: none; border-color: #cbb38d; page-break-inside: auto; }
-  table, .mnemonic-card, .flow-steps, .sub-card, .warn-box, .tip-box { page-break-inside: avoid; break-inside: avoid; }
-  tr { page-break-inside: avoid; }
-  .q-card { page-break-inside: avoid; break-inside: avoid; }
-  .keep-group { page-break-inside: avoid; break-inside: avoid; }
-  .ans-card { page-break-inside: avoid; break-inside: avoid; }
-  .page-break { page-break-before: always; break-before: page; }
-  body:not([data-print-mode="student"]) .answer-area { display: block !important; }
-  body[data-print-mode="student"] .answer-area { display: none !important; }
-  a { text-decoration: none; color: var(--ink); }
-}
-@media (max-width: 760px) {
-  .grid-2, .q-opts { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 24px; }
-  .topic-banner { flex-direction: column; align-items: flex-start; gap: 10px; }
-}
-</style>
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(168, 100, 28, 0.14);
+    }
+
+    .search-box::before {
+      content: "🔍";
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: rgba(168, 100, 28, 0.45);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f8ecda, #efe0c6);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .card-category {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      line-height: 1.4;
+      color: var(--secondary);
+    }
+
+    .card-desc {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-primary {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fffdf9;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #8f5315;
+    }
+
+    .btn-ghost {
+      text-decoration: none;
+      color: var(--secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 12px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      header.hero {
+        padding: 26px 20px;
+      }
+      .container {
+        padding: 24px 14px 48px;
+      }
+    }
+  </style>
 </head>
 <body>
-<nav class="toolbar no-print">
-  <a class="btn-link" href="#top">返回顶部</a>
-  <span class="sep">｜</span>
-  <button type="button" id="btnToggleAns" onclick="toggleScreenAnswers()">屏幕隐藏答案解析</button>
-  <button type="button" onclick="printDoc('student')" style="border-color:#a8641c;background:#fff5df;">打印学生版（无答案）</button>
-  <button type="button" onclick="printDoc('teacher')" style="border-color:#7a4a2b;background:#f8ead2;">打印教师版（含答案）</button>
-  <span class="sep">｜</span>
-  <a class="btn-link" href="#sec-mindmap">思维导图</a>
-  <a class="btn-link" href="#sec-91">课题1</a>
-  <a class="btn-link" href="#sec-92">课题2</a>
-  <a class="btn-link" href="#sec-93">课题3</a>
-  <a class="btn-link" href="#sec-zhenghe">整理提升</a>
-  <a class="btn-link" href="#sec-exp">实验活动</a>
-  <a class="btn-link" href="#sec-mcq">选择题</a>
-  <a class="btn-link" href="#sec-ans">答案解析</a>
-</nav>
-
-<div class="container" id="top">
-  <header class="hero">
-    <h1>第九单元《溶液》综合复习提纲（原创精编）</h1>
-    <div class="subtitle">人教版（2024）化学九年级下册 · 完整考点 ＋ 重难点圈划 ＋ 记忆口诀 ＋ 思维导图 ＋ 30 道原创选择题</div>
-    <p style="margin:6px 0;">严格按 2024 新教材目录顺序组织：<b>课题1 溶液及其应用 → 课题2 溶解度 → 课题3 溶质的质量分数 → 整理与提升 → 实验活动6 一定溶质质量分数的氯化钠溶液的配制 → 实验活动7 粗盐中难溶性杂质的去除</b>，并融合「跨学科实践活动8 海洋资源的综合利用与制盐」考点。</p>
-    <div class="hero-meta">
-      <span>编写依据：学科网 8 份精选清单/手册/思维导图资料 ＋ 本课题已下载试题考点体系</span>
-      <span>适用：教师备课讲义 / 单元复习学案 / 早读背诵手册</span>
-      <span>打印：A4 自动分页，支持学生版（去答案）与教师版</span>
-    </div>
-    <div class="legend-line">
-      标注图例：<span class="badge b-key">★ 重点</span> 必须掌握的核心考点与公式 &nbsp;
-      <span class="badge b-hard">◆ 难点</span> 理解易绕弯、需重点突破的思维难点 &nbsp;
-      <span class="badge b-err">⚠ 易错</span> 考试高频陷阱与易混辨析；<mark>黄色荧光底纹</mark> 为必背关键词句。
-    </div>
-  </header>
-
-  <div class="toc">
-    <h3>目录导航（点击跳转）</h3>
-    <div class="toc-links">
-      <a href="#sec-mindmap">全单元总览思维导图与重难点总览</a>
-      <a href="#sec-91">课题1 溶液及其应用</a>
-      <a href="#sec-92">课题2 溶解度</a>
-      <a href="#sec-93">课题3 溶质的质量分数</a>
-      <a href="#sec-zhenghe">整理与提升（易错扫雷）</a>
-      <a href="#sec-exp">实验活动6·7 与跨学科实践8</a>
-      <a href="#sec-mcq">30 道选择题（按课题顺序）</a>
-      <a href="#sec-ans">答案速查与逐题解析</a>
-    </div>
-  </div>
-
-  <section id="sec-mindmap" class="topic-section" style="margin-top:0;">
-    <div class="card">
-      <h3>一、全单元总览思维导图（先建框架，再填细节）</h3>
-      <svg viewBox="0 0 1040 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第九单元溶液总览思维导图" style="width:100%;height:auto;display:block;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
-<rect x="0" y="0" width="1040" height="664" rx="14" fill="#fbf6ec" stroke="#e6d6ba"/>
-<path d="M442,96.5 C477.0,96.5 477.0,44.0 512,44.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="30" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="30" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="49" font-size="15.5" fill="#2f241b">概念特征：均一、稳定的混合物</text>
-<path d="M442,96.5 C477.0,96.5 477.0,79.0 512,79.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="65" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="65" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="84" font-size="15.5" fill="#2f241b">组成判断：溶质＋溶剂（水常为溶剂）</text>
-<path d="M442,96.5 C477.0,96.5 477.0,114.0 512,114.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="100" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="100" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="119" font-size="15.5" fill="#2f241b">溶解性、热效应与乳化辨析</text>
-<path d="M442,96.5 C477.0,96.5 477.0,149.0 512,149.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="135" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="135" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="154" font-size="15.5" fill="#2f241b">应用：加快反应、医疗与农业营养液</text>
-<rect x="228" y="76.5" width="214" height="40" rx="9" fill="#f8ead2" stroke="#a8641c" stroke-width="1.6"/>
-<text x="240" y="93.5" font-size="15" font-weight="700" fill="#5c360f">课题1</text>
-<text x="240" y="110.5" font-size="15" font-weight="700" fill="#5c360f">溶液及其应用</text>
-<path d="M442,253.5 C477.0,253.5 477.0,201.0 512,201.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="187" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="187" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="206" font-size="15.5" fill="#2f241b">饱和与不饱和：判断、转化、浓稀关系</text>
-<path d="M442,253.5 C477.0,253.5 477.0,236.0 512,236.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="222" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="222" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="241" font-size="15.5" fill="#2f241b">固体溶解度：四要素与20℃溶解性分级</text>
-<path d="M442,253.5 C477.0,253.5 477.0,271.0 512,271.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="257" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="257" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="276" font-size="15.5" fill="#2f241b">曲线三型：陡升KNO₃·缓升NaCl·下降Ca(OH)₂</text>
-<path d="M442,253.5 C477.0,253.5 477.0,306.0 512,306.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="292" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="292" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="311" font-size="15.5" fill="#2f241b">曲线应用：结晶提纯与气体溶解度</text>
-<rect x="228" y="233.5" width="214" height="40" rx="9" fill="#eef2e4" stroke="#5b6e3a" stroke-width="1.6"/>
-<text x="240" y="250.5" font-size="15" font-weight="700" fill="#5c360f">课题2</text>
-<text x="240" y="267.5" font-size="15" font-weight="700" fill="#5c360f">溶解度</text>
-<path d="M442,410.5 C477.0,410.5 477.0,358.0 512,358.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="344" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="344" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="363" font-size="15.5" fill="#2f241b">公式：ω＝m溶质/m溶液×100%</text>
-<path d="M442,410.5 C477.0,410.5 477.0,393.0 512,393.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="379" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="379" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="398" font-size="15.5" fill="#2f241b">与溶解度换算：ω饱＝S/(100+S)</text>
-<path d="M442,410.5 C477.0,410.5 477.0,428.0 512,428.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="414" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="414" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="433" font-size="15.5" fill="#2f241b">稀释浓缩计算与方程式综合计算</text>
-<path d="M442,410.5 C477.0,410.5 477.0,463.0 512,463.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="449" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="449" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="468" font-size="15.5" fill="#2f241b">用固体或浓溶液配制溶液的方法</text>
-<rect x="228" y="390.5" width="214" height="40" rx="9" fill="#e7eff4" stroke="#3c5a6e" stroke-width="1.6"/>
-<text x="240" y="407.5" font-size="15" font-weight="700" fill="#5c360f">课题3</text>
-<text x="240" y="424.5" font-size="15" font-weight="700" fill="#5c360f">溶质的质量分数</text>
-<path d="M442,567.5 C477.0,567.5 477.0,515.0 512,515.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="501" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="501" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="520" font-size="15.5" fill="#2f241b">实验6配制：算称量溶装＋误差分析</text>
-<path d="M442,567.5 C477.0,567.5 477.0,550.0 512,550.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="536" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="536" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="555" font-size="15.5" fill="#2f241b">实验7粗盐提纯：溶滤蒸算产率</text>
-<path d="M442,567.5 C477.0,567.5 477.0,585.0 512,585.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="571" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="571" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="590" font-size="15.5" fill="#2f241b">跨学科实践8：海水晒盐与母液</text>
-<path d="M442,567.5 C477.0,567.5 477.0,620.0 512,620.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="606" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="606" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="625" font-size="15.5" fill="#2f241b">易错清单与重难点综合突破</text>
-<rect x="228" y="547.5" width="214" height="40" rx="9" fill="#faeae5" stroke="#b23b2e" stroke-width="1.6"/>
-<text x="240" y="572.5" font-size="15.5" font-weight="700" fill="#5c360f">实验与整理提升</text>
-<path d="M170,332.0 C199.0,332.0 199.0,96.5 228,96.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,332.0 C199.0,332.0 199.0,253.5 228,253.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,332.0 C199.0,332.0 199.0,410.5 228,410.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,332.0 C199.0,332.0 199.0,567.5 228,567.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<rect x="18" y="293.0" width="152" height="78" rx="12" fill="#f3ddba" stroke="#7a4a2b" stroke-width="2.2"/>
-<text x="94.0" y="325.0" text-anchor="middle" font-size="19" font-weight="700" fill="#5c360f">第九单元 溶液</text>
-<text x="94.0" y="351.0" text-anchor="middle" font-size="16" font-weight="700" fill="#7a4a2b">人教版2024</text>
-</svg>
-    </div>
-    <div class="card">
-      <h3>二、全单元重难点与易错点总览（圈划速查表）</h3>
-      <table>
-        <thead><tr><th>教材模块</th><th>★ 核心重点</th><th>◆ 核心难点</th><th>⚠ 高频易错点</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>课题1 溶液及其应用</b></td>
-            <td>溶液定义与三特征；溶质溶剂判断；溶解热效应三类物质；溶液应用</td>
-            <td>发生反应后溶液中溶质的确定（过量分析）；溶解速率与溶解能力区分</td>
-            <td>溶液无色、均一液体即溶液；乳化当溶解；CaO 放热当成溶解放热、溶质当 CaO</td></tr>
-          <tr>
-            <td><b>课题2 溶解度</b></td>
-            <td>饱和概念与判断；饱和与不饱和转化；固体溶解度四要素；曲线三型与结晶选择；气体溶解度</td>
-            <td>曲线交点/区域/移动的含义；降温结晶与蒸发结晶提纯流程；析出晶体多少比较</td>
-            <td>100 g 当成溶液；熟石灰转化方向记反；未给等质量比析出晶体；母液当不饱和</td></tr>
-          <tr>
-            <td><b>课题3 溶质的质量分数</b></td>
-            <td>ω 公式及变形；稀释计算（溶质守恒）；溶质质量与溶剂质量计算</td>
-            <td>S 与 ω 的区别换算；与化学方程式结合求反应后溶液质量</td>
-            <td>分母用溶剂质量；36 g 溶解度直接当 36%；体积相加减；把溶液总质量代入方程式</td></tr>
-          <tr>
-            <td><b>实验活动6·7</b></td>
-            <td>固体配液五步与仪器；粗盐提纯流程、过滤要点与玻璃棒作用</td>
-            <td>配制误差与稀释误差的系统辨析；粗盐产率的计算与偏差归因</td>
-            <td>仰视俯视颠倒；配好洒出说浓度变；产率分母错用 5.0 g 粗盐总重；以为滤掉可溶杂质</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  
-<section class="topic-section" id="sec-91">
-  <div class="topic-banner">
-    <div class="topic-num">课题 1</div>
-    <div>
-      <h2>课题1 溶液及其应用</h2>
-      <p class="sub">2024 教材正式课题名 · 建议课时：第1课时（溶液的形成、组成与溶解性）＋ 第2课时（热效应、乳化与溶液的应用，不同教参略有合并）</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>本课题思维导图（知识结构梳理）</h3>
-    <svg viewBox="0 0 1040 821" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="课题1 溶液及其应用思维导图" style="width:100%;height:auto;display:block;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
-<rect x="0" y="0" width="1040" height="821" rx="14" fill="#fbf6ec" stroke="#e6d6ba"/>
-<path d="M442,96.5 C477.0,96.5 477.0,44.0 512,44.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="30" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="30" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="49" font-size="15.5" fill="#2f241b">定义：均一、稳定的混合物</text>
-<path d="M442,96.5 C477.0,96.5 477.0,79.0 512,79.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="65" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="65" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="84" font-size="15.5" fill="#2f241b">均一性：各部分浓度、密度、性质相同</text>
-<path d="M442,96.5 C477.0,96.5 477.0,114.0 512,114.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="100" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="100" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="119" font-size="15.5" fill="#2f241b">稳定性：条件不变，久置不分层不析出</text>
-<path d="M442,96.5 C477.0,96.5 477.0,149.0 512,149.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="135" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="135" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="154" font-size="15.5" fill="#2f241b">透明≠无色：蓝CuSO₄、浅绿FeSO₄、紫红KMnO₄</text>
-<rect x="228" y="76.5" width="214" height="40" rx="9" fill="#f8ead2" stroke="#a8641c" stroke-width="1.6"/>
-<text x="240" y="101.5" font-size="15.5" font-weight="700" fill="#5c360f">溶液与特征</text>
-<path d="M442,271.0 C477.0,271.0 477.0,201.0 512,201.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="187" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="187" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="206" font-size="15.5" fill="#2f241b">溶质（可固/液/气）＋溶剂（一种）</text>
-<path d="M442,271.0 C477.0,271.0 477.0,236.0 512,236.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="222" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="222" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="241" font-size="15.5" fill="#2f241b">质量可加：m液＝m质＋m剂（体积不可加）</text>
-<path d="M442,271.0 C477.0,271.0 477.0,271.0 512,271.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="257" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="257" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="276" font-size="15.5" fill="#2f241b">有水水为溶剂；无水液液量多者作溶剂</text>
-<path d="M442,271.0 C477.0,271.0 477.0,306.0 512,306.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="292" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="292" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="311" font-size="15.5" fill="#2f241b">固气入液体，液体为溶剂（碘酒、盐酸）</text>
-<path d="M442,271.0 C477.0,271.0 477.0,341.0 512,341.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="327" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="327" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="346" font-size="15.5" fill="#2f241b">反应后看生成：CaO→Ca(OH)₂；Zn看酸量</text>
-<rect x="228" y="251.0" width="214" height="40" rx="9" fill="#f5e8da" stroke="#7a4a2b" stroke-width="1.6"/>
-<text x="240" y="276.0" font-size="15.5" font-weight="700" fill="#5c360f">组成与判断</text>
-<path d="M442,445.5 C477.0,445.5 477.0,393.0 512,393.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="379" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="379" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="398" font-size="15.5" fill="#2f241b">溶解性：内因溶质溶剂性质，外因温度</text>
-<path d="M442,445.5 C477.0,445.5 477.0,428.0 512,428.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="414" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="414" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="433" font-size="15.5" fill="#2f241b">溶解速率：还受搅拌、温度、颗粒大小影响</text>
-<path d="M442,445.5 C477.0,445.5 477.0,463.0 512,463.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="449" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="449" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="468" font-size="15.5" fill="#2f241b">悬浊液（固粒）／乳浊液（液滴）不均一不稳</text>
-<path d="M442,445.5 C477.0,445.5 477.0,498.0 512,498.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="484" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="484" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="503" font-size="15.5" fill="#2f241b">乳化≠溶解：洗涤剂乳化、汽油溶解</text>
-<rect x="228" y="425.5" width="214" height="40" rx="9" fill="#eef2e4" stroke="#5b6e3a" stroke-width="1.6"/>
-<text x="240" y="450.5" font-size="15.5" font-weight="700" fill="#5c360f">溶解性与浊液</text>
-<path d="M442,602.5 C477.0,602.5 477.0,550.0 512,550.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="536" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="536" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="555" font-size="15.5" fill="#2f241b">吸热：NH₄NO₃（硝酸铵）温度降低</text>
-<path d="M442,602.5 C477.0,602.5 477.0,585.0 512,585.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="571" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="571" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="590" font-size="15.5" fill="#2f241b">放热：NaOH固体、浓硫酸温度升高</text>
-<path d="M442,602.5 C477.0,602.5 477.0,620.0 512,620.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="606" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="606" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="625" font-size="15.5" fill="#2f241b">不明显：NaCl、蔗糖</text>
-<path d="M442,602.5 C477.0,602.5 477.0,655.0 512,655.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="641" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="641" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="660" font-size="15.5" fill="#2f241b">CaO放热是化学反应CaO+H₂O=Ca(OH)₂</text>
-<rect x="228" y="582.5" width="214" height="40" rx="9" fill="#faeae5" stroke="#b23b2e" stroke-width="1.6"/>
-<text x="240" y="607.5" font-size="15.5" font-weight="700" fill="#5c360f">溶解热效应</text>
-<path d="M442,742.0 C477.0,742.0 477.0,707.0 512,707.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="693" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="693" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="712" font-size="15.5" fill="#2f241b">接触充分→溶液中反应通常更快</text>
-<path d="M442,742.0 C477.0,742.0 477.0,742.0 512,742.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="728" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="728" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="747" font-size="15.5" fill="#2f241b">医疗：0.9%生理盐水、葡萄糖注射液</text>
-<path d="M442,742.0 C477.0,742.0 477.0,777.0 512,777.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="763" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="763" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="782" font-size="15.5" fill="#2f241b">农业：无土栽培营养液；体液也是溶液</text>
-<rect x="228" y="722.0" width="214" height="40" rx="9" fill="#e7eff4" stroke="#3c5a6e" stroke-width="1.6"/>
-<text x="240" y="747.0" font-size="15.5" font-weight="700" fill="#5c360f">溶液的应用</text>
-<path d="M170,419.25 C199.0,419.25 199.0,96.5 228,96.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,419.25 C199.0,419.25 199.0,271.0 228,271.0" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,419.25 C199.0,419.25 199.0,445.5 228,445.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,419.25 C199.0,419.25 199.0,602.5 228,602.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,419.25 C199.0,419.25 199.0,742.0 228,742.0" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<rect x="18" y="380.25" width="152" height="78" rx="12" fill="#f3ddba" stroke="#7a4a2b" stroke-width="2.2"/>
-<text x="94.0" y="412.25" text-anchor="middle" font-size="19" font-weight="700" fill="#5c360f">课题1</text>
-<text x="94.0" y="438.25" text-anchor="middle" font-size="16" font-weight="700" fill="#7a4a2b">溶液及其应用</text>
-</svg>
-  </div>
-
-  <div class="card">
-    <h3>考点 1-1　溶液的概念、特征与组成 <span class="badge b-key">★ 重点</span></h3>
-    <ul class="kp-list">
-      <li><strong>定义</strong>：一种或几种物质分散到另一种物质里，形成的<mark>均一、稳定的混合物</mark>叫做溶液。</li>
-      <li><strong>三大特征（缺一不可）</strong>：
-        <b>① 均一性</b>——溶液各部分的组成和性质完全相同（浓度、密度、颜色、酸碱性等均相同）；
-        <b>② 稳定性</b>——只要外界条件（温度、压强等）不改变，溶质不会自行从溶剂中分离出来（久置不分层、不沉淀）；
-        <b>③ 混合物</b>——溶液一定由两种或两种以上物质组成。</li>
-      <li><strong>组成</strong>：<span class="formula">溶液由溶质和溶剂组成</span>。被溶解的物质叫作<b>溶质</b>；能溶解其他物质的物质叫作<b>溶剂</b>。
-        <ul>
-          <li>溶质可以是<mark>固体、液体或气体</mark>，且一种溶液中的溶质可以是一种或多种（如海水、生理盐水与矿物质并存）。</li>
-          <li><b>溶剂只有一种</b>。水是最常用的溶剂；汽油、酒精（乙醇）等也可作溶剂。不指明溶剂时，通常所说的溶液都是水溶液。</li>
-        </ul>
-      </li>
-      <li><strong>质量与体积关系</strong>：<span class="formula">溶液质量 ＝ 溶质质量 ＋ 溶剂质量</span>；但 <mark>溶液体积 ≠ 溶质体积 ＋ 溶剂体积</mark>（分子之间有间隔，混合后相互挤占）。</li>
-      <li><strong>溶质质量只算「真正溶解」的部分</strong>：未溶解的剩余固体不能算作溶液中的溶质质量。</li>
-    </ul>
-    <div class="warn-box"><b>⚠ 易错警示：</b>溶液是<b>澄清透明</b>的，但<b>不一定是无色</b>的！常见颜色要记牢：<b>硫酸铜溶液蓝色</b>（含 Cu<sup>2+</sup>）、<b>硫酸亚铁溶液浅绿色</b>（含 Fe<sup>2+</sup>）、<b>氯化铁／硫酸铁溶液黄色</b>（含 Fe<sup>3+</sup>）、<b>高锰酸钾溶液紫红色</b>。反之，<b>均一、稳定的液体也不一定是溶液</b>（如纯水、无水酒精是纯净物）。</div>
-  </div>
-
-  <div class="card">
-    <h3>考点 1-2　溶质与溶剂的判断（含反应后溶液） <span class="badge b-hard">◆ 难点</span></h3>
-    <table>
-      <thead><tr><th style="width:26%">溶液类型</th><th style="width:24%">溶质</th><th style="width:20%">溶剂</th><th>典型实例</th></tr></thead>
-      <tbody>
-        <tr><td>固体 ＋ 液体</td><td>固体</td><td>液体</td><td>碘酒：碘（溶质）＋ 酒精（溶剂）</td></tr>
-        <tr><td>气体 ＋ 液体</td><td>气体</td><td>液体</td><td>稀盐酸：氯化氢 HCl 气体（溶质）＋ 水（溶剂）</td></tr>
-        <tr><td>液体 ＋ 液体（有水）</td><td>其他液体</td><td><mark>水</mark></td><td>医用酒精（75%）：乙醇为溶质，水为溶剂</td></tr>
-        <tr><td>液体 ＋ 液体（无水互溶）</td><td>量少的液体</td><td>量多的液体</td><td>如少量植物油与多量汽油混合</td></tr>
-        <tr><td>溶液命名规律</td><td colspan="3">一般叫作「<b>溶质的溶剂溶液</b>」或「溶质的溶剂溶液」，简称「溶质的溶液」时溶剂为水；如碘酒即「碘的酒精溶液」。</td></tr>
-      </tbody>
-    </table>
-    <p><strong>发生化学反应后所得溶液的溶质判断（两步走）</strong>：① 先看谁反应生成了什么、有没有气体逸出或沉淀生成；② <mark>溶质＝生成的可溶性物质＋原溶液中剩余的未反应溶质</mark>，难溶或不溶物（及气体）不算溶质。</p>
-    <ul>
-      <li><b>生石灰（CaO）投入水中</b>：CaO＋H<sub>2</sub>O＝Ca(OH)<sub>2</sub>，溶质是<mark>氢氧化钙 Ca(OH)<sub>2</sub></mark>，不是 CaO。</li>
-      <li><b>锌粒投入稀硫酸（H<sub>2</sub>SO<sub>4</sub>）中</b>：Zn＋H<sub>2</sub>SO<sub>4</sub>＝ZnSO<sub>4</sub>＋H<sub>2</sub>↑，溶剂仍是水；溶质分三种情况——
-        <b>恰好完全反应</b>：只有 ZnSO<sub>4</sub>；<b>锌过量</b>（锌不溶于水）：只有 ZnSO<sub>4</sub>；<b>稀硫酸过量</b>：ZnSO<sub>4</sub> 和 H<sub>2</sub>SO<sub>4</sub>。</li>
-      <li>同理，铁与稀盐酸恰好完全反应（Fe＋2HCl＝FeCl<sub>2</sub>＋H<sub>2</sub>↑）后溶液溶质为 <b>FeCl<sub>2</sub></b>（氯化亚铁，溶液浅绿色），不是 FeCl<sub>3</sub>。</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3>考点 1-3　溶解性、溶解速率与三种分散体系对比 <span class="badge b-key">★ 重点</span> <span class="badge b-err">⚠ 易混</span></h3>
-    <ul>
-      <li><strong>溶解性（溶解能力）影响因素</strong>：<b>内因</b>是溶质和溶剂本身的性质（种类）；<b>外因</b>是温度。<br>
-        教材实验结论：碘几乎不溶于水、却能溶于汽油；高锰酸钾易溶于水、几乎不溶于汽油——说明<mark>同一种物质在不同溶剂中溶解性不同，不同物质在同一溶剂中溶解性也不同</mark>。乙醇与水可以任意比例互溶。</li>
-      <li><strong>溶解速率（溶解快慢）影响因素</strong>：溶质、溶剂的性质、温度、溶质的颗粒大小、是否搅拌。<br>
-        <b>加快溶解的方法</b>：搅拌（振荡）、升高温度、将固体研碎（减小颗粒）。</li>
-    </ul>
-    <div class="warn-box"><b>⚠ 高频易错：</b><mark>搅拌、振荡、研碎只能加快溶解「速率」，绝不能增大物质在溶剂中的「溶解能力（溶解度）」</mark>！就像用勺子搅拌一勺沙子，不能让杯子里多装沙子一样——限度由本性决定，快慢靠外力加快。</div>
-    <table>
-      <thead><tr><th>分散体系</th><th>分散质微粒</th><th>宏观特征</th><th>稳定性</th><th>典型例子</th></tr></thead>
-      <tbody>
-        <tr><td><b>溶液</b></td><td>分子或离子（直径极小）</td><td>澄清透明、均一</td><td>稳定（不沉淀、不分层）</td><td>食盐水、碘酒</td></tr>
-        <tr><td><b>悬浊液</b></td><td>不溶性的固体小颗粒</td><td>浑浊、不均一</td><td>不稳定，静置后沉淀</td><td>泥水、面粉水</td></tr>
-        <tr><td><b>乳浊液</b></td><td>不溶性的小液滴</td><td>浑浊、不均一</td><td>不稳定，静置后分层</td><td>植物油与水的振荡液</td></tr>
-      </tbody>
-    </table>
-    <p><strong>乳化作用</strong>：乳化剂（如洗涤剂中的表面活性剂）把大油滴分散成无数细小液滴，使其不能聚集成大油滴而随水冲走。<br>
-      对比：<b>洗涤剂去油污＝乳化</b>（形成乳浊液，物理变化，不是溶液）；<b>汽油去油污＝溶解</b>（形成溶液）。</p>
-  </div>
-
-  <div class="card">
-    <h3>考点 1-4　物质溶解时的吸热或放热现象 <span class="badge b-key">★ 重点</span></h3>
-    <table>
-      <thead><tr><th>热现象类型</th><th>代表物质</th><th>溶液温度变化</th><th>密闭容器内气压及 U 形管表现（左端连瓶）</th></tr></thead>
-      <tbody>
-        <tr><td><b>溶解吸热</b></td><td><mark>硝酸铵（NH<sub>4</sub>NO<sub>3</sub>）</mark></td><td>明显降低</td><td>瓶内气体冷缩、气压减小 → U 形管「左高右低」</td></tr>
-        <tr><td><b>溶解放热</b></td><td><mark>氢氧化钠固体（NaOH）、浓硫酸（H<sub>2</sub>SO<sub>4</sub>）</mark></td><td>明显升高</td><td>瓶内气体受热膨胀、气压增大 → U 形管「左低右高」</td></tr>
-        <tr><td><b>热效应不明显</b></td><td>氯化钠（NaCl）、蔗糖</td><td>基本不变</td><td>气压基本不变 → U 形管液面基本相平</td></tr>
-      </tbody>
-    </table>
-    <div class="warn-box"><b>⚠ 三类「遇水放热」别混为一谈（初中常考）</b>：<br>
-      ① <b>溶解放热</b>：NaOH 固体溶于水（物理变化为主）；② <b>与水反应放热</b>：生石灰 CaO 与水反应（CaO＋H<sub>2</sub>O＝Ca(OH)<sub>2</sub>），属于<b>化学变化</b>放热；③ <b>与溶液中溶质反应放热</b>：如活泼金属镁与稀盐酸反应（Mg＋2HCl＝MgCl<sub>2</sub>＋H<sub>2</sub>↑）放热。题目问「溶于水放热」时选 NaOH／浓硫酸，别把 CaO 算成溶解放热。</div>
-  </div>
-
-  <div class="card">
-    <h3>考点 1-5　溶液的应用</h3>
-    <ul>
-      <li><b>在溶液中化学反应通常比较快</b>：反应物在溶液中以分子或离子形式存在，接触更充分。实验室和化工生产中常将固体反应物先溶解再混合反应，以加快反应速率。</li>
-      <li><b>对动植物的生理活动有重要意义</b>：人体内发生的化学反应在体液（溶液）中进行，养料需溶解后才能被人体吸收；医疗上常用 <mark>0.9% 生理盐水</mark>、葡萄糖注射液、眼药水等；农业上无土栽培作物从<mark>营养液</mark>中吸收养料；农药常配成药液喷洒。</li>
-      <li><b>日常生活、工农业生产、科学研究</b>中广泛应用（如实验室配制试剂、工业电镀液等）。</li>
-    </ul>
-  </div>
-
-  <div class="mnemonic-card">
-    <h3>课题 1 记忆口诀（朗朗上口 · 理解后背）</h3>
-    <div class="chant">
-      <div><span class="tag">口诀 1</span><b>「均一稳定混合物，透明未必是无色：铜蓝亚铁浅绿，铁盐黄来高锰紫。」</b></div>
-      <p>释义：溶液三特征是均一、稳定、混合物；澄清透明但不一定无色——硫酸铜蓝、硫酸亚铁浅绿、铁盐（氯化铁/硫酸铁）黄、高锰酸钾紫红。</p>
-      <div><span class="tag">口诀 2</span><b>「有水水为溶剂，无水多者为溶剂；固气入液体，液体作溶剂；反应后看生成，不溶气体莫算数。」</b></div>
-      <p>释义：只要溶液里是水系溶剂，溶剂优先定水；两种液体无水互溶时量多为溶剂；固体或气体溶在液体里液体就是溶剂；反应后的溶液只看生成和剩余的可溶物。</p>
-      <div><span class="tag">口诀 3</span><b>「硝铵吸热温下降，氢钠浓硫放热涨；食盐蔗糖不明显，石灰加水反应烫。」</b></div>
-      <p>释义：硝酸铵溶解吸热；氢氧化钠固体、浓硫酸溶解时放热；氯化钠、蔗糖温度变化小；生石灰遇水温度升高是化学反应放热。</p>
-      <div><span class="tag">口诀 4</span><b>「溶解多少看本性和温度，快慢还靠搅拌与碎粒；搅拌碎粒只提速，溶解限度它不动。」</b></div>
-      <p>释义：溶解能力由溶质溶剂性质（内因）和温度（外因）决定；搅拌、研碎只改快慢、不改限度。</p>
-    </div>
-  </div>
-</section>
-
-  
-<section class="topic-section" id="sec-92">
-  <div class="topic-banner">
-    <div class="topic-num">课题 2</div>
-    <div>
-      <h2>课题2 溶解度</h2>
-      <p class="sub">2024 教材 · 课时脉络：第1课时（饱和溶液与不饱和溶液、转化与结晶） → 第2课时（固体溶解度与溶解度曲线、气体溶解度）</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>本课题思维导图（知识结构梳理）</h3>
-    <svg viewBox="0 0 1040 856" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="课题2 溶解度思维导图" style="width:100%;height:auto;display:block;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
-<rect x="0" y="0" width="1040" height="856" rx="14" fill="#fbf6ec" stroke="#e6d6ba"/>
-<path d="M442,96.5 C477.0,96.5 477.0,44.0 512,44.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="30" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="30" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="49" font-size="15.5" fill="#2f241b">前提：一定温度＋一定量溶剂＋某溶质</text>
-<path d="M442,96.5 C477.0,96.5 477.0,79.0 512,79.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="65" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="65" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="84" font-size="15.5" fill="#2f241b">判断：再加少量该溶质，看能否继续溶解</text>
-<path d="M442,96.5 C477.0,96.5 477.0,114.0 512,114.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="100" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="100" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="119" font-size="15.5" fill="#2f241b">饱和只对该溶质饱和，还能溶其他溶质</text>
-<path d="M442,96.5 C477.0,96.5 477.0,149.0 512,149.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="135" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="135" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="154" font-size="15.5" fill="#2f241b">浓稀与饱和无必然；同温同溶质饱和更浓</text>
-<rect x="228" y="76.5" width="214" height="40" rx="9" fill="#f8ead2" stroke="#a8641c" stroke-width="1.6"/>
-<text x="240" y="101.5" font-size="15.5" font-weight="700" fill="#5c360f">饱和与不饱和</text>
-<path d="M442,271.0 C477.0,271.0 477.0,201.0 512,201.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="187" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="187" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="206" font-size="15.5" fill="#2f241b">一般：加质/蒸发/降温→饱和</text>
-<path d="M442,271.0 C477.0,271.0 477.0,236.0 512,236.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="222" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="222" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="241" font-size="15.5" fill="#2f241b">一般：加剂/升温→不饱和</text>
-<path d="M442,271.0 C477.0,271.0 477.0,271.0 512,271.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="257" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="257" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="276" font-size="15.5" fill="#2f241b">Ca(OH)₂特例：升温促饱和、降温促不饱</text>
-<path d="M442,271.0 C477.0,271.0 477.0,306.0 512,306.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="292" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="292" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="311" font-size="15.5" fill="#2f241b">降温结晶（陡升KNO₃）／蒸发结晶（缓升NaCl）</text>
-<path d="M442,271.0 C477.0,271.0 477.0,341.0 512,341.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="327" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="327" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="346" font-size="15.5" fill="#2f241b">提纯：KNO₃混少量NaCl用降温结晶</text>
-<rect x="228" y="251.0" width="214" height="40" rx="9" fill="#f5e8da" stroke="#7a4a2b" stroke-width="1.6"/>
-<text x="240" y="276.0" font-size="15.5" font-weight="700" fill="#5c360f">转化与结晶</text>
-<path d="M442,445.5 C477.0,445.5 477.0,393.0 512,393.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="379" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="379" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="398" font-size="15.5" fill="#2f241b">四要素：一定温度·100g溶剂·饱和·单位g</text>
-<path d="M442,445.5 C477.0,445.5 477.0,428.0 512,428.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="414" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="414" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="433" font-size="15.5" fill="#2f241b">意义：20℃ NaCl 36g→100g水最多溶36g</text>
-<path d="M442,445.5 C477.0,445.5 477.0,463.0 512,463.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="449" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="449" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="468" font-size="15.5" fill="#2f241b">20℃分级：＞10易溶、1~10可溶、0.01~1微溶</text>
-<path d="M442,445.5 C477.0,445.5 477.0,498.0 512,498.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="484" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="484" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="503" font-size="15.5" fill="#2f241b">内因性质外因温度；与溶剂多少无关</text>
-<rect x="228" y="425.5" width="214" height="40" rx="9" fill="#eef2e4" stroke="#5b6e3a" stroke-width="1.6"/>
-<text x="240" y="450.5" font-size="15.5" font-weight="700" fill="#5c360f">固体溶解度</text>
-<path d="M442,620.0 C477.0,620.0 477.0,550.0 512,550.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="536" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="536" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="555" font-size="15.5" fill="#2f241b">线上饱和、线下方不饱、线上方有剩余</text>
-<path d="M442,620.0 C477.0,620.0 477.0,585.0 512,585.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="571" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="571" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="590" font-size="15.5" fill="#2f241b">交点：该温度下两溶质S相等（饱和ω也等）</text>
-<path d="M442,620.0 C477.0,620.0 477.0,620.0 512,620.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="606" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="606" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="625" font-size="15.5" fill="#2f241b">三型：陡升降温结晶、缓升蒸发结晶</text>
-<path d="M442,620.0 C477.0,620.0 477.0,655.0 512,655.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="641" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="641" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="660" font-size="15.5" fill="#2f241b">点移动：温变左右走、加质上移加水下移</text>
-<path d="M442,620.0 C477.0,620.0 477.0,690.0 512,690.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="676" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="676" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="695" font-size="15.5" fill="#2f241b">析晶比较陷阱：须指明原饱和溶液质量相等</text>
-<rect x="228" y="600.0" width="214" height="40" rx="9" fill="#faeae5" stroke="#b23b2e" stroke-width="1.6"/>
-<text x="240" y="625.0" font-size="15.5" font-weight="700" fill="#5c360f">溶解度曲线</text>
-<path d="M442,777.0 C477.0,777.0 477.0,742.0 512,742.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="728" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="728" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="747" font-size="15.5" fill="#2f241b">定义：101kPa、一定温度、1体积水、气体体积</text>
-<path d="M442,777.0 C477.0,777.0 477.0,777.0 512,777.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="763" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="763" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="782" font-size="15.5" fill="#2f241b">压强越大溶解度越大（开汽水喷泡：压↓S↓）</text>
-<path d="M442,777.0 C477.0,777.0 477.0,812.0 512,812.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="798" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="798" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="817" font-size="15.5" fill="#2f241b">温度越高溶解度越小（打嗝/鱼浮头：温↑S↓）</text>
-<rect x="228" y="757.0" width="214" height="40" rx="9" fill="#e7eff4" stroke="#3c5a6e" stroke-width="1.6"/>
-<text x="240" y="782.0" font-size="15.5" font-weight="700" fill="#5c360f">气体溶解度</text>
-<path d="M170,436.75 C199.0,436.75 199.0,96.5 228,96.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,436.75 C199.0,436.75 199.0,271.0 228,271.0" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,436.75 C199.0,436.75 199.0,445.5 228,445.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,436.75 C199.0,436.75 199.0,620.0 228,620.0" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,436.75 C199.0,436.75 199.0,777.0 228,777.0" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<rect x="18" y="397.75" width="152" height="78" rx="12" fill="#f3ddba" stroke="#7a4a2b" stroke-width="2.2"/>
-<text x="94.0" y="429.75" text-anchor="middle" font-size="19" font-weight="700" fill="#5c360f">课题2</text>
-<text x="94.0" y="455.75" text-anchor="middle" font-size="16" font-weight="700" fill="#7a4a2b">溶解度</text>
-</svg>
-  </div>
-
-  <div class="card">
-    <h3>考点 2-1　饱和溶液与不饱和溶液（第1课时） <span class="badge b-key">★ 重点</span></h3>
-    <ul>
-      <li><strong>定义</strong>：在<mark>一定温度下</mark>，向<mark>一定量溶剂</mark>里加入某种溶质，当溶质<mark>不能继续溶解</mark>时，所得到的溶液叫作这种溶质的<b>饱和溶液</b>；还能继续溶解这种溶质的溶液叫作<b>不饱和溶液</b>。</li>
-      <li><strong>两个前提 + 一个对象</strong>：温度变了、溶剂的量变了，溶液状态就会改变；且饱和是对<strong>「某一种溶质」</strong>而言的——<mark>氯化钠的饱和溶液还能继续溶解蔗糖或高锰酸钾</mark>。</li>
-      <li><strong>判断方法（最可靠的是实验法）</strong>：
-        <ul>
-          <li><b>观察法</b>：溶液底部有未溶固体，且恒温放置后固体质量不再减少，说明溶液对该溶质已饱和。</li>
-          <li><b>实验法（黄金标准）</b>：在该温度下向溶液中<mark>再加入少量这种溶质</mark>，充分搅拌振荡——若不再溶解（固体质量不减少），则原溶液已饱和；若继续溶解（固体质量减小），则原溶液不饱和。</li>
-        </ul>
-        <b>注意</b>：只看到「澄清、无固体」<strong>不能</strong>断定不饱和——它可能是不饱和溶液，也可能恰好饱和！</li>
-      <li><strong>浓稀与饱和的关系</strong>：
-        <ul>
-          <li>饱和溶液<b>不一定</b>是浓溶液（如饱和氢氧化钙溶液很稀），不饱和溶液<b>不一定</b>是稀溶液。</li>
-          <li>只有在<mark>同一温度、同一种溶质</mark>的前提下，饱和溶液的溶质质量分数才一定比不饱和溶液大（更浓）。</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3>考点 2-2　相互转化、结晶与结晶法提纯 <span class="badge b-hard">◆ 难点</span></h3>
-    <div class="flow-box">
-      <div class="flow-title">大多数固体（如 KNO<sub>3</sub>）的转化规律</div>
-      <div class="flow-row">
-        <div class="flow-node">不饱和溶液</div>
-        <div class="flow-arrow">⟵<span class="arr-lbl">加溶剂（加水）、升高温度</span><br>⟶<span class="arr-lbl">加溶质、蒸发溶剂、降低温度</span></div>
-        <div class="flow-node highlight">饱和溶液</div>
-        <div class="flow-arrow">⟶<span class="arr-lbl">降温结晶 / 蒸发结晶</span></div>
-        <div class="flow-node">晶体析出＋母液</div>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">🧪 人教版九年级化学</span>
+        <span class="badge secondary" id="course-count">已收录 3 个专题</span>
       </div>
-    </div>
-    <ul>
-      <li><strong>一般转化方法口诀对应</strong>：
-        <b>不饱和 → 饱和</b>：增加溶质、蒸发溶剂、降低温度；
-        <b>饱和 → 不饱和</b>：增加溶剂、升高温度。<br>
-        <b>最可靠的通用方法</b>（不受溶解度随温度变化方向限制）：不饱和→饱和用<mark>加溶质或蒸发溶剂</mark>；饱和→不饱和用<mark>加溶剂</mark>。</li>
-      <li><strong>特例——氢氧化钙 Ca(OH)<sub>2</sub>（熟石灰）</strong>：溶解度随温度升高而减小，温度转化方向与一般固体<mark>正好相反</mark>：不饱和→饱和用<mark>升高温度</mark>，饱和→不饱和用<mark>降低温度</mark>。</li>
-      <li><strong>转化前后溶质质量分数是否变化？</strong>（考试挖坑点）
-        <ul>
-          <li>仅靠升温/降温改变溶解度，且<b>没有加溶质、没有加水、也没有晶体析出</b>时，溶质和溶剂质量都没变 → <mark>溶质质量分数不变</mark>。</li>
-          <li>若降温过程<b>析出晶体</b>（或升温时 Ca(OH)<sub>2</sub> 析出晶体），溶质减少 → <mark>溶质质量分数减小</mark>（剩余溶液仍为饱和溶液）。</li>
-          <li>恒温蒸发溶剂，一旦析出晶体，溶液仍为该温度下的饱和溶液，质量分数不变；未析出前蒸发水则质量分数增大。</li>
-        </ul>
-      </li>
-      <li><strong>结晶</strong>：溶质从溶液中以<b>晶体</b>形式析出的过程。通常先浓缩成饱和溶液，再结晶。<mark>析出晶体后的母液（滤液）一定是这种晶体的饱和溶液</mark>（如海水晒盐后的「苦卤」是氯化钠的饱和溶液，但还能溶解其他溶质）。</li>
-    </ul>
-    <table>
-      <thead><tr><th>结晶方法</th><th>适用物质（曲线类型）</th><th>实例</th><th>提纯混合物（除杂）套路</th></tr></thead>
-      <tbody>
-        <tr><td><b>降温结晶</b><br>（冷却热饱和溶液）</td><td>陡升型：溶解度受温度影响大</td><td>硝酸钾（KNO<sub>3</sub>）、碳酸钠（Na<sub>2</sub>CO<sub>3</sub>，对应冬季捞碱）</td><td><b>KNO<sub>3</sub> 中混少量 NaCl</b>（提纯 KNO<sub>3</sub>）：溶解 → 蒸发浓缩 → <mark>降温结晶</mark> → 过滤、洗涤、干燥</td></tr>
-        <tr><td><b>蒸发结晶</b><br>（蒸发溶剂）</td><td>缓升型：溶解度受温度影响小</td><td>氯化钠（NaCl，海水晒盐、夏季晒盐）</td><td><b>NaCl 中混少量 KNO<sub>3</sub></b>（提纯 NaCl）：溶解 → <mark>蒸发结晶</mark>（不蒸干）→ <b>趁热过滤</b>（防降温时 KNO<sub>3</sub> 析出混入）→ 洗涤干燥</td></tr>
-        <tr><td><b>升温结晶</b></td><td>下降型：溶解度随温度升高而减小</td><td>氢氧化钙 Ca(OH)<sub>2</sub></td><td>升高温度使溶解度减小而析出晶体</td></tr>
-      </tbody>
-    </table>
-    <p class="note-line">记忆小窍门：<b>「主陡降、主缓蒸」</b>——主要提纯谁，就看谁的曲线陡不陡：谁陡（KNO<sub>3</sub>）就用降温结晶让谁多析出；谁缓（NaCl）就蒸发水让它析出，趁高温把别人留在滤液里。</p>
+      <h1>初中化学系列知识</h1>
+      <p class="subtitle">
+        精选初中化学核心专题互动课件与系统复习提纲，打开即用、支持手机与电脑浏览，持续更新中。
+      </p>
+    </header>
+
+    <section class="toolbar" aria-label="筛选与搜索">
+      <div class="filter-group" id="filter-group">
+        <button class="filter-btn active" data-category="all">全部专题</button>
+        <button class="filter-btn" data-category="互动课件">互动课件</button>
+        <button class="filter-btn" data-category="综合提纲">综合提纲</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="search-input" placeholder="搜索专题名称或知识点..." aria-label="搜索专题" />
+      </div>
+    </section>
+
+    <main class="grid" id="course-grid"></main>
+
+    <footer>
+      初中化学系列知识 · 托管于
+      <a href="https://github.com/qq1571931013qq/junior-chemistry" target="_blank" rel="noopener">GitHub Pages</a>
+    </footer>
   </div>
 
-  <div class="card">
-    <h3>考点 2-3　固体溶解度与溶解性分级（第2课时） <span class="badge b-key">★ 重点</span></h3>
-    <ul>
-      <li><strong>定义</strong>：在<mark>一定温度下</mark>，某固态物质在<mark>100 g 溶剂</mark>里达到<mark>饱和状态</mark>时所溶解的<mark>质量</mark>（单位：<b>g</b>）。若不指明溶剂，通常指在水中的溶解度。</li>
-      <li><strong>四要素（缺一不可）</strong>：① 条件——<b>一定温度</b>；② 标准——<b>100 g 溶剂</b>（特别强调是溶剂质量，不是溶液质量！）；③ 状态——<b>达到饱和状态</b>；④ 单位——<b>克（g）</b>。</li>
-      <li><strong>意义举例</strong>：「20 ℃时氯化钠的溶解度为 36 g」表示——20 ℃时，100 g 水中最多能溶解 36 g 氯化钠（或 20 ℃时，100 g 水中溶解 36 g 氯化钠恰好达到饱和状态，形成 136 g 饱和溶液）。<br>
-        由此推出<b>饱和溶液中固定质量比</b>：m(溶质)∶m(溶剂)∶m(溶液)＝<mark>S ∶ 100 ∶ (100＋S)</mark>（如 36∶100∶136）。给任意质量的水，先按比例换算最大溶解量。</li>
-      <li><strong>影响固体溶解度的因素</strong>：内因——溶质和溶剂的性质；外因——<b>温度</b>。与溶剂的质量多少无关（定义已固定 100 g 溶剂），与搅拌、颗粒大小无关。</li>
-    </ul>
-    <table>
-      <thead><tr><th>溶解性等级（20 ℃时在水中的溶解度 S）</th><th>易溶</th><th>可溶</th><th>微溶</th><th>难溶（俗称不溶）</th></tr></thead>
-      <tbody>
-        <tr><td><b>S 范围</b></td><td>S &gt; 10 g</td><td>1 g ～ 10 g</td><td>0.01 g ～ 1 g</td><td>S &lt; 0.01 g</td></tr>
-        <tr><td><b>常见例子</b></td><td>NaCl、KNO<sub>3</sub>、蔗糖</td><td>硼酸等</td><td>Ca(OH)<sub>2</sub>（熟石灰）</td><td>CaCO<sub>3</sub>（碳酸钙）、BaSO<sub>4</sub></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="card">
-    <h3>考点 2-4　溶解度曲线的意义与读图方法 <span class="badge b-key">★ 重点</span> <span class="badge b-hard">◆ 难点</span></h3>
-    <div class="grid-2">
-      <svg viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="溶解度曲线三型与点区域示意图" style="width:100%;max-width:680px;height:auto;display:block;margin:0 auto;font-family:'Microsoft YaHei',sans-serif;">
-<rect x="0" y="0" width="680" height="430" rx="12" fill="#fffdf9" stroke="#e6d7be"/>
-<line x1="100" y1="45" x2="100" y2="350" stroke="#efe5d4" stroke-width="1"/>
-<line x1="170" y1="45" x2="170" y2="350" stroke="#efe5d4" stroke-width="1"/>
-<line x1="240" y1="45" x2="240" y2="350" stroke="#efe5d4" stroke-width="1"/>
-<line x1="310" y1="45" x2="310" y2="350" stroke="#efe5d4" stroke-width="1"/>
-<line x1="380" y1="45" x2="380" y2="350" stroke="#efe5d4" stroke-width="1"/>
-<line x1="450" y1="45" x2="450" y2="350" stroke="#efe5d4" stroke-width="1"/>
-<line x1="520" y1="45" x2="520" y2="350" stroke="#efe5d4" stroke-width="1"/>
-<line x1="80" y1="70" x2="560" y2="70" stroke="#efe5d4" stroke-width="1"/>
-<line x1="80" y1="110" x2="560" y2="110" stroke="#efe5d4" stroke-width="1"/>
-<line x1="80" y1="150" x2="560" y2="150" stroke="#efe5d4" stroke-width="1"/>
-<line x1="80" y1="190" x2="560" y2="190" stroke="#efe5d4" stroke-width="1"/>
-<line x1="80" y1="230" x2="560" y2="230" stroke="#efe5d4" stroke-width="1"/>
-<line x1="80" y1="270" x2="560" y2="270" stroke="#efe5d4" stroke-width="1"/>
-<line x1="80" y1="310" x2="560" y2="310" stroke="#efe5d4" stroke-width="1"/>
-<line x1="80" y1="350" x2="560" y2="350" stroke="#efe5d4" stroke-width="1"/>
-<line x1="80" y1="350" x2="590" y2="350" stroke="#4a3525" stroke-width="2"/>
-<line x1="80" y1="350" x2="80" y2="30" stroke="#4a3525" stroke-width="2"/>
-<text x="585" y="375" font-size="14" fill="#4a3525">温度 t/℃</text>
-<text x="12" y="40" font-size="14" fill="#4a3525">溶解度 S/g</text>
-<text x="72" y="368" font-size="13" fill="#4a3525">0</text>
-<path d="M95,338 Q210,315 300,250 Q410,170 520,80" fill="none" stroke="#a8641c" stroke-width="3.2"/>
-<text x="524" y="76" font-size="15" font-weight="700" fill="#8a4f14">KNO₃</text>
-<text x="524" y="96" font-size="12.5" fill="#8a4f14">陡升型</text>
-<path d="M95,265 Q240,246 360,228 Q450,216 520,208" fill="none" stroke="#5b6e3a" stroke-width="3.2"/>
-<text x="524" y="206" font-size="15" font-weight="700" fill="#47582b">NaCl</text>
-<text x="524" y="225" font-size="12.5" fill="#47582b">缓升型</text>
-<path d="M95,120 Q230,160 350,205 Q450,238 520,262" fill="none" stroke="#b23b2e" stroke-width="3.2"/>
-<text x="524" y="264" font-size="15" font-weight="700" fill="#9c2e22">Ca(OH)₂</text>
-<text x="524" y="283" font-size="12.5" fill="#9c2e22">下降型</text>
-<text x="90" y="410" font-size="13.5" fill="#5c4632">注：横轴为温度、纵轴为溶解度；三条线分别代表固体溶解度随温度变化的三种典型趋势。</text>
-</svg>
-      <svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="溶解度曲线上的点与区域判读" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;font-family:'Microsoft YaHei',sans-serif;">
-<rect x="0" y="0" width="560" height="430" rx="12" fill="#fffdf9" stroke="#e6d7be"/>
-<line x1="70" y1="80" x2="490" y2="80" stroke="#f0e6d6" stroke-width="1"/>
-<line x1="70" y1="125" x2="490" y2="125" stroke="#f0e6d6" stroke-width="1"/>
-<line x1="70" y1="170" x2="490" y2="170" stroke="#f0e6d6" stroke-width="1"/>
-<line x1="70" y1="215" x2="490" y2="215" stroke="#f0e6d6" stroke-width="1"/>
-<line x1="70" y1="260" x2="490" y2="260" stroke="#f0e6d6" stroke-width="1"/>
-<line x1="70" y1="305" x2="490" y2="305" stroke="#f0e6d6" stroke-width="1"/>
-<line x1="70" y1="350" x2="490" y2="350" stroke="#f0e6d6" stroke-width="1"/>
-<line x1="70" y1="360" x2="505" y2="360" stroke="#4a3525" stroke-width="2"/>
-<line x1="70" y1="360" x2="70" y2="30" stroke="#4a3525" stroke-width="2"/>
-<text x="470" y="384" font-size="14" fill="#4a3525">温度 t/℃</text>
-<text x="12" y="32" font-size="14" fill="#4a3525">溶解度 S/g</text>
-<path d="M85,330 Q120,315 160,300 Q215,258 280,200 Q350,135 420,88" fill="none" stroke="#a8641c" stroke-width="3.4"/>
-<text x="418" y="80" font-size="15" font-weight="700" fill="#8a4f14">某溶质 S</text>
-<line x1="280" y1="40" x2="280" y2="360" stroke="#9b8b76" stroke-dasharray="4,4" stroke-width="1.2"/>
-<circle cx="280" cy="200" r="6" fill="#5b6e3a"/>
-<text x="294" y="176" font-size="14" font-weight="700" fill="#3f5224" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">A（线上）＝恰好饱和</text>
-<circle cx="280" cy="285" r="6" fill="#3c5a6e"/>
-<text x="294" y="306" font-size="14" font-weight="700" fill="#2c4556" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">B（线下方）＝不饱和</text>
-<circle cx="280" cy="112" r="6" fill="#b23b2e"/>
-<text x="294" y="116" font-size="14" font-weight="700" fill="#9c2e22" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">C（线上方）＝饱和且有剩余固体</text>
-<defs><marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3c5a6e"/></marker></defs>
-<path d="M258,272 L258,214" stroke="#3c5a6e" stroke-width="2" fill="none" marker-end="url(#arrB)"/>
-<text x="112" y="246" font-size="13" font-weight="700" fill="#2c4556" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">加溶质/蒸发溶剂</text>
-<path d="M290,200 L362,200" stroke="#5b6e3a" stroke-width="2" stroke-dasharray="4,3" fill="none"/>
-<text x="292" y="222" font-size="12.5" font-weight="700" fill="#3f5224" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">升温右移→不饱和</text>
-<text x="80" y="412" font-size="13" fill="#5c4632">点移动规律：温度升降左右移；同温下加溶质（或蒸发水）上移，加水下移。</text>
-</svg>
-    </div>
-    <ul>
-      <li><strong>坐标轴含义</strong>：横坐标表示<b>温度 t/℃</b>，纵坐标表示<b>溶解度 S/g</b>（对应 100 g 水）。</li>
-      <li><strong>曲线上的点与区域</strong>（必须指明「对该溶质而言」）：
-        <b>线上点</b>＝对应温度下的饱和溶液（恰好饱和，无固体剩余）；
-        <b>曲线下方点</b>＝不饱和溶液；
-        <b>曲线上方点</b>＝对应温度下的饱和溶液且有未溶固体剩余（也可理解为析出晶体后的体系状态）；
-        <b>两曲线交点</b>＝该温度下两物质的<mark>溶解度相等</mark>（因此该温度下两物质<b>饱和溶液的溶质质量分数也相等</b>）。</li>
-      <li><strong>点的移动方向</strong>：改变温度时，点沿<b>水平方向</b>左右移动（溶解度随温度变）；温度不变时，加溶质（或恒温蒸发溶剂）点<b>向上</b>移动至曲线，加溶剂（加水）点<b>向下</b>移动。</li>
-      <li><strong>三条典型曲线走向</strong>：绝大多数固体随温度升高溶解度增大（如 KNO<sub>3</sub> 陡升）；少数受温度影响很小（如 NaCl 缓升）；极少数随温度升高而减小（如 Ca(OH)<sub>2</sub> 下降）。</li>
-    </ul>
-    <div class="warn-box"><b>⚠ 读图五大经典陷阱（几乎每次考试都考）</b>：<br>
-      ① <b>比较溶解度必须指明温度或温度范围</b>：交点前甲大、交点后乙大，脱离开温度说「甲比乙溶解度大」是错的。<br>
-      ② <b>交点温度下相等的是「溶解度」和「饱和溶液溶质质量分数」</b>，没说溶液质量相等时，不能说「所含溶质质量相等」。<br>
-      ③ <b>比较降温析出晶体多少必须给「饱和溶液质量相等」</b>：只说「将 t<sub>2</sub> ℃时甲、乙的饱和溶液降温到 t<sub>1</sub> ℃，析出晶体甲比乙多」——若未说明两份饱和溶液质量相等，直接判<b>错误</b>！若质量相等且均析出晶体，溶解度下降幅度大的析出晶体多。<br>
-      ④ <b>曲线上数值对应 100 g 水（溶剂）</b>，不是 100 g 溶液。<br>
-      ⑤ <b>饱和溶液变成不饱和溶液，溶质质量分数不一定变小</b>：单纯升温使固体饱和溶液变为不饱和溶液且无晶体析出时，溶质、溶剂质量都没变，质量分数不变；但加水稀释则会使溶质质量分数变小。</div>
-  </div>
-
-  <div class="card">
-    <h3>考点 2-5　气体溶解度 <span class="badge b-key">★ 重点</span></h3>
-    <ul>
-      <li><strong>定义</strong>：该气体的压强为 <mark>101 kPa</mark> 和<mark>一定温度</mark>时，气体溶解在 <mark>1 体积水</mark>里达到饱和状态时的<mark>气体体积</mark>。</li>
-      <li><strong>与固体溶解度对比</strong>：气体溶解度要有<b>压强</b>条件（固体不用考虑压强）；用<b>体积比</b>表示（无质量单位 g），故气液单位须一致（都是体积）。</li>
-      <li><strong>影响因素</strong>：
-        内因——气体本身的性质（如不同气体在相同条件下溶解能力不同）；
-        外因——<b>① 压强</b>：温度不变时，压强越大，气体溶解度越大；<b>② 温度</b>：压强不变时，温度越高，气体溶解度越小。</li>
-      <li><strong>生活实例三件套</strong>：① 汽水加压灌装（压强大，CO<sub>2</sub> 溶得多）；② 打开汽水瓶盖冒泡喷出（压强减小，CO<sub>2</sub> 溶解度减小）；③ 喝汽水打嗝、夏季午后鱼「浮头」（温度升高，CO<sub>2</sub> 或 O<sub>2</sub> 溶解度减小）。</li>
-    </ul>
-  </div>
-
-  <div class="mnemonic-card">
-    <h3>课题 2 记忆口诀（配释义）</h3>
-    <div class="chant">
-      <div><span class="tag">口诀 1</span><b>「不饱变饱和：加质、蒸发、降温度；饱和变不饱：加水又升温。熟石灰偏相反：升温促饱和，降温变不饱。」</b></div>
-      <p>释义：这是大多数固体的转化规律；氢氧化钙（熟石灰）溶解度随温度升高而减小，温度方向完全反过来。最通用、不受温度影响的办法是「加溶质、蒸发溶剂」和「加溶剂」。</p>
-      <div><span class="tag">口诀 2</span><b>「饱和未必浓，不饱未必稀；同温同溶质，饱和定浓于不饱。」</b></div>
-      <p>释义：浓稀与是否饱和无必然关系（饱和石灰水很稀）；但同一温度下同一种溶质的饱和溶液一定比它的不饱和溶液浓。</p>
-      <div><span class="tag">口诀 3</span><b>「一定温度百克剂（溶剂），达到饱和算克数；溶剂百克非溶液，四件齐全才叫 S。」</b></div>
-      <p>释义：固体溶解度四要素缺一不可——一定温度、100 g 溶剂、饱和状态、质量单位 g。20 ℃时食盐溶解度 36 g，对应 100 g 水而非 100 g 溶液。</p>
-      <div><span class="tag">口诀 4</span><b>「十、一、零点零一，易可微难排整齐。」</b></div>
-      <p>释义：20 ℃溶解度以 10 g、1 g、0.01 g 为分界——&gt;10 g 易溶，1～10 g 可溶，0.01～1 g 微溶，&lt;0.01 g 难溶。</p>
-      <div><span class="tag">口诀 5</span><b>「线上恰好饱和，线下不饱和，线上方有晶体；交点溶解度等。温度升降左右走，加质向上加水向下。」</b></div>
-      <p>释义：溶解度曲线点的位置决定溶液状态；温度升降沿水平方向移动，温度不变时加溶质或蒸发水上移、加水下移。</p>
-      <div><span class="tag">口诀 6</span><b>「陡升降温缓升蒸，下降升温结晶成；硝钾混盐冷结晶，盐中杂硝趁热滤。」</b></div>
-      <p>释义：陡升型（如 KNO<sub>3</sub>）用降温结晶，缓升型（如 NaCl）用蒸发结晶，下降型（如 Ca(OH)<sub>2</sub>）用升温结晶。KNO<sub>3</sub> 混少量 NaCl 降温结晶提纯；NaCl 混少量 KNO<sub>3</sub> 蒸发结晶并趁热过滤。</p>
-      <div><span class="tag">口诀 7</span><b>「气体溶解看压温：加压溶得多，升温溶得少。」</b></div>
-      <p>释义：压强增大溶解度增大、压强减小减小（开汽水冒泡）；温度升高溶解度减小（打嗝、夏季鱼浮头）。</p>
-    </div>
-  </div>
-</section>
-
-  
-<section class="topic-section" id="sec-93">
-  <div class="topic-banner">
-    <div class="topic-num">课题 3</div>
-    <div>
-      <h2>课题3 溶质的质量分数</h2>
-      <p class="sub">2024 教材 · 课时脉络：第1课时（溶质质量分数概念与基本计算、稀释浓缩） → 第2课时（一定溶质质量分数溶液的配制）／部分教辅配综合计算或实验课</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>本课题思维导图（知识结构梳理）</h3>
-    <svg viewBox="0 0 1040 629" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="课题3 溶质的质量分数思维导图" style="width:100%;height:auto;display:block;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
-<rect x="0" y="0" width="1040" height="629" rx="14" fill="#fbf6ec" stroke="#e6d6ba"/>
-<path d="M442,96.5 C477.0,96.5 477.0,44.0 512,44.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="30" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="30" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="49" font-size="15.5" fill="#2f241b">定义：溶质质量与溶液质量之比</text>
-<path d="M442,96.5 C477.0,96.5 477.0,79.0 512,79.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="65" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="65" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="84" font-size="15.5" fill="#2f241b">公式：ω＝m溶质/m溶液×100%（m液＝m质＋m剂）</text>
-<path d="M442,96.5 C477.0,96.5 477.0,114.0 512,114.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="100" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="100" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="119" font-size="15.5" fill="#2f241b">只计已溶解溶质；未溶固体不算溶质</text>
-<path d="M442,96.5 C477.0,96.5 477.0,149.0 512,149.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="135" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="135" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="154" font-size="15.5" fill="#2f241b">均一性：任意取出部分ω与原溶液相同</text>
-<rect x="228" y="76.5" width="214" height="40" rx="9" fill="#f8ead2" stroke="#a8641c" stroke-width="1.6"/>
-<text x="240" y="101.5" font-size="15.5" font-weight="700" fill="#5c360f">概念与公式</text>
-<path d="M442,253.5 C477.0,253.5 477.0,201.0 512,201.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="187" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="187" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="206" font-size="15.5" fill="#2f241b">S：100g溶剂、必饱和、单位g、随温变</text>
-<path d="M442,253.5 C477.0,253.5 477.0,236.0 512,236.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="222" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="222" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="241" font-size="15.5" fill="#2f241b">ω：100g溶液、不一定饱和、比值无单位</text>
-<path d="M442,253.5 C477.0,253.5 477.0,271.0 512,271.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="257" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="257" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="276" font-size="15.5" fill="#2f241b">饱和ω＝S/(100g＋S)×100%（同温最大）</text>
-<path d="M442,253.5 C477.0,253.5 477.0,306.0 512,306.0" fill="none" stroke="#7a4a2b" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="292" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="292" width="5" height="28" rx="2" fill="#7a4a2b" opacity="0.85"/>
-<text x="526" y="311" font-size="15.5" fill="#2f241b">例：20℃食盐S=36g→ω≈26.5%（非36%）</text>
-<rect x="228" y="233.5" width="214" height="40" rx="9" fill="#f5e8da" stroke="#7a4a2b" stroke-width="1.6"/>
-<text x="240" y="258.5" font-size="15.5" font-weight="700" fill="#5c360f">溶解度对比</text>
-<path d="M442,410.5 C477.0,410.5 477.0,358.0 512,358.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="344" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="344" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="363" font-size="15.5" fill="#2f241b">加水稀释：溶质不变m浓·a%＝m稀·b%</text>
-<path d="M442,410.5 C477.0,410.5 477.0,393.0 512,393.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="379" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="379" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="398" font-size="15.5" fill="#2f241b">加水质量＝m稀－m浓；体积不能直接相加</text>
-<path d="M442,410.5 C477.0,410.5 477.0,428.0 512,428.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="414" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="414" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="433" font-size="15.5" fill="#2f241b">蒸发浓缩：未析晶时溶质不变、ω增大</text>
-<path d="M442,410.5 C477.0,410.5 477.0,463.0 512,463.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="449" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="449" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="468" font-size="15.5" fill="#2f241b">混合：m混·ω混＝m₁ω₁＋m₂ω₂</text>
-<rect x="228" y="390.5" width="214" height="40" rx="9" fill="#eef2e4" stroke="#5b6e3a" stroke-width="1.6"/>
-<text x="240" y="415.5" font-size="15.5" font-weight="700" fill="#5c360f">稀释与浓缩</text>
-<path d="M442,550.0 C477.0,550.0 477.0,515.0 512,515.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="501" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="501" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="520" font-size="15.5" fill="#2f241b">方程式只代入纯净物（溶质）质量</text>
-<path d="M442,550.0 C477.0,550.0 477.0,550.0 512,550.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="536" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="536" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="555" font-size="15.5" fill="#2f241b">质量守恒：溶液质量＝总量－气体－沉淀－未溶</text>
-<path d="M442,550.0 C477.0,550.0 477.0,585.0 512,585.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="571" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="571" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="590" font-size="15.5" fill="#2f241b">溶液组成法：新溶质＋原水＋反应生成的水</text>
-<rect x="228" y="530.0" width="214" height="40" rx="9" fill="#e7eff4" stroke="#3c5a6e" stroke-width="1.6"/>
-<text x="240" y="555.0" font-size="15.5" font-weight="700" fill="#5c360f">综合计算</text>
-<path d="M170,323.25 C199.0,323.25 199.0,96.5 228,96.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,323.25 C199.0,323.25 199.0,253.5 228,253.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,323.25 C199.0,323.25 199.0,410.5 228,410.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,323.25 C199.0,323.25 199.0,550.0 228,550.0" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<rect x="18" y="284.25" width="152" height="78" rx="12" fill="#f3ddba" stroke="#7a4a2b" stroke-width="2.2"/>
-<text x="94.0" y="316.25" text-anchor="middle" font-size="19" font-weight="700" fill="#5c360f">课题3</text>
-<text x="94.0" y="342.25" text-anchor="middle" font-size="16" font-weight="700" fill="#7a4a2b">质量分数</text>
-</svg>
-  </div>
-
-  <div class="card">
-    <h3>考点 3-1　溶质的质量分数概念与基本公式 <span class="badge b-key">★ 重点</span></h3>
-    <ul>
-      <li><strong>定义</strong>：溶液中<mark>溶质质量与溶液质量之比</mark>叫作溶质的质量分数（用符号 ω 表示，常写成百分数形式）。</li>
-      <li><strong>核心公式与变形</strong>：
-        <div class="formula-big">溶质的质量分数 ω ＝ <span class="frac"><span class="num">m(溶质)</span><span class="den">m(溶液)</span></span> × 100% ＝ <span class="frac"><span class="num">m(溶质)</span><span class="den">m(溶质)＋m(溶剂)</span></span> × 100%　（其中 m(溶液)＝m(溶质)＋m(溶剂)）</div>
-        <ul>
-          <li>m(溶质) ＝ <b>m(溶液) × 溶质质量分数</b>；　m(溶剂) ＝ <b>m(溶液) − m(溶质)</b>。</li>
-          <li>若已知溶液体积 V 和密度 ρ，先换算质量：<span class="formula">m(溶液)＝ρ × V</span>（注意 ρ 单位常为 g/cm<sup>3</sup> 即 g/mL）。</li>
-        </ul>
-      </li>
-      <li><strong>溶质质量只算「已溶解」的部分</strong>：如 20 ℃时向 100 g 水中加入 40 g NaCl，最多溶 36 g，剩余 4 g 未溶固体不算溶质，溶液质量是 136 g，溶质质量分数约为 26.5%。</li>
-      <li><strong>均一性应用</strong>：溶液各部分组成完全相同——从一瓶溶液中任意取出一部分，溶质质量分数与原溶液<mark>相同</mark>（取出的少，溶质溶剂等比例减少，比值不变）。</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3>考点 3-2　溶解度 S 与溶质的质量分数 ω 的区别与联系 <span class="badge b-hard">◆ 难点</span></h3>
-    <table>
-      <thead><tr><th>比较项目</th><th>固体溶解度 S</th><th>溶质的质量分数 ω</th></tr></thead>
-      <tbody>
-        <tr><td><b>意义</b></td><td>一定温度下，100 g 溶剂中最多能溶解的溶质质量</td><td>每 100 g <b>溶液</b>中所含溶质的质量</td></tr>
-        <tr><td><b>基准质量</b></td><td><mark>100 g 溶剂</mark></td><td><mark>100 g 溶液</mark>（分母基准不同，是出错根源）</td></tr>
-        <tr><td><b>溶液是否饱和</b></td><td>必须达到饱和状态</td><td>不一定饱和</td></tr>
-        <tr><td><b>单位</b></td><td>克（g）</td><td>无单位（比值，常用百分数 % 表示）</td></tr>
-        <tr><td><b>与温度的关系</b></td><td>随温度变化而变化（须指明温度）</td><td>不一定随温度改变（温度改变但溶质溶剂都没变时不变）</td></tr>
-      </tbody>
-    </table>
-    <div class="tip-box"><b>★ 核心联系公式（仅适用于该温度下的「饱和溶液」）</b>：<br>
-      <div class="formula-big">饱和溶液的溶质质量分数 ω<sub>饱</sub> ＝ <span class="frac"><span class="num">S</span><span class="den">100 g＋S</span></span> × 100%（S 为该温度下的溶解度数值）</div>
-      它是该温度下该溶质水溶液的<mark>最大质量分数</mark>（一定温度下，同种溶质的任何饱和溶液质量分数相等且为定值）。<br>
-      <b>经典例题数字</b>：20 ℃时氯化钠溶解度 S＝36 g，其饱和溶液 ω＝36÷(100＋36)×100%＝36÷136×100%≈<mark>26.5%</mark>，<b>绝不是 36%</b>！</div>
-  </div>
-
-  <div class="card">
-    <h3>考点 3-3　溶液的稀释、浓缩与混合计算 <span class="badge b-key">★ 重点</span></h3>
-    <table>
-      <thead><tr><th>操作类型</th><th>核心原理（抓不变量）</th><th>计算公式</th><th>易错点</th></tr></thead>
-      <tbody>
-        <tr><td><b>加水稀释</b></td><td>稀释前后<mark>溶质质量不变</mark></td><td>m(浓) × a% ＝ m(稀) × b%<br>m(加水)＝m(稀) − m(浓)<br>其中 m(稀)＝m(浓)＋m(加水)</td><td>稀释后的总水质量＝原浓液里的水＋新加的水，公式分母里的质量要加全；「所加的水」与「溶液中的水」别混淆</td></tr>
-        <tr><td><b>加稀溶液混合</b></td><td>混合后溶质总质量＝各部分溶质质量之和</td><td>m(混)·ω(混)＝m<sub>1</sub>·ω<sub>1</sub>＋m<sub>2</sub>·ω<sub>2</sub><br>m(混)＝m<sub>1</sub>＋m<sub>2</sub></td><td>质量分数不能简单算术平均（如 20% 和 10% 等质量混合才是 15%，不等质量按权重算）</td></tr>
-        <tr><td><b>蒸发溶剂浓缩</b></td><td>未析出晶体时溶质质量不变</td><td>m(原液)·ω(原)＝m(浓缩后液)·ω(浓)<br>m(蒸出的水)＝m(原液) − m(浓缩后液)</td><td>一旦析出晶体，剩余溶液已饱和，溶质质量减少；同温下饱和溶液浓度不变</td></tr>
-        <tr><td><b>加溶质或加浓液增浓</b></td><td>加溶质全溶：新溶质＝原溶质＋加入溶质</td><td>m(新液)＝m(原液)＋m(新溶)<br>新溶质按实际全部溶解量计入</td><td>加入的固体若没全溶，只能算溶解的那部分</td></tr>
-      </tbody>
-    </table>
-    <div class="warn-box"><b>⚠ 质量可以加、体积不能直接加</b>：分子之间有间隔，溶液混合后分子相互穿插占据空隙，所以 <mark>m(稀)＝m(浓)＋m(水) 成立，但 V(稀) ≠ V(浓)＋V(水)</mark>。需要体积时用质量除以密度换算，不能直接相加体积。</div>
-    <div class="tip-box"><b>典例精算（稀释）</b>：将 120 g 溶质质量分数为 20% 的食盐溶液稀释成 12% 的溶液，需加水多少克？<br>
-      解：设稀释后溶液质量为 x，则 120 g × 20%＝x × 12%，解得 x＝200 g。需加水的质量＝200 g－120 g＝<b>80 g</b>（溶质食盐 24 g 保持不变）。</div>
-  </div>
-
-  <div class="card">
-    <h3>考点 3-4　溶质质量分数与化学方程式的综合计算 <span class="badge b-hard">◆ 难点</span></h3>
-    <ul>
-      <li><strong>基本原则</strong>：在溶液中进行的反应，通常是<strong>溶质</strong>参与反应，溶剂（水）一般不参与（或有水生成）。化学方程式中对应的是<strong>纯净物</strong>的质量，所以<mark>必须把溶液质量乘以溶质质量分数换算成溶质质量，再代入化学方程式</mark>，绝不能把稀盐酸、稀硫酸溶液的总质量直接代入方程式！</li>
-      <li><strong>反应后溶液质量的两种求法</strong>：
-        <b>方法一（质量守恒法，最常用）</b>：
-        <div class="formula-big">反应后溶液质量 ＝ 反应前投入的所有溶液（及参与反应的可溶/反应固体）总质量 − 生成气体的质量 − 生成沉淀的质量 − 未溶解杂质的质量</div>
-        <b>方法二（溶液组成法）</b>：
-        <div class="formula-big">反应后溶液质量 ＝ 反应后溶质质量 ＋ 溶剂（水）质量（原有水 ＋ 反应生成的水）</div>
-      </li>
-      <li><strong>典例完整示范</strong>：6.5 g 锌粒与 100 g 溶质质量分数为 9.8% 的稀硫酸恰好完全反应（Zn＋H<sub>2</sub>SO<sub>4</sub>＝ZnSO<sub>4</sub>＋H<sub>2</sub>↑），求反应后所得溶液中溶质的质量分数。<br>
-        <b>解</b>：稀硫酸中纯 H<sub>2</sub>SO<sub>4</sub> 质量＝100 g×9.8%＝9.8 g（验算：Zn 65、H<sub>2</sub>SO<sub>4</sub> 98、ZnSO<sub>4</sub> 161、H<sub>2</sub> 2；6.5 g Zn 与 9.8 g H<sub>2</sub>SO<sub>4</sub> 正好完全反应）。<br>
-        设生成 H<sub>2</sub> 质量为 x，生成 ZnSO<sub>4</sub> 质量为 y：<br>
-        比例 65∶2＝6.5 g∶x → x＝0.2 g；比例 65∶161＝6.5 g∶y → y＝16.1 g。<br>
-        反应后溶液质量＝100 g＋6.5 g－0.2 g（逸出的氢气）＝<b>106.3 g</b>（用组成法验算：溶质 16.1 g＋水（100−9.8）g＝90.2 g → 16.1＋90.2＝106.3 g，两法一致！）。<br>
-        溶质质量分数＝16.1 g÷106.3 g×100%≈<b>15.1%</b>。</li>
-      <li><b>注意</b>：若加入的金属或碳酸盐样品含<b>不溶性杂质</b>，杂质不溶于水也不反应，求溶液质量时要通过「减杂质质量」扣除（或在反应前样品质量中只加反应的纯净部分）。</li>
-    </ul>
-  </div>
-
-  <div class="mnemonic-card">
-    <h3>课题 3 记忆口诀（配释义）</h3>
-    <div class="chant">
-      <div><span class="tag">口诀 1</span><b>「溶质比溶液，质量算百分；未溶的不算，分母要加全。」</b></div>
-      <p>释义：溶质质量分数＝溶质质量÷溶液质量×100%；溶液质量＝溶质＋溶剂，没溶解的固体不进公式。</p>
-      <div><span class="tag">口诀 2</span><b>「溶解度管百克水（剂），质量分数管百克液；二十度盐三十六，一三六分之三十六，二十六点五莫写三六。」</b></div>
-      <p>释义：S 基准是 100 g 溶剂，ω 基准是溶液质量。20 ℃食盐 S＝36 g，饱和溶液 ω＝36/136×100%≈26.5%。</p>
-      <div><span class="tag">口诀 3</span><b>「稀释加水溶质不变，浓乘浓率等稀乘稀；加水多少看稀减浓，体积切莫直接齐。」</b></div>
-      <p>释义：m(浓)×浓ω＝m(稀)×稀ω；加水的质量＝稀溶液质量−浓溶液质量；体积不能相加减。</p>
-      <div><span class="tag">口诀 4</span><b>「方程代入纯溶质，溶液莫代方程式；溶液质量守恒算，减掉气体和沉淀。」</b></div>
-      <p>释义：代入化学方程式的是纯溶质质量；反应后溶液质量用投入总质量减去气体、沉淀（及不溶杂质）。</p>
-    </div>
-  </div>
-</section>
-
-  
-<section class="topic-section" id="sec-zhenghe">
-  <div class="topic-banner">
-    <div class="topic-num">整理与提升</div>
-    <div>
-      <h2>整理与提升（全单元综合重难点扫雷）</h2>
-      <p class="sub">对应教材「整理与提升」模块 · 横向串起课题1～3 易混概念与高频失分陷阱</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>核心概念八组大对比（考前必看）</h3>
-    <table>
-      <thead><tr><th style="width:22%">易混对比组</th><th style="width:39%">关键区别点</th><th>一句话破题窍门</th></tr></thead>
-      <tbody>
-        <tr><td>溶液 / 乳浊液 / 悬浊液</td><td>溶质分子离子（溶液）／小液滴（乳浊）／固体小颗粒（悬浊）</td><td>只有溶液均一、稳定；悬浊沉淀、乳浊分层</td></tr>
-        <tr><td>溶解 / 乳化</td><td>溶质均匀分散成溶液（溶解）／大油滴变小油滴（乳化）</td><td>汽油去油是溶解；洗涤剂去油是乳化</td></tr>
-        <tr><td>溶解速率 / 溶解能力</td><td>快慢（受搅拌、颗粒、温度影响）／限度（只受溶质溶剂性质和温度影响）</td><td>搅拌只能提速，不能多溶</td></tr>
-        <tr><td>饱和 / 浓稀</td><td>能否再溶该溶质（限度状态）／溶质相对多少（浓度大小）</td><td>饱和不一定浓；同温同溶质饱和更浓</td></tr>
-        <tr><td>固体 S / 气体 S</td><td>100 g 溶剂、单位 g、只看温度／1 体积水、体积单位、看温度和压强</td><td>气体多一个「压强」条件</td></tr>
-        <tr><td>溶解度 S / 质量分数 ω</td><td>S 基准 100 g 溶剂、必饱和、单位 g；ω 基准溶液总质量、比值</td><td>ω<sub>饱</sub>＝S/(100＋S)×100%，百分号前的数值总小于 S（如 S＝36 时 ω≈26.5%）</td></tr>
-        <tr><td>溶解放热 / 化学反应放热</td><td>NaOH、浓硫酸溶解是放热；CaO 遇水、金属遇酸是化学反应放热</td><td>生石灰放热是 CaO＋H<sub>2</sub>O 反应</td></tr>
-        <tr><td>析出晶体后的母液</td><td>晶体析出后溶质减少、溶液仍为该晶体溶质的饱和溶液</td><td>母液里不是没有溶质，而是「溶到顶了」</td></tr>
-      </tbody>
-    </table>
-
-  </div>
-
-  <div class="card">
-    <h3>十大易错判断题（√ / × 扫雷速记）</h3>
-    <ol class="judge-list">
-      <li><b>×</b> 均一、稳定的液体一定是溶液。→ <span class="judge-ans">错在漏了「混合物」：水、酒精均一稳定但是纯净物。</span></li>
-      <li><b>×</b> 溶液一定是无色透明的。→ <span class="judge-ans">透明可以有颜色，如 CuSO<sub>4</sub> 蓝色、KMnO<sub>4</sub> 紫红色。</span></li>
-      <li><b>×</b> 某物质的饱和溶液不能再溶解任何溶质。→ <span class="judge-ans">只对「该溶质」饱和，还能溶解其他溶质。</span></li>
-      <li><b>×</b> 所有接近饱和的溶液都能通过降温变成饱和溶液。→ <span class="judge-ans">Ca(OH)<sub>2</sub> 等例外：升温才变饱和。</span></li>
-      <li><b>×</b> 饱和溶液升温后溶质质量分数一定减小。→ <span class="judge-ans">若未析出晶体且无增减，溶质溶剂没变，质量分数不变。</span></li>
-      <li><b>×</b> 固体溶解度定义中的 100 g 是指 100 g 溶液。→ <span class="judge-ans">100 g 是溶剂（水），不是溶液。</span></li>
-      <li><b>×</b> 降低温度一定能使氢氧化钙的不饱和溶液变成饱和溶液。→ <span class="judge-ans">方向反了，升温才对。</span></li>
-      <li><b>×</b> 搅拌、研碎可以增大固体物质的溶解度。→ <span class="judge-ans">只加快速率，不改变溶解度。</span></li>
-      <li><b>×</b> 稀释溶液时，加水前后溶液的总体积等于原体积加水的体积。→ <span class="judge-ans">体积不能相加，质量可以相加。</span></li>
-      <li><b>×</b> 配好的溶液装瓶时不小心洒出一半，溶质质量分数会变小。→ <span class="judge-ans">溶液均一，剩下的一半浓度不变。</span></li>
-    </ol>
-  </div>
-</section>
-
-  
-<section class="topic-section" id="sec-exp">
-  <div class="topic-banner">
-    <div class="topic-num">实验活动 6·7</div>
-    <div>
-      <h2>实验活动6、实验活动7 与 跨学科实践活动8</h2>
-      <p class="sub">人教版（2024）第九单元目录编排：实验活动6 一定溶质质量分数的氯化钠溶液的配制 · 实验活动7 粗盐中难溶性杂质的去除 · 跨学科实践活动8 海洋资源的综合利用与制盐</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>本模块思维导图（实验与拓展考点梳理）</h3>
-    <svg viewBox="0 0 1040 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="实验活动6、7与综合提升思维导图" style="width:100%;height:auto;display:block;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
-<rect x="0" y="0" width="1040" height="664" rx="14" fill="#fbf6ec" stroke="#e6d6ba"/>
-<path d="M442,96.5 C477.0,96.5 477.0,44.0 512,44.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="30" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="30" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="49" font-size="15.5" fill="#2f241b">固体五步：计算→称量→量取→溶解→装瓶贴标签</text>
-<path d="M442,96.5 C477.0,96.5 477.0,79.0 512,79.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="65" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="65" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="84" font-size="15.5" fill="#2f241b">例：50g 6%→3g NaCl＋47g(47mL)水，50mL量筒</text>
-<path d="M442,96.5 C477.0,96.5 477.0,114.0 512,114.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="100" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="100" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="119" font-size="15.5" fill="#2f241b">浓液稀释四步：计算→量取→混匀→装瓶贴标签</text>
-<path d="M442,96.5 C477.0,96.5 477.0,149.0 512,149.0" fill="none" stroke="#a8641c" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="135" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="135" width="5" height="28" rx="2" fill="#a8641c" opacity="0.85"/>
-<text x="526" y="154" font-size="15.5" fill="#2f241b">烧杯中溶解；标签写溶液名称和质量分数</text>
-<rect x="228" y="76.5" width="214" height="40" rx="9" fill="#f8ead2" stroke="#a8641c" stroke-width="1.6"/>
-<text x="240" y="101.5" font-size="15.5" font-weight="700" fill="#5c360f">实验活动6 配制</text>
-<path d="M442,271.0 C477.0,271.0 477.0,201.0 512,201.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="187" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="187" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="206" font-size="15.5" fill="#2f241b">原理：看m溶质和m水谁变大变小</text>
-<path d="M442,271.0 C477.0,271.0 477.0,236.0 512,236.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="222" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="222" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="241" font-size="15.5" fill="#2f241b">m质偏小：杂质/潮湿/洒落/左码右物用游码</text>
-<path d="M442,271.0 C477.0,271.0 477.0,271.0 512,271.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="257" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="257" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="276" font-size="15.5" fill="#2f241b">仰视量水→水多→ω小；俯视量水→水少→ω大</text>
-<path d="M442,271.0 C477.0,271.0 477.0,306.0 512,306.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="292" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="292" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="311" font-size="15.5" fill="#2f241b">浓液量取仰大俯小（浓液多→溶质多→ω大）</text>
-<path d="M442,271.0 C477.0,271.0 477.0,341.0 512,341.0" fill="none" stroke="#b23b2e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="327" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="327" width="5" height="28" rx="2" fill="#b23b2e" opacity="0.85"/>
-<text x="526" y="346" font-size="15.5" fill="#2f241b">配好装瓶洒出→不变；容器未干→ω小</text>
-<rect x="228" y="251.0" width="214" height="40" rx="9" fill="#faeae5" stroke="#b23b2e" stroke-width="1.6"/>
-<text x="240" y="276.0" font-size="15.5" font-weight="700" fill="#5c360f">误差分析</text>
-<path d="M442,445.5 C477.0,445.5 477.0,393.0 512,393.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="379" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="379" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="398" font-size="15.5" fill="#2f241b">流程：称量→溶解→过滤→蒸发→计算产率</text>
-<path d="M442,445.5 C477.0,445.5 477.0,428.0 512,428.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="414" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="414" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="433" font-size="15.5" fill="#2f241b">过滤一贴二低三靠；滤液浑浊须重滤</text>
-<path d="M442,445.5 C477.0,445.5 477.0,463.0 512,463.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="449" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="449" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="468" font-size="15.5" fill="#2f241b">玻璃棒：溶搅、滤引、蒸防溅、收转移</text>
-<path d="M442,445.5 C477.0,445.5 477.0,498.0 512,498.0" fill="none" stroke="#5b6e3a" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="484" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="484" width="5" height="28" rx="2" fill="#5b6e3a" opacity="0.85"/>
-<text x="526" y="503" font-size="15.5" fill="#2f241b">产率分母＝溶解的粗盐（5.0g减剩余量）</text>
-<rect x="228" y="425.5" width="214" height="40" rx="9" fill="#eef2e4" stroke="#5b6e3a" stroke-width="1.6"/>
-<text x="240" y="450.5" font-size="15.5" font-weight="700" fill="#5c360f">实验活动7 粗盐提纯</text>
-<path d="M442,585.0 C477.0,585.0 477.0,550.0 512,550.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="536" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="536" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="555" font-size="15.5" fill="#2f241b">海水→贮水池→蒸发池→结晶池</text>
-<path d="M442,585.0 C477.0,585.0 477.0,585.0 512,585.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="571" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="571" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="590" font-size="15.5" fill="#2f241b">母液（苦卤）：析出NaCl后的饱和溶液</text>
-<path d="M442,585.0 C477.0,585.0 477.0,620.0 512,620.0" fill="none" stroke="#3c5a6e" stroke-width="1.5" opacity="0.65"/>
-<rect x="512" y="606" width="506" height="28" rx="7" fill="#fffdf9" stroke="#e4d4b8" stroke-width="1"/>
-<rect x="512" y="606" width="5" height="28" rx="2" fill="#3c5a6e" opacity="0.85"/>
-<text x="526" y="625" font-size="15.5" fill="#2f241b">粗盐含泥沙（难溶）及MgCl₂、CaCl₂（可溶）</text>
-<rect x="228" y="565.0" width="214" height="40" rx="9" fill="#e7eff4" stroke="#3c5a6e" stroke-width="1.6"/>
-<text x="240" y="590.0" font-size="15.5" font-weight="700" fill="#5c360f">跨学科实践8 海水晒盐</text>
-<path d="M170,340.75 C199.0,340.75 199.0,96.5 228,96.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,340.75 C199.0,340.75 199.0,271.0 228,271.0" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,340.75 C199.0,340.75 199.0,445.5 228,445.5" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<path d="M170,340.75 C199.0,340.75 199.0,585.0 228,585.0" fill="none" stroke="#7a4a2b" stroke-width="2.6"/>
-<rect x="18" y="301.75" width="152" height="78" rx="12" fill="#f3ddba" stroke="#7a4a2b" stroke-width="2.2"/>
-<text x="94.0" y="333.75" text-anchor="middle" font-size="19" font-weight="700" fill="#5c360f">实验6·7</text>
-<text x="94.0" y="359.75" text-anchor="middle" font-size="16" font-weight="700" fill="#7a4a2b">综合提升</text>
-</svg>
-  </div>
-
-  <div class="card">
-    <h3>实验活动6　一定溶质质量分数的氯化钠溶液的配制 <span class="badge b-key">★ 重点</span> <span class="badge b-hard">◆ 难点</span></h3>
-    <p>（本实验也是课题3「配制一定溶质质量分数的溶液」的核心实验内容，二者一体掌握。）</p>
-    <h4>一、用固体氯化钠配制 50 g 溶质质量分数为 6% 的氯化钠溶液</h4>
-    <div class="flow-steps">
-      <div class="step-card"><b>① 计算</b><br>NaCl：50 g×6%＝<mark>3 g</mark><br>水：50−3＝<mark>47 g</mark>（47 mL）</div>
-      <div class="step-card"><b>② 称量</b><br>托盘天平称 3.0 g NaCl<br>两盘垫等质量称量纸<br>左物右码，倒入烧杯</div>
-      <div class="step-card"><b>③ 量取</b><br>选 <mark>50 mL 量筒</mark>（不用 100 mL）<br>量取 47 mL 水<br>接近刻度改用胶头滴管</div>
-      <div class="step-card"><b>④ 溶解</b><br>将量好的水倒入盛 NaCl 的<b>烧杯</b><br>玻璃棒搅拌，加速溶解</div>
-      <div class="step-card"><b>⑤ 装瓶贴标签</b><br>倒入<mark>细口瓶</mark>（瓶塞倒放）<br>标签写「<b>氯化钠溶液 6%</b>」（名称＋质量分数）</div>
-    </div>
-    <ul>
-      <li><strong>所需仪器</strong>：托盘天平（带砝码）、药匙、量筒、胶头滴管、烧杯、玻璃棒、细口瓶（试剂瓶）；其他用品：称量纸、空白标签、蒸馏水、氯化钠固体。腐蚀性药品（如 NaOH）须放在玻璃器皿（小烧杯/表面皿）中称量。</li>
-      <li><strong>操作规范三处常考</strong>：① 天平「左物右码」，称量纸两盘各垫一张（质量相等）；② 量筒读数时视线必须与液体<mark>凹液面最低处保持水平</mark>；③ 溶液在烧杯中配制，<b>不能在量筒里溶解</b>（防止沾损量筒或影响刻度准确性，玻璃棒搅拌也不能在量筒内随意碰壁），玻璃棒作用仅为搅拌加快溶解（<b>不改变溶解度，也不改变最终溶质质量</b>）。</li>
-    </ul>
-
-    <h4>二、用浓溶液稀释配制稀溶液（如用 6% 的 NaCl 溶液配 50 g 3% 的溶液）</h4>
-    <ul>
-      <li><strong>计算</strong>：需 6% 的 NaCl 溶液质量＝50 g×3%÷6%＝<mark>25 g</mark>，体积 V＝25 g÷1.04 g/cm<sup>3</sup>≈<b>24 mL</b>；需加水质量＝50−25＝<mark>25 g</mark>（体积 <b>25 mL</b>）。</li>
-      <li><strong>步骤（比固体配少「称量」步）</strong>：<b>计算 → 量取 → 混匀 → 装瓶贴标签</b>。</li>
-      <li><strong>仪器差异</strong>：用量筒、胶头滴管分别量取浓溶液和水，倒入烧杯用玻璃棒混匀即可——<b>不需要托盘天平和药匙</b>。</li>
-    </ul>
-
-    <h4>三、误差分析总表（核心抓手：ω＝m质/(m质＋m剂)）</h4>
-    <div class="tip-box"><b>万能分析法</b>：先判断操作让「溶质质量 m质」变大还是变小，再判断「溶剂水质量 m水」变大还是变小。溶质减少或水增多 → ω 偏小；溶质增多或水减少 → ω 偏大。配好后溶液已均一，倒出多少都不改变浓度！</div>
-    <table>
-      <thead><tr><th>结果变化</th><th>典型操作原因（配制 50 g 6% NaCl 溶液情境）</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><b>溶质质量分数偏小</b><br>（溶质少或水多）</td>
-          <td>
-            <b>① 溶质减少</b>：试剂含杂质或潮湿未干燥；称量时「左码右物」<mark>且使用了游码</mark>（药品实际质量＝砝码−游码＜砝码＋游码）；转移固体到烧杯时洒落或未能全部转移；称量前天平指针偏左。<br>
-            <b>② 水偏多</b>：量取水时<b>仰视</b>读数（读数偏小、实际量多）；溶解用的烧杯事先未擦干有水；稀释时用于混合的烧杯不干燥。<br>
-            <b>③ 稀释特例</b>：量取浓溶液时<b>俯视</b>读数（实际量取的浓溶液偏少 → 溶质偏少）。
-          </td>
-        </tr>
-        <tr>
-          <td><b>溶质质量分数偏大</b><br>（溶质多或水少）</td>
-          <td>
-            <b>① 溶质增多</b>：砝码生锈（实际偏重）；称量前天平指针偏右。<br>
-            <b>② 水减少</b>：量取水时<b>俯视</b>读数（读数偏大、实际量少）；往烧杯中倒水时少量水洒出。<br>
-            <b>③ 稀释特例</b>：量取浓溶液时<b>仰视</b>读数（实际量取的浓溶液偏多 → 溶质偏多）。
-          </td>
-        </tr>
-        <tr>
-          <td><b>溶质质量分数不变</b></td>
-          <td>左右物码放反但<b>未使用游码</b>；配好的溶液装瓶时少量洒出（均一性）；玻璃棒搅拌时间长短（未完全溶解除外）。</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="warn-box"><b>⚠ 读数方向「双簧陷阱」对比（务必分清量的是「水」还是「浓溶液」）</b>：<br>
-      • <b>量水时</b>：仰视 → 实际水量<b>多</b> → 浓度<b>偏小</b>；俯视 → 实际水量<b>少</b> → 浓度<b>偏大</b>。（口诀：「仰水多浓小，俯水少浓大」）<br>
-      • <b>量浓溶液（提供溶质）时</b>：仰视 → 实际浓液量得<b>多</b> → 溶质多 → 浓度<b>偏大</b>；俯视 → 浓液量得<b>少</b> → 溶质少 → 浓度<b>偏小</b>。<br>
-      • <b>若「读数时量筒里液体的量」本身固定</b>（如先量好水再倒入烧杯、水洒在外面了）：洒多少水就少了多少水 → 溶剂少 → ω 偏大，与读数方向无关，看清题干操作发生在「读量时」还是「倒洒时」！</div>
-  </div>
-
-  <div class="card">
-    <h3>实验活动7　粗盐中难溶性杂质的去除 <span class="badge b-key">★ 重点</span></h3>
-    <ul>
-      <li><strong>实验原理</strong>：粗盐中主要含氯化钠（<b>易溶于水</b>），同时含泥沙等<b>难溶性杂质</b>和氯化镁、氯化钙等<b>可溶性杂质</b>。利用溶解度差异，通过溶解、过滤除去难溶性杂质，再蒸发结晶得到精盐。</li>
-      <li><strong>注意结论</strong>：本实验只能除去<mark>难溶性杂质</mark>，除不去氯化镁、氯化钙等可溶性杂质，所以得到的精盐<b>仍然是混合物</b>，不是纯净氯化钠！</li>
-    </ul>
-    <h4>五步实验流程与玻璃棒作用</h4>
-    <table>
-      <thead><tr><th style="width:14%">步骤</th><th style="width:56%">规范操作与关键点</th><th>玻璃棒的作用</th></tr></thead>
-      <tbody>
-        <tr><td><b>1. 称量</b></td><td>用托盘天平称取 <b>5.0 g</b> 粗盐（左物右码，垫称量纸）。</td><td>（本步不用）</td></tr>
-        <tr><td><b>2. 溶解</b></td><td>在烧杯中盛 <b>10 mL 水</b>，用药匙逐渐加入粗盐、边加边搅拌，<mark>直到不再溶解为止</mark>，<b>称量剩余粗盐的质量</b>并记录（算出产率分母的关键！）。</td><td><b>搅拌，加速溶解</b>（让能溶的充分溶）</td></tr>
-        <tr><td><b>3. 过滤</b></td><td>将烧杯中的液体沿玻璃棒倒入过滤器，操作严格遵循<mark>「一贴、二低、三靠」</mark>；若滤液浑浊，应查明原因并<b>重新过滤</b>。</td><td><b>引流</b>（防止液体外洒、冲破滤纸）</td></tr>
-        <tr><td><b>4. 蒸发</b></td><td>将澄清滤液倒入<b>蒸发皿</b>，用酒精灯加热；当蒸发皿中<mark>出现较多固体时停止加热</mark>，用余热把剩余滤液蒸干（不能持续猛烧到全干，防止固体或液滴飞溅）。</td><td><b>不断搅拌，使受热均匀，防止局部温度过高造成液滴飞溅</b></td></tr>
-        <tr><td><b>5. 计算产率</b></td><td>用玻璃棒把蒸发皿中的精盐固体转移到滤纸上，称量精盐质量后回收到指定容器，计算产率。</td><td><b>转移固体</b></td></tr>
-      </tbody>
-    </table>
-
-    <div class="grid-2">
-      <div class="sub-card">
-        <h4>过滤「一贴、二低、三靠」详解</h4>
-        <ul>
-          <li><b>一贴</b>：滤纸紧贴漏斗内壁（滤纸与漏斗壁间无气泡）。</li>
-          <li><b>二低</b>：① 滤纸边缘低于漏斗口（边缘）——防液体从漏斗壁缝隙绕过滤纸；② 漏斗内液面低于滤纸边缘——防液体未经滤纸过滤直接流下。</li>
-          <li><b>三靠</b>：① 倾倒液体的烧杯嘴紧靠玻璃棒（靠引流）；② 玻璃棒下端轻靠<b>三层滤纸一侧</b>（不能靠单层薄处，防戳破滤纸）；③ 漏斗下端管口紧靠接收烧杯内壁（防滤液滴溅）。</li>
-        </ul>
-      </div>
-      <div class="sub-card">
-        <h4>产率计算与误差分析（新教材规范）</h4>
-        <div class="formula-big">精盐产率 ＝ <span class="frac"><span class="num">m(精盐)</span><span class="den">m(溶解的粗盐)</span></span> × 100%</div>
-        <p>其中分母 <b>m(溶解的粗盐)</b>＝称取的粗盐总质量 − 剩余未溶粗盐质量（如 5.0 g − 0.5 g＝4.5 g）。</p>
-        <ul>
-          <li><b>产率偏低原因</b>：过滤时滤液溅到漏斗外；蒸发时液滴飞溅严重；转移精盐时有洒落或玻璃棒/蒸发皿上残留未全部称量。</li>
-          <li><b>产率偏高原因</b>：蒸发时水分未完全蒸干（精盐里含水增重）；精盐未干燥彻底或称量读数偏大。</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>跨学科实践活动8　海洋资源的综合利用与制盐（考点融合） <span class="badge b-key">★ 重点情境</span></h3>
-    <div class="flow-steps">
-      <div class="step-card"><b>海水</b><br>含 NaCl 及少量 MgCl<sub>2</sub>、CaCl<sub>2</sub>、泥沙等</div>
-      <div class="step-card"><b>① 贮水池</b><br>初步沉降泥沙<br>海水成分基本不变</div>
-      <div class="step-card"><b>② 蒸发池</b><br>风吹日晒蒸发水分<br>盐水逐渐浓缩</div>
-      <div class="step-card"><b>③ 结晶池</b><br>继续蒸发至饱和<br><b>析出 NaCl 晶体</b></div>
-      <div class="step-card"><b>粗盐 ＋ 母液</b><br>母液（苦卤）为食盐<b>饱和溶液</b>，可进一步提取镁、钾盐等</div>
-    </div>
-    <ul>
-      <li><strong>原理定位</strong>：海水晒盐利用的是<b>蒸发结晶</b>（因为 NaCl 溶解度受温度影响小），对应贮水池→蒸发池→结晶池流程。</li>
-      <li><strong>母液性质（必考）</strong>：析出 NaCl 晶体后的母液（苦卤）一定是<b>氯化钠的饱和溶液</b>（不能继续溶解 NaCl），但仍是其他溶质的不饱和溶液，富含氯化镁、氯化钾等可进一步综合利用。</li>
-      <li><strong>粗盐成分与提纯串联</strong>：结晶池所得的粗盐仍含难溶性泥沙和可溶性的氯化镁、氯化钙，粗盐提纯分两步走——初中教材现阶段用「溶解→过滤→蒸发」除去<mark>难溶性杂质</mark>（实验活动7）；若中考拓展题要求除去 Mg<sup>2+</sup>、Ca<sup>2+</sup> 等可溶性杂质，则需要额外加入化学沉淀剂（属后续酸碱盐知识）。</li>
-    </ul>
-  </div>
-
-  <div class="mnemonic-card">
-    <h3>实验活动 6·7 记忆口诀（配释义）</h3>
-    <div class="chant">
-      <div><span class="tag">口诀 1</span><b>「固体配液：算、称、量、溶、装；浓液稀释：算、量、混、装。量筒就近往大选，烧杯里面溶固体；标签写上溶液名，再把浓度标上去。」</b></div>
-      <p>释义：固体五步计算、称量、量取、溶解、装瓶贴标签；浓溶液稀释四步无「称量」，改「量取、混匀」。量筒选略大且最接近的规格（47 mL 用 50 mL），不能在量筒里溶解，标签写名称和溶质质量分数。</p>
-      <div><span class="tag">口诀 2</span><b>「溶质少浓度小，水多了也变小；溶质多水变少，浓度偏大跑不了。仰视水多浓度小，俯视水少浓度大；左码右物用游码，实际药品称少啦；配好洒出无影响，均一性靠得住它。」</b></div>
-      <p>释义：误差分析只需看溶质和水的质量增减；量水仰视多水（小）、俯视少水（大）；左码右物且动游码时 m物＝m码−m游 导致药品偏少；配好后洒出浓度不变。</p>
-      <div><span class="tag">口诀 3</span><b>「一贴二低三靠严：滤纸贴壁无气泡，纸边低于漏斗沿、液面再比纸边低；烧杯嘴靠玻璃棒，棒端轻靠三层纸，漏斗颈尖靠杯壁。」</b></div>
-      <p>释义：过滤操作三字诀逐句对应：滤纸紧贴漏斗壁；滤纸边缘低于漏斗边缘、液面低于滤纸边缘；烧杯嘴靠玻璃棒、玻璃棒下端靠三层滤纸、漏斗下端管口靠烧杯内壁。</p>
-      <div><span class="tag">口诀 4</span><b>「溶搅滤引蒸防溅，转移固体用玻棒；称剩粗盐分母准，溶解粗盐作分母；较多固体停加热，余热蒸干莫烧干。」</b></div>
-      <p>释义：粗盐提纯四步玻璃棒作用分别为加速溶解、引流、防液滴飞溅、转移固体；产率分母用「实际溶解的粗盐质量」；出现较多固体即停热防飞溅。</p>
-    </div>
-  </div>
-</section>
-
-
-  
-<section class="topic-section page-break" id="sec-mcq">
-  <div class="topic-banner">
-    <div class="topic-num">实战检测</div>
-    <div>
-      <h2>第九单元原创选择题（共 30 题 · 按 2024 教材顺序排列考点）</h2>
-      <p class="sub">题号顺序：课题1（1～7） → 课题2（8～18，其中 15、16 为读图题） → 课题3（19～25） → 实验活动6·7（26～30）；「整理与提升」综合考点已融入各组中后段题目</p>
-    </div>
-  </div>
-  <div class="card">
-    <h3>选择题考点分布对照表</h3>
-    <table>
-      <thead><tr><th>教材模块顺序</th><th>题号</th><th>分布的核心考点</th><th>难度层次</th></tr></thead>
-      <tbody>
-        <tr><td>课题1 溶液及其应用</td><td>1～7</td><td>概念特征、能否形成溶液、溶质溶剂、反应后溶质、速率与能力、乳化、吸放热与压强</td><td>基础为主＋易错＋热效应综合</td></tr>
-        <tr><td>课题2 溶解度</td><td>8～18</td><td>饱和概念与判断、转化、Ca(OH)₂ 特例、S 四要素与分级、结晶与提纯、曲线读点与综合、质量比、气体溶解度</td><td>基础＋中档＋难点综合（含读图）</td></tr>
-        <tr><td>课题3 溶质的质量分数</td><td>19～25</td><td>基本计算、S 与 ω 换算、加水稀释、方程式综合计算、均一性与浓度变化、固体配液、浓液稀释</td><td>基础＋易错＋综合计算</td></tr>
-        <tr><td>整理与提升（融入）</td><td>10、16、23、28 等</td><td>转化中质量分数变化、曲线四大陷阱、均一性辨析、量浓液与量水误差对比</td><td>难点＋综合（穿插对应课题位置）</td></tr>
-        <tr><td>实验活动6·7（含跨学科实践8海水晒盐考点）</td><td>26～30（海水晒盐另见 13、14、29 题）</td><td>配制操作规范、固体配液误差、稀释误差、粗盐过滤与蒸发、产率计算与误差</td><td>基础＋易错＋综合</td></tr>
-      </tbody>
-    </table>
-    <p class="note-line">建议用法：课前或课堂检测时点击右上角「打印学生版（无答案）」直接 A4 打印题目给学生；教师备课或课后核对点击「打印教师版（含答案解析）」。</p>
-  </div>
-
-<div class="group-title">课题1 溶液及其应用</div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">1．下列关于溶液的说法正确的是</div>
-        <span class="q-tags">溶液的概念与特征 · 基础</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>均一、稳定的液体一定是溶液</div><div class="q-opt"><span class="opt-letter">B.</span>溶液一定是无色透明的液体</div><div class="q-opt"><span class="opt-letter">C.</span>溶液是均一、稳定的混合物，各部分性质完全相同</div><div class="q-opt"><span class="opt-letter">D.</span>只要外界条件不变，久置后溶液中的溶质会下沉析出</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">2．将下列物质分别加入足量水中并充分振荡，能形成溶液的是</div>
-        <span class="q-tags">溶液与浊液的形成 · 基础</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>面粉</div><div class="q-opt"><span class="opt-letter">B.</span>食盐</div><div class="q-opt"><span class="opt-letter">C.</span>植物油</div><div class="q-opt"><span class="opt-letter">D.</span>细泥沙</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">3．下列溶液中溶质和溶剂的判断正确的是</div>
-        <span class="q-tags">溶质与溶剂的判断 · 中档</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>碘酒——溶质是碘，溶剂是水</div><div class="q-opt"><span class="opt-letter">B.</span>75%的医用酒精——溶质是水，溶剂是酒精</div><div class="q-opt"><span class="opt-letter">C.</span>生石灰加入足量水中所得溶液——溶质是氧化钙，溶剂是水</div><div class="q-opt"><span class="opt-letter">D.</span>稀盐酸——溶质是氯化氢，溶剂是水</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">4．将一定量锌粒加入稀硫酸中，充分反应后过滤，无锌粒剩余且稀硫酸有剩余。则所得滤液中的溶质是</div>
-        <span class="q-tags">反应后溶液中溶质的判断 · 难点</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>只有 ZnSO<sub>4</sub></div><div class="q-opt"><span class="opt-letter">B.</span>ZnSO<sub>4</sub> 和 H<sub>2</sub>SO<sub>4</sub></div><div class="q-opt"><span class="opt-letter">C.</span>只有 H<sub>2</sub>SO<sub>4</sub></div><div class="q-opt"><span class="opt-letter">D.</span>Zn 和 ZnSO<sub>4</sub></div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">5．下列说法主要说明「外界条件影响溶解速率」，而不改变物质溶解能力的是</div>
-        <span class="q-tags">溶解能力与溶解速率辨析 · 易错</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>碘几乎不溶于水，却能溶于汽油</div><div class="q-opt"><span class="opt-letter">B.</span>20 ℃时硝酸钾比氢氧化钙易溶于水</div><div class="q-opt"><span class="opt-letter">C.</span>高锰酸钾易溶于水，而碘难溶于水</div><div class="q-opt"><span class="opt-letter">D.</span>搅拌、研碎和适当升温能加快食盐在水中的溶解</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">6．用洗涤剂和用汽油都可以去除衣服上的油污，下列对二者原理的分析正确的是</div>
-        <span class="q-tags">乳化与溶解的区别 · 中档</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>洗涤剂利用乳化作用，使油污分散成细小液滴形成乳浊液随水冲走；汽油利用溶解作用使油污溶解</div><div class="q-opt"><span class="opt-letter">B.</span>二者都是利用溶解作用，最终都形成均一、稳定的溶液</div><div class="q-opt"><span class="opt-letter">C.</span>乳化作用把油分子变成了水分子，属于化学变化</div><div class="q-opt"><span class="opt-letter">D.</span>洗涤剂乳化后形成的液体均一、稳定，属于溶液</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">7．在密闭广口瓶侧管连接 U 形管左端的装置中，广口瓶内小试管盛有某种固体，U 形管内液面初始相平。向小试管中加入适量水，观察到 U 形管「左高右低」，则该固体可能是</div>
-        <span class="q-tags">溶解热效应与压强综合 · 综合</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>氯化钠</div><div class="q-opt"><span class="opt-letter">B.</span>氢氧化钠固体</div><div class="q-opt"><span class="opt-letter">C.</span>硝酸铵</div><div class="q-opt"><span class="opt-letter">D.</span>氧化钙</div></div>
-    </div>
-<div class="group-title">课题2 溶解度</div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">8．下列关于饱和溶液与不饱和溶液的说法正确的是</div>
-        <span class="q-tags">饱和溶液的概念与判断 · 基础</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>饱和溶液是指不能继续溶解任何物质的溶液</div><div class="q-opt"><span class="opt-letter">B.</span>溶液中只要有未溶解的固体，该溶液就对所有溶质都饱和</div><div class="q-opt"><span class="opt-letter">C.</span>一定温度下，向某饱和溶液中继续加入该溶质并充分搅拌，溶液的质量不变</div><div class="q-opt"><span class="opt-letter">D.</span>饱和溶液一定是浓溶液，不饱和溶液一定是稀溶液</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">9．硝酸钾的溶解度随温度升高而增大。要使接近饱和的硝酸钾溶液转化为饱和溶液，下列方法不可行的是</div>
-        <span class="q-tags">不饱和溶液转化为饱和溶液 · 基础</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>加入硝酸钾固体</div><div class="q-opt"><span class="opt-letter">B.</span>恒温蒸发部分水</div><div class="q-opt"><span class="opt-letter">C.</span>升高溶液温度</div><div class="q-opt"><span class="opt-letter">D.</span>降低溶液温度</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">10．氢氧化钙（熟石灰）的溶解度随温度升高而减小。关于氢氧化钙溶液，下列说法正确的是</div>
-        <span class="q-tags">氢氧化钙溶解度特例 · 难点</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>将其不饱和溶液降温可转化为饱和溶液</div><div class="q-opt"><span class="opt-letter">B.</span>向饱和石灰水中加入少量食盐固体，食盐也不能溶解</div><div class="q-opt"><span class="opt-letter">C.</span>升高温度可使其不饱和溶液变为饱和溶液，且溶质质量分数一定不变</div><div class="q-opt"><span class="opt-letter">D.</span>将其饱和溶液升高温度，若有固体析出，剩余溶液仍为饱和溶液且溶质质量分数减小</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">11．已知 20 ℃时氯化钠的溶解度为 36 g，下列理解正确的是</div>
-        <span class="q-tags">固体溶解度的四要素与含义 · 易错</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>20 ℃时，50 g 水中最多能溶解 18 g 氯化钠</div><div class="q-opt"><span class="opt-letter">B.</span>20 ℃时，100 g 氯化钠饱和溶液中含有 36 g 氯化钠</div><div class="q-opt"><span class="opt-letter">C.</span>20 ℃时，在 100 g 水中加入 40 g 氯化钠，充分搅拌后溶液质量为 140 g</div><div class="q-opt"><span class="opt-letter">D.</span>氯化钠的溶解度与温度无关</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">12．20 ℃时，某固体物质在水中的溶解度为 0.5 g，则该物质的溶解性属于</div>
-        <span class="q-tags">溶解度与溶解性分级 · 基础</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>易溶</div><div class="q-opt"><span class="opt-letter">B.</span>可溶</div><div class="q-opt"><span class="opt-letter">C.</span>微溶</div><div class="q-opt"><span class="opt-letter">D.</span>难溶</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">13．青海湖地区有「夏季晒盐，冬季捞碱」的说法（盐指 NaCl，碱指 Na<sub>2</sub>CO<sub>3</sub>）。对其化学原理的解释正确的是</div>
-        <span class="q-tags">结晶方法与生活应用 · 中档</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>NaCl 和 Na<sub>2</sub>CO<sub>3</sub> 的溶解度都随温度升高而减小</div><div class="q-opt"><span class="opt-letter">B.</span>晒盐利用蒸发结晶（NaCl 溶解度受温度影响小）；捞碱利用降温结晶（Na<sub>2</sub>CO<sub>3</sub> 溶解度随温度降低显著减小而析出）</div><div class="q-opt"><span class="opt-letter">C.</span>夏季温度高，Na<sub>2</sub>CO<sub>3</sub> 溶解度减小而析出</div><div class="q-opt"><span class="opt-letter">D.</span>冬季气温低，水分蒸发加快，使 NaCl 大量析出</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">14．硝酸钾（KNO<sub>3</sub>）固体中混有少量氯化钠（NaCl），要提纯硝酸钾，合理的实验操作顺序是</div>
-        <span class="q-tags">结晶法分离与提纯 · 难点</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>加水溶解→蒸发结晶→趁热过滤→洗涤干燥</div><div class="q-opt"><span class="opt-letter">B.</span>加水溶解→直接过滤→蒸发滤液</div><div class="q-opt"><span class="opt-letter">C.</span>加水溶解→降温结晶→将滤液蒸干</div><div class="q-opt"><span class="opt-letter">D.</span>加水溶解→蒸发浓缩→降温结晶（冷却热饱和溶液）→过滤→洗涤干燥</div></div>
-    </div>
-
-  <div class="keep-group">
-    <div class="fig-shared">
-      <div class="cap">读图题组用图：甲、乙、丙三种物质的溶解度曲线（第 15、16 题共用）</div>
-      <svg viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="甲、乙、丙三种物质的溶解度曲线" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;font-family:'Microsoft YaHei',sans-serif;">
-<rect x="0" y="0" width="640" height="430" rx="12" fill="#fffdf9" stroke="#d8c3a5"/>
-<line x1="80" y1="270" x2="570" y2="270" stroke="#eadfcd" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="56" y="275" font-size="14" fill="#4a3525">20</text>
-<line x1="80" y1="225" x2="570" y2="225" stroke="#eadfcd" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="56" y="230" font-size="14" fill="#4a3525">30</text>
-<line x1="80" y1="180" x2="570" y2="180" stroke="#eadfcd" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="56" y="185" font-size="14" fill="#4a3525">40</text>
-<line x1="220" y1="40" x2="220" y2="360" stroke="#d8cbb6" stroke-width="1.2" stroke-dasharray="4,4"/>
-<text x="212" y="380" font-size="15" font-weight="700" fill="#4a3525">t₁</text>
-<line x1="420" y1="40" x2="420" y2="360" stroke="#d8cbb6" stroke-width="1.2" stroke-dasharray="4,4"/>
-<text x="412" y="380" font-size="15" font-weight="700" fill="#4a3525">t₂</text>
-<line x1="80" y1="360" x2="595" y2="360" stroke="#4a3525" stroke-width="2"/>
-<line x1="80" y1="360" x2="80" y2="28" stroke="#4a3525" stroke-width="2"/>
-<text x="58" y="365" font-size="14" fill="#4a3525">0</text>
-<text x="560" y="383" font-size="14" fill="#4a3525">t/℃</text>
-<text x="20" y="32" font-size="14" fill="#4a3525">S/g</text>
-<path d="M100,325 Q170,285 220,270 Q315,232 420,180 Q495,130 560,105" fill="none" stroke="#a8641c" stroke-width="3.2"/>
-<path d="M100,240 Q170,228 220,225 Q320,205 420,180 Q490,158 560,150" fill="none" stroke="#5b6e3a" stroke-width="3.2"/>
-<path d="M100,140 Q220,172 340,222 Q450,270 560,300" fill="none" stroke="#b23b2e" stroke-width="3.2"/>
-<text x="564" y="102" font-size="16" font-weight="700" fill="#8a4f14" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">甲</text>
-<text x="564" y="152" font-size="16" font-weight="700" fill="#47582b" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">乙</text>
-<text x="564" y="304" font-size="16" font-weight="700" fill="#9c2e22" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">丙</text>
-<circle cx="220" cy="270" r="4.5" fill="#a8641c"/>
-<circle cx="220" cy="225" r="4.5" fill="#5b6e3a"/>
-<text x="196" y="262" font-size="13" font-weight="700" fill="#8a4f14" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">20</text>
-<circle cx="420" cy="180" r="5.5" fill="#7a4a2b"/>
-<text x="430" y="170" font-size="13.5" font-weight="700" fill="#5c360f" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">交点</text>
-<circle cx="220" cy="315" r="5" fill="#3c5a6e"/>
-<text x="232" y="332" font-size="15" font-weight="700" fill="#2c4556" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">P</text>
-<circle cx="420" cy="122" r="5" fill="#b23b2e"/>
-<text x="432" y="126" font-size="15" font-weight="700" fill="#9c2e22" style="paint-order:stroke;stroke:#fffdf9;stroke-width:5;">M</text>
-</svg>
-    </div>
-
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">15．如图是甲、乙、丙三种物质的溶解度曲线（单位：g）。下列说法正确的是</div>
-        <span class="q-tags">溶解度曲线的点与交点 · 中档</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>t<sub>1</sub> ℃时，三种物质的溶解度大小关系为 甲＞乙＞丙</div><div class="q-opt"><span class="opt-letter">B.</span>t<sub>2</sub> ℃时，甲、乙两物质的溶解度相等，均为 40 g</div><div class="q-opt"><span class="opt-letter">C.</span>丙物质的溶解度随温度的升高而增大</div><div class="q-opt"><span class="opt-letter">D.</span>M 点表示 t<sub>2</sub> ℃时甲的不饱和溶液</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">16．继续结合上题甲、乙、丙的溶解度曲线，下列说法正确的是</div>
-        <span class="q-tags">溶解度曲线的综合应用与陷阱 · 综合</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>t<sub>1</sub> ℃时，P 点所示溶液是甲的不饱和溶液，只升高温度可使其变为饱和溶液</div><div class="q-opt"><span class="opt-letter">B.</span>将 t<sub>2</sub> ℃时甲、乙的饱和溶液分别降温到 t<sub>1</sub> ℃，析出晶体的质量一定是甲大于乙</div><div class="q-opt"><span class="opt-letter">C.</span>乙（缓升型）中混有少量甲（陡升型），可用蒸发结晶的方法提纯乙</div><div class="q-opt"><span class="opt-letter">D.</span>将 t<sub>2</sub> ℃时丙的饱和溶液降温到 t<sub>1</sub> ℃，溶液变为不饱和溶液，且溶质质量分数减小</div></div>
-    </div>
-  </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">17．20 ℃时氯化钠的溶解度为 36 g，则 20 ℃时氯化钠饱和溶液中溶质、溶剂、溶液的质量比为</div>
-        <span class="q-tags">饱和溶液中质量比的换算 · 中档</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>36∶100∶136</div><div class="q-opt"><span class="opt-letter">B.</span>36∶100∶100</div><div class="q-opt"><span class="opt-letter">C.</span>9∶25∶36</div><div class="q-opt"><span class="opt-letter">D.</span>36∶136∶100</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">18．下列生活现象与气体溶解度变化规律的对应关系正确的是</div>
-        <span class="q-tags">气体溶解度的影响因素与应用 · 基础</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>打开汽水瓶盖有气泡冒出——瓶内压强增大，CO<sub>2</sub> 溶解度增大</div><div class="q-opt"><span class="opt-letter">B.</span>喝了汽水后容易打嗝——胃内温度较高，气体溶解度增大</div><div class="q-opt"><span class="opt-letter">C.</span>夏季午后鱼塘里的鱼容易「浮头」——水温升高，氧气溶解度增大</div><div class="q-opt"><span class="opt-letter">D.</span>喝了汽水后容易打嗝——胃内温度较高，气体溶解度减小</div></div>
-    </div>
-<div class="group-title">课题3 溶质的质量分数</div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">19．将 25 g 氯化钠加入 100 g 水中，充分搅拌全部溶解，所得溶液中溶质的质量分数为</div>
-        <span class="q-tags">质量分数的基本计算 · 易错</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>20%</div><div class="q-opt"><span class="opt-letter">B.</span>25%</div><div class="q-opt"><span class="opt-letter">C.</span>80%</div><div class="q-opt"><span class="opt-letter">D.</span>125%</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">20．20 ℃时氯化钠的溶解度为 36 g，则该温度下氯化钠饱和溶液的溶质质量分数约为</div>
-        <span class="q-tags">溶解度与饱和溶液质量分数换算 · 易错</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>36%</div><div class="q-opt"><span class="opt-letter">B.</span>28.6%</div><div class="q-opt"><span class="opt-letter">C.</span>72%</div><div class="q-opt"><span class="opt-letter">D.</span>26.5%</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">21．现有 100 g 溶质质量分数为 20% 的食盐溶液，要稀释成溶质质量分数为 10% 的溶液，需要加水的质量是</div>
-        <span class="q-tags">溶液加水稀释的计算 · 基础</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>50 g</div><div class="q-opt"><span class="opt-letter">B.</span>80 g</div><div class="q-opt"><span class="opt-letter">C.</span>100 g</div><div class="q-opt"><span class="opt-letter">D.</span>200 g</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">22．足量铁粉与 100 g 溶质质量分数为 9.8% 的稀硫酸恰好完全反应（Fe＋H<sub>2</sub>SO<sub>4</sub>＝FeSO<sub>4</sub>＋H<sub>2</sub>↑）。反应后所得溶液的质量为</div>
-        <span class="q-tags">与化学方程式综合的计算 · 综合</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>105.6 g</div><div class="q-opt"><span class="opt-letter">B.</span>105.4 g</div><div class="q-opt"><span class="opt-letter">C.</span>100.2 g</div><div class="q-opt"><span class="opt-letter">D.</span>115.2 g</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">23．关于溶液溶质质量分数的变化，下列说法正确的是</div>
-        <span class="q-tags">溶液均一性与质量分数变化判断 · 难点</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>从 100 g 溶质质量分数为 20% 的食盐溶液中取出 10 g，剩余溶液的溶质质量分数仍为 20%</div><div class="q-opt"><span class="opt-letter">B.</span>某温度下向饱和食盐水中加入食盐固体并充分搅拌，溶质质量分数增大</div><div class="q-opt"><span class="opt-letter">C.</span>对不饱和溶液恒温蒸发溶剂（尚未析出晶体），溶质质量分数不变</div><div class="q-opt"><span class="opt-letter">D.</span>某饱和溶液升温变为不饱和溶液（无晶体析出，未增减溶质溶剂），溶质质量分数减小</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">24．实验室要用固体氯化钠配制 50 g 溶质质量分数为 6% 的氯化钠溶液，下列说法正确的是</div>
-        <span class="q-tags">固体配制溶液的计算与仪器 · 基础</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>需要氯化钠 6 g、水 44 g</div><div class="q-opt"><span class="opt-letter">B.</span>量取 47 mL 水时最好选用 100 mL 量筒</div><div class="q-opt"><span class="opt-letter">C.</span>溶解操作在量筒中进行，并用玻璃棒搅拌</div><div class="q-opt"><span class="opt-letter">D.</span>需用托盘天平、量筒、胶头滴管、烧杯、玻璃棒等仪器，且应在烧杯中溶解</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">25．用溶质质量分数为 6% 的氯化钠溶液（密度约为 1.04 g/cm<sup>3</sup>）配制 50 g 溶质质量分数为 3% 的氯化钠溶液，下列说法正确的是</div>
-        <span class="q-tags">浓溶液稀释配制与步骤 · 中档</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>需 6% 溶液 25 g，另需加水 50 g</div><div class="q-opt"><span class="opt-letter">B.</span>该稀释过程仍需用托盘天平称取氯化钠固体</div><div class="q-opt"><span class="opt-letter">C.</span>需 6% 溶液 25 g（体积约 24 mL），加水 25 g（25 mL）</div><div class="q-opt"><span class="opt-letter">D.</span>稀释前后溶液的体积可以直接相加</div></div>
-    </div>
-<div class="group-title">实验活动6·7 溶液配制与粗盐提纯</div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">26．在「一定溶质质量分数的氯化钠溶液的配制」实验中，下列操作正确的是</div>
-        <span class="q-tags">实验活动6：操作与仪器规范 · 基础</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>在量筒中直接溶解氯化钠固体</div><div class="q-opt"><span class="opt-letter">B.</span>托盘天平两盘垫等质量称量纸并按「左物右码」称量，配好的溶液装入细口瓶并贴标签注明溶液名称和溶质质量分数</div><div class="q-opt"><span class="opt-letter">C.</span>量筒量水时视线仰视凹液面最低处读数</div><div class="q-opt"><span class="opt-letter">D.</span>转移溶液时瓶塞正放在实验桌面上</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">27．用固体氯化钠配制一定溶质质量分数的溶液时，下列操作会导致所配溶液溶质质量分数「偏大」的是</div>
-        <span class="q-tags">实验活动6：配制误差分析 · 易错</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>量取水时仰视读数</div><div class="q-opt"><span class="opt-letter">B.</span>称量时砝码和药品位置放反，且使用了游码</div><div class="q-opt"><span class="opt-letter">C.</span>配好的溶液向试剂瓶转移时有少量洒出</div><div class="q-opt"><span class="opt-letter">D.</span>用量筒量取水时俯视读数</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">28．用 6% 的氯化钠浓溶液加水稀释配制 3% 的氯化钠溶液，下列误差分析正确的是</div>
-        <span class="q-tags">浓溶液稀释时的误差辨析 · 难点</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>量取浓溶液时仰视读数，会使所配溶液溶质质量分数偏小</div><div class="q-opt"><span class="opt-letter">B.</span>用于稀释的烧杯事先有少量蒸馏水未擦干，会使溶质质量分数偏大</div><div class="q-opt"><span class="opt-letter">C.</span>量取浓溶液时俯视读数，会使所配溶液溶质质量分数偏小</div><div class="q-opt"><span class="opt-letter">D.</span>混匀后向试剂瓶转移时有液体溅出，会使溶质质量分数减小</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">29．在「粗盐中难溶性杂质的去除」实验中，下列说法正确的是</div>
-        <span class="q-tags">实验活动7：粗盐提纯操作与过滤 · 重点</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>过滤遵循「一贴、二低、三靠」，玻璃棒下端轻靠三层滤纸一侧；蒸发时出现较多固体即停止加热，用余热蒸干</div><div class="q-opt"><span class="opt-letter">B.</span>过滤的目的是除去粗盐中氯化镁、氯化钙等可溶性杂质</div><div class="q-opt"><span class="opt-letter">C.</span>蒸发时用玻璃棒不断搅拌是为了加快氯化钠的溶解</div><div class="q-opt"><span class="opt-letter">D.</span>若过滤后滤液浑浊，直接倒入蒸发皿蒸干即可，不影响精盐纯度</div></div>
-    </div>
-
-    <div class="q-card">
-      <div class="q-head">
-        <div class="q-stem">30．某同学按教材实验活动7规范步骤提纯粗盐：称取 5.0 g 粗盐，加入 10 mL 水后充分搅拌至不再溶解，称得剩余粗盐 0.5 g；经正确过滤、蒸发并充分干燥后，称得精盐 3.8 g。则此次精盐的产率约为</div>
-        <span class="q-tags">粗盐提纯产率计算与误差 · 综合</span>
-      </div>
-      <div class="q-opts"><div class="q-opt"><span class="opt-letter">A.</span>76.0%</div><div class="q-opt"><span class="opt-letter">B.</span>84.4%</div><div class="q-opt"><span class="opt-letter">C.</span>90.0%</div><div class="q-opt"><span class="opt-letter">D.</span>88.0%</div></div>
-    </div>
-</section>
-
-<section class="topic-section page-break answer-area" id="sec-ans">
-  <div class="topic-banner">
-    <div class="topic-num">答案解析</div>
-    <div>
-      <h2>选择题参考答案与逐题精析</h2>
-      <p class="sub">打印教师版时自动包含本部分；打印学生版时自动隐藏本部分</p>
-    </div>
-  </div>
-  <div class="card">
-    <h3>答案速查表</h3>
-    <table style="text-align:center;">
-
-      <tr><th>题号</th><td style="text-align:center;font-weight:700;background:#fbf4e5;">1</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">2</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">3</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">4</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">5</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">6</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">7</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">8</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">9</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">10</td></tr>
-
-      <tr><th>答案</th><td style="text-align:center;font-weight:800;color:#8a4b00;">C</td><td style="text-align:center;font-weight:800;color:#8a4b00;">B</td><td style="text-align:center;font-weight:800;color:#8a4b00;">D</td><td style="text-align:center;font-weight:800;color:#8a4b00;">B</td><td style="text-align:center;font-weight:800;color:#8a4b00;">D</td><td style="text-align:center;font-weight:800;color:#8a4b00;">A</td><td style="text-align:center;font-weight:800;color:#8a4b00;">C</td><td style="text-align:center;font-weight:800;color:#8a4b00;">C</td><td style="text-align:center;font-weight:800;color:#8a4b00;">C</td><td style="text-align:center;font-weight:800;color:#8a4b00;">D</td></tr>
-
-      <tr><th>题号</th><td style="text-align:center;font-weight:700;background:#fbf4e5;">11</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">12</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">13</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">14</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">15</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">16</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">17</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">18</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">19</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">20</td></tr>
-
-      <tr><th>答案</th><td style="text-align:center;font-weight:800;color:#8a4b00;">A</td><td style="text-align:center;font-weight:800;color:#8a4b00;">C</td><td style="text-align:center;font-weight:800;color:#8a4b00;">B</td><td style="text-align:center;font-weight:800;color:#8a4b00;">D</td><td style="text-align:center;font-weight:800;color:#8a4b00;">B</td><td style="text-align:center;font-weight:800;color:#8a4b00;">C</td><td style="text-align:center;font-weight:800;color:#8a4b00;">A</td><td style="text-align:center;font-weight:800;color:#8a4b00;">D</td><td style="text-align:center;font-weight:800;color:#8a4b00;">A</td><td style="text-align:center;font-weight:800;color:#8a4b00;">D</td></tr>
-
-      <tr><th>题号</th><td style="text-align:center;font-weight:700;background:#fbf4e5;">21</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">22</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">23</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">24</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">25</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">26</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">27</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">28</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">29</td><td style="text-align:center;font-weight:700;background:#fbf4e5;">30</td></tr>
-
-      <tr><th>答案</th><td style="text-align:center;font-weight:800;color:#8a4b00;">C</td><td style="text-align:center;font-weight:800;color:#8a4b00;">B</td><td style="text-align:center;font-weight:800;color:#8a4b00;">A</td><td style="text-align:center;font-weight:800;color:#8a4b00;">D</td><td style="text-align:center;font-weight:800;color:#8a4b00;">C</td><td style="text-align:center;font-weight:800;color:#8a4b00;">B</td><td style="text-align:center;font-weight:800;color:#8a4b00;">D</td><td style="text-align:center;font-weight:800;color:#8a4b00;">C</td><td style="text-align:center;font-weight:800;color:#8a4b00;">A</td><td style="text-align:center;font-weight:800;color:#8a4b00;">B</td></tr>
-
-    </table>
-  </div>
-  <div class="card">
-    <h3>逐题详细解析</h3>
-
-    <div class="ans-card">
-      <div><b class="a-letter">1．答案：C</b><span class="ans-meta">【课题1 溶液及其应用｜溶液的概念与特征｜基础】</span></div>
-      <div><b>解析：</b>溶液的本质是<strong>均一、稳定的混合物</strong>。蒸馏水、酒精是均一稳定的液体，但属于纯净物，不是溶液，A 错；溶液澄清透明但不一定无色，如 CuSO<sub>4</sub> 溶液呈蓝色、KMnO<sub>4</sub> 溶液呈紫红色，B 错；溶液具有稳定性，外界条件不变时溶质不会自行分离析出，D 错。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">2．答案：B</b><span class="ans-meta">【课题1 溶液及其应用｜溶液与浊液的形成｜基础】</span></div>
-      <div><b>解析：</b>食盐（主要成分为 NaCl）易溶于水，形成均一、稳定的溶液。面粉、细泥沙不溶于水，形成<strong>悬浊液</strong>；植物油不溶于水，形成<strong>乳浊液</strong>，二者均不均一、不稳定。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">3．答案：D</b><span class="ans-meta">【课题1 溶液及其应用｜溶质与溶剂的判断｜中档】</span></div>
-      <div><b>解析：</b>碘酒中碘是溶质、<strong>酒精是溶剂</strong>，A 错；酒精溶液中有水，一般把水看作溶剂（乙醇为溶质、水为溶剂），B 错；生石灰（CaO）加入水中发生反应 CaO＋H<sub>2</sub>O＝Ca(OH)<sub>2</sub>，所得溶液溶质是<strong>氢氧化钙</strong>而不是氧化钙，C 错；盐酸中溶质是氯化氢气体（HCl）、溶剂是水，D 正确。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">4．答案：B</b><span class="ans-meta">【课题1 溶液及其应用｜反应后溶液中溶质的判断｜难点】</span></div>
-      <div><b>解析：</b>锌与稀硫酸反应：Zn＋H<sub>2</sub>SO<sub>4</sub>＝ZnSO<sub>4</sub>＋H<sub>2</sub>↑。生成的 H<sub>2</sub> 逸出（不算溶质），生成的 ZnSO<sub>4</sub> 可溶于水；题给条件<strong>硫酸有剩余</strong>，故溶质为 ZnSO<sub>4</sub> 和 H<sub>2</sub>SO<sub>4</sub>。锌不溶于水，不能算作溶质。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">5．答案：D</b><span class="ans-meta">【课题1 溶液及其应用｜溶解能力与溶解速率辨析｜易错】</span></div>
-      <div><b>解析：</b>影响溶解能力（溶解性/溶解度）的<strong>内因是溶质和溶剂的性质，外因是温度</strong>。搅拌、研碎（减小颗粒）只能加快溶解速率，不能增大一定温度下某溶质的溶解度或最大溶解量。A、B、C 均说明溶质、溶剂本身的性质（及温度）对溶解能力的影响。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">6．答案：A</b><span class="ans-meta">【课题1 溶液及其应用｜乳化与溶解的区别｜中档】</span></div>
-      <div><b>解析：</b><strong>洗涤剂去油污是乳化</strong>：乳化剂把大油滴分散成无数细小液滴而不聚集，形成乳浊液（物理变化，不均一、不稳定，不是溶液），油污本身没有溶解；<strong>汽油去油污是溶解</strong>，形成溶液。C、D 均混淆了乳化与溶解。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">7．答案：C</b><span class="ans-meta">【课题1 溶液及其应用｜溶解热效应与压强综合｜综合】</span></div>
-      <div><b>解析：</b>U 形管左端连接广口瓶，出现<strong>左高右低</strong>说明广口瓶内气体压强减小、温度降低（气体冷缩），即物质溶于水吸热。<strong>NH<sub>4</sub>NO<sub>3</sub>（硝酸铵）溶于水吸热</strong>，符合。NaCl 温度变化不明显；NaOH 固体、浓硫酸溶解放热，CaO 与水反应放热，都会使瓶内压强增大而呈「左低右高」。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">8．答案：C</b><span class="ans-meta">【课题2 溶解度｜饱和溶液的概念与判断｜基础】</span></div>
-      <div><b>解析：</b>饱和是针对<strong>某种溶质</strong>而言的：NaCl 的饱和溶液还能溶解蔗糖，A 错；只有未溶固体<strong>不再减少</strong>才能说明对该溶质饱和，且加入的固体可能是其他物质，B 错；一定温度下饱和溶液不能再溶解该溶质，故溶液质量不变，C 对；饱和与浓稀没有必然联系（如饱和石灰水很稀），D 错。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">9．答案：C</b><span class="ans-meta">【课题2 溶解度｜不饱和溶液转化为饱和溶液｜基础】</span></div>
-      <div><b>解析：</b>对大多数固体（如 KNO<sub>3</sub>）：不饱和→饱和可用<strong>加溶质、蒸发溶剂、降低温度</strong>。升高温度会使其溶解度增大，不饱和溶液变得更不饱和，故 C 不可行。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">10．答案：D</b><span class="ans-meta">【课题2 溶解度｜氢氧化钙溶解度特例｜难点】</span></div>
-      <div><b>解析：</b>Ca(OH)<sub>2</sub> 溶解度随温度升高而减小：不饱和溶液需<strong>升温</strong>才能变饱和，A 错；一种溶质饱和不妨碍溶解其他溶质，B 错；升温若未达到饱和点，溶质质量分数不变，但若继续升温<strong>析出晶体</strong>，溶质质量减少、溶剂质量不变，溶质质量分数就减小（析出后的溶液仍是饱和溶液），故 D 对、C 说法太绝对。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">11．答案：A</b><span class="ans-meta">【课题2 溶解度｜固体溶解度的四要素与含义｜易错】</span></div>
-      <div><b>解析：</b>溶解度四要素：一定温度（20 ℃）、<strong>100 g 溶剂（不是 100 g 溶液）</strong>、饱和状态、单位 g。因此 50 g 水最多溶 18 g，A 对；20 ℃时 36 g NaCl 对应 100 g 水、形成 136 g 饱和溶液，B 错；100 g 水最多溶 36 g，加入 40 g 时有 4 g 未溶，溶液质量为 136 g，C 错。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">12．答案：C</b><span class="ans-meta">【课题2 溶解度｜溶解度与溶解性分级｜基础】</span></div>
-      <div><b>解析：</b>20 ℃溶解度分级标准：<strong>&gt;10 g 易溶，1～10 g 可溶，0.01～1 g 微溶，&lt;0.01 g 难溶</strong>（难溶俗称「不溶」）。0.5 g 处于 0.01～1 g 之间，属于微溶。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">13．答案：B</b><span class="ans-meta">【课题2 溶解度｜结晶方法与生活应用｜中档】</span></div>
-      <div><b>解析：</b>NaCl 溶解度受温度影响小，夏天蒸发旺盛，适合<strong>蒸发结晶</strong>；Na<sub>2</sub>CO<sub>3</sub> 溶解度随温度升高明显增大、随温度降低显著减小，冬天温度低，易通过<strong>降温结晶（冷却热饱和溶液）</strong>析出晶体。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">14．答案：D</b><span class="ans-meta">【课题2 溶解度｜结晶法分离与提纯｜难点】</span></div>
-      <div><b>解析：</b>KNO<sub>3</sub> 溶解度随温度变化大（陡升型），NaCl 变化小。应采用<strong>降温结晶</strong>：先配成热的浓溶液（蒸发浓缩），再冷却使 KNO<sub>3</sub> 大量析出，过滤、洗涤、干燥，少量 NaCl 留在母液中。A 的蒸发结晶、趁热过滤适用于 NaCl 中混少量 KNO<sub>3</sub> 时提纯 NaCl。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">15．答案：B</b><span class="ans-meta">【课题2 溶解度｜溶解度曲线的点与交点｜中档】</span></div>
-      <div><b>解析：</b>由图读数：t<sub>1</sub> ℃时溶解度 <strong>丙（40 g 以上）＞乙（30 g）＞甲（20 g）</strong>，A 错；两曲线交点（t<sub>2</sub> ℃，40 g）表示该温度下甲、乙溶解度相等且均为 40 g，B 对；丙曲线下降，溶解度随温度升高而减小，C 错；M 点在甲曲线上方，表示饱和溶液且有未溶固体，D 错。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">16．答案：C</b><span class="ans-meta">【课题2 溶解度｜溶解度曲线的综合应用与陷阱｜综合】</span></div>
-      <div><b>解析：</b>A 错：P 在甲曲线下方确为不饱和溶液，但甲陡升，升温使其溶解度增大，<strong>更不会饱和</strong>（应加溶质或蒸发溶剂）；B 错：比较降温析出晶体的多少，必须指明<strong>原饱和溶液质量相等</strong>（未给溶液质量不能比较）；C 对：乙受温度影响小，适合蒸发结晶提纯；D 错：丙降温后溶解度增大变为不饱和溶液，但溶质、溶剂质量都没变，<strong>溶质质量分数不变</strong>。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">17．答案：A</b><span class="ans-meta">【课题2 溶解度｜饱和溶液中质量比的换算｜中档】</span></div>
-      <div><b>解析：</b>由溶解度定义可直接推出任意量的同温度饱和溶液中：<strong>m(溶质)∶m(溶剂)∶m(溶液)＝S∶100∶(100＋S)</strong>＝36∶100∶136（约分后为 9∶25∶34）。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">18．答案：D</b><span class="ans-meta">【课题2 溶解度｜气体溶解度的影响因素与应用｜基础】</span></div>
-      <div><b>解析：</b>气体溶解度规律：<strong>温度越高，溶解度越小；压强越大，溶解度越大</strong>。开汽水瓶盖是压强减小→CO<sub>2</sub> 溶解度减小而逸出，A 错；喝汽水打嗝是胃内温度高→CO<sub>2</sub> 溶解度减小，B 错 D 对；水温高 O<sub>2</sub> 溶解度减小、水中缺氧导致鱼浮头，C 错。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">19．答案：A</b><span class="ans-meta">【课题3 溶质的质量分数｜质量分数的基本计算｜易错】</span></div>
-      <div><b>解析：</b>分母是<strong>溶液质量＝溶质质量＋溶剂质量</strong>＝25 g＋100 g＝125 g，而不是水的质量 100 g。ω＝25 g÷125 g×100%＝<strong>20%</strong>。误写成 25/100＝25% 是最常见错误。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">20．答案：D</b><span class="ans-meta">【课题3 溶质的质量分数｜溶解度与饱和溶液质量分数换算｜易错】</span></div>
-      <div><b>解析：</b>一定温度下饱和溶液的最大溶质质量分数 ω＝S÷(100＋S)×100%＝36 g÷136 g×100%≈<strong>26.5%</strong>，绝不能直接写成 36%（36% 对应的是 100 g 溶液中含 36 g 溶质，即需 100 g 水溶解约 56.25 g 溶质，超出溶解度）。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">21．答案：C</b><span class="ans-meta">【课题3 溶质的质量分数｜溶液加水稀释的计算｜基础】</span></div>
-      <div><b>解析：</b>稀释前后<strong>溶质质量不变</strong>：设稀释后溶液质量为 x，100 g×20%＝x×10%，解得 x＝200 g。需加水的质量＝200 g－100 g＝<strong>100 g</strong>。注意不能直接设「加水量为 x」写成 100×20%＝x×10%。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">22．答案：B</b><span class="ans-meta">【课题3 溶质的质量分数｜与化学方程式综合的计算｜综合】</span></div>
-      <div><b>解析：</b>参加反应的纯 H<sub>2</sub>SO<sub>4</sub> 质量＝100 g×9.8%＝9.8 g。由方程式比例（H<sub>2</sub>SO<sub>4</sub> 98 份对应 Fe 56 份、H<sub>2</sub> 2 份）：消耗 Fe 5.6 g、生成 H<sub>2</sub> 0.2 g。用<strong>质量守恒法</strong>：反应后溶液质量＝100 g＋5.6 g－0.2 g（逸出的 H<sub>2</sub>）＝<strong>105.4 g</strong>（铁全部反应生成可溶的 FeSO<sub>4</sub>）。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">23．答案：A</b><span class="ans-meta">【课题3 溶质的质量分数｜溶液均一性与质量分数变化判断｜难点】</span></div>
-      <div><b>解析：</b>溶液具有<strong>均一性</strong>，取出一部分后浓度不变，A 对。B：饱和溶液不再溶解同种溶质，溶质质量分数不变；C：水减少而溶质未析出，溶质质量分数<strong>增大</strong>；D：温度升高且无溶质溶剂增减时，溶质质量分数<strong>不变</strong>（饱和与否看能否继续溶解，不直接等于浓度变化）。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">24．答案：D</b><span class="ans-meta">【课题3 溶质的质量分数｜固体配制溶液的计算与仪器｜基础】</span></div>
-      <div><b>解析：</b>需 NaCl 质量＝50 g×6%＝3 g，水质量＝50 g－3 g＝47 g（体积 47 mL）。量筒应选<strong>略大于且最接近所需体积的规格</strong>——47 mL 选 <strong>50 mL 量筒</strong>（A、B 错）；溶解必须在<strong>烧杯</strong>中进行，量筒只能量取液体，C 错、D 对。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">25．答案：C</b><span class="ans-meta">【课题3 溶质的质量分数｜浓溶液稀释配制与步骤｜中档】</span></div>
-      <div><b>解析：</b>稀释溶质守恒：m(6%溶液)＝50 g×3%÷6%＝<strong>25 g</strong>，体积 V＝25 g÷1.04 g/cm<sup>3</sup>≈24.0 mL；加水质量＝50 g－25 g＝25 g（约 25 mL），A 错 C 对。用液体浓溶液稀释时步骤为<strong>计算、量取、混匀、装瓶贴标签</strong>，不需要称固体，B 错；分子间有间隔，<strong>体积不能直接相加</strong>，D 错。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">26．答案：B</b><span class="ans-meta">【实验活动6·7 溶液配制与粗盐提纯｜实验活动6：操作与仪器规范｜基础】</span></div>
-      <div><b>解析：</b>溶解应在烧杯中用玻璃棒搅拌，A 错；量筒读数视线应与<strong>凹液面最低处保持水平</strong>，C 错；瓶塞应<strong>倒放</strong>在桌面上，防止污染试剂，D 错。标签必须写清<strong>溶液名称（如氯化钠溶液）和溶质质量分数</strong>，B 完全正确。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">27．答案：D</b><span class="ans-meta">【实验活动6·7 溶液配制与粗盐提纯｜实验活动6：配制误差分析｜易错】</span></div>
-      <div><b>解析：</b>口诀「<strong>溶质少浓度小，水多也变小</strong>」：A 仰视量水→实际水偏多→ω 偏小；B 左码右物且用游码→药品实际质量＝砝码质量－游码读数＜应称质量→ω 偏小；C 配好后洒出→溶液有均一性→ω <strong>不变</strong>；D <strong>俯视量水→实际量取的水偏少→ω 偏大</strong>。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">28．答案：C</b><span class="ans-meta">【实验活动6·7 溶液配制与粗盐提纯｜浓溶液稀释时的误差辨析｜难点】</span></div>
-      <div><b>解析：</b>稀释时浓溶液提供<strong>溶质</strong>：量浓溶液时仰视→实际量取的浓液偏多→溶质偏多→ω <strong>偏大</strong>，A 错；<strong>俯视→浓液量取偏少→溶质偏少→ω 偏小</strong>，C 对。烧杯中原有水→溶剂偏多→ω 偏小，B 错；混匀后洒出，溶液均一，ω 不变，D 错。（注意与「量水俯视→ω 偏大」对比记忆！）</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">29．答案：A</b><span class="ans-meta">【实验活动6·7 溶液配制与粗盐提纯｜实验活动7：粗盐提纯操作与过滤｜重点】</span></div>
-      <div><b>解析：</b>过滤只能除去泥沙等<strong>难溶性</strong>杂质，除不掉 MgCl<sub>2</sub>、CaCl<sub>2</sub> 等可溶性杂质，所得精盐仍是混合物，B 错；蒸发时玻璃棒搅拌是为了<strong>使液体受热均匀、防止局部过热造成液滴飞溅</strong>，不是加速溶解，C 错；滤液浑浊说明有固体穿过滤纸，必须<strong>重新过滤</strong>，否则泥沙混入精盐，D 错。</div>
-    </div>
-
-    <div class="ans-card">
-      <div><b class="a-letter">30．答案：B</b><span class="ans-meta">【实验活动6·7 溶液配制与粗盐提纯｜粗盐提纯产率计算与误差｜综合】</span></div>
-      <div><b>解析：</b>新教材实验活动7 要求称量剩余粗盐质量，产率分母应为<strong>实际溶解的粗盐质量</strong>＝5.0 g－0.5 g＝4.5 g（未溶的 0.5 g 本就没进入溶液，不能算作溶质基数）。产率＝3.8 g÷4.5 g×100%≈<strong>84.4%</strong>。若误用 5.0 g 作分母会错算成 76.0%（A）。若蒸发后精盐未完全干燥、残留水分，测得的精盐质量偏大，会使产率<strong>偏高</strong>。</div>
-    </div>
-
-  </div>
-</section>
-
-  <footer class="card" style="margin-top:36px; font-size:14px; color:#5c4632;">
-    <h3 style="font-size:17px;">编写说明与参考资料来源（仅供个人备课使用，请勿外传）</h3>
-    <p>本提纲为原创综合精编：知识框架与课题名称严格对应人教版（2024）九年级下册第九单元教材同步目录（课题1 溶液及其应用、课题2 溶解度、课题3 溶质的质量分数、整理与提升、实验活动6、实验活动7，并补充跨学科实践活动8 海洋资源制盐考点）。</p>
-    <p><b>本次新下载的 8 份参考资料</b>（均存放于本目录下 <code>九年级下册/第九单元 溶液/知识清单与思维导图/</code>）：</p>
-    <ul>
-      <li>[49686543] 第九单元 溶液（单元知识清单）【上好课】（人教版2024）— 提供 7 大知识模块框架与实验活动6/7 规范细节</li>
-      <li>[55246464] 第九单元 溶液（知识清单）化学新教材 — 提供思维导图结构、13 条易错点与 11 类解题通法参考</li>
-      <li>[49516838] 第九单元 溶液【知识清单】单元速记巧练（人教版2024）— 提供考点速记与素养提升易混辨析</li>
-      <li>[55775231] 第九单元溶液知识点总结（2025-2026）— 知识点手册式速览参考</li>
-      <li>[54904317] 第九单元溶液课前3分钟知识点默写（人教版2024）— 背默手册编排与考点拆分参考</li>
-      <li>[60315687] / [60315688] / [60315689] 9.1 溶液及其应用 / 9.2 溶解度 / 9.3 溶质的质量分数（知识清单，2026 新教材）— 核对各课题精准范围、特别提醒与误差表</li>
-    </ul>
-    <p>另参考了本账号此前下载的第九单元课题2、课题3 分层作业与单元检测卷中的高频题型（溶解度曲线、结晶提纯、质量分数计算与配制误差）。文中个别旧教辅沿用旧课题名「溶液的形成」，本提纲已统一校正为 2024 教材正式名称「溶液及其应用」。</p>
-  </footer>
-</div>
-<script>
-function toggleScreenAnswers() {
-  document.body.classList.toggle('screen-hide-ans');
-  var btn = document.getElementById('btnToggleAns');
-  btn.textContent = document.body.classList.contains('screen-hide-ans') ? '屏幕显示答案解析' : '屏幕隐藏答案解析';
-}
-function printDoc(mode) {
-  document.body.setAttribute('data-print-mode', mode);
-  window.print();
-}
-window.addEventListener('afterprint', function() {
-  document.body.removeAttribute('data-print-mode');
-});
-</script>
+  <script>
+    // 后续新增课件时，只需上传 HTML 文件并在此数组追加一项即可
+    const COURSES = [
+      {
+        title: "复分解反应的原理与发生条件",
+        subtitle: "星辉双子 · 离子交换舞会（Gemini 娘互动课堂）",
+        category: "互动课件",
+        icon: "✨",
+        file: "./metathesis-reaction.html",
+        tags: ["酸碱盐", "离子交换", "沉淀/气体/水", "互动演示"],
+        description: "通过可视化离子配对与情景互动，直观理解复分解反应的微观实质、发生条件与常见沉淀口诀。"
+      },
+      {
+        title: "置换反应原理 · 互动化学实验手账",
+        subtitle: "单质与化合物的“换位”反应全解析",
+        category: "互动课件",
+        icon: "🔥",
+        file: "./displacement-reaction.html",
+        tags: ["金属活动性顺序", "置换反应", "实验现象", "互动手账"],
+        description: "结合经典实验现象与微观粒子变化，沉浸式探索金属与酸、金属与盐溶液的置换规律。"
+      },
+      {
+        title: "第九单元《溶液》综合复习提纲",
+        subtitle: "人教版 2024 · 原创精编知识体系",
+        category: "综合提纲",
+        icon: "💧",
+        file: "./unit9-solution.html",
+        tags: ["溶液的形成", "饱和溶液", "溶解度曲线", "溶质质量分数"],
+        description: "系统梳理九年级化学第九单元核心概念、溶解度曲线读图技巧、溶质质量分数计算与高频易错点。"
+      }
+    ];
+
+    const grid = document.getElementById("course-grid");
+    const countEl = document.getElementById("course-count");
+    const searchInput = document.getElementById("search-input");
+    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+
+    let activeCategory = "all";
+
+    function render() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = COURSES.filter((item) => {
+        const matchCategory = activeCategory === "all" || item.category === activeCategory;
+        if (!matchCategory) return false;
+        if (!keyword) return true;
+        const haystack = [
+          item.title,
+          item.subtitle,
+          item.category,
+          item.description,
+          ...item.tags
+        ].join(" ").toLowerCase();
+        return haystack.includes(keyword);
+      });
+
+      countEl.textContent = `已收录 ${COURSES.length} 个专题`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">没有找到匹配的专题，换个关键词试试吧〜</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => `
+        <article class="card">
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">${item.icon}</div>
+            <span class="card-category">${item.category}</span>
+          </div>
+          <h2>${item.title}</h2>
+          <p class="card-desc">
+            <strong style="color: var(--secondary); font-weight: 600;">${item.subtitle}</strong><br />
+            ${item.description}
+          </p>
+          <div class="tag-list">
+            ${item.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+          </div>
+          <div class="card-actions">
+            <a class="btn-primary" href="${item.file}">进入学习 →</a>
+            <a class="btn-ghost" href="${item.file}" target="_blank" rel="noopener" title="在新标签页打开">新窗口 ↗</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
 </body>
 </html>
