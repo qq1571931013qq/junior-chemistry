@@ -1,0 +1,3773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>置换反应原理 · 互动化学实验手账</title>
+<style>
+  :root {
+    /* 露希尔暖米白手账主色板 */
+    --paper: #f7f1e6;
+    --paper-soft: #fcf8f0;
+    --paper-deep: #ede2cf;
+    --paper-card: #fffcf6;
+    --amber: #a8641c;
+    --amber-bright: #c97d28;
+    --amber-pale: #f3e2c7;
+    --leather: #7a4a2b;
+    --leather-deep: #5a341c;
+    --ink: #2a1d13;
+    --ink-muted: #644f3e;
+    --ink-light: #8a735e;
+    --rule: rgba(122, 74, 43, 0.22);
+    --rule-strong: rgba(122, 74, 43, 0.44);
+    --shadow-soft: 0 12px 30px rgba(74, 44, 22, 0.08), 0 2px 6px rgba(74, 44, 22, 0.05);
+    --shadow-card: 0 6px 18px rgba(74, 44, 22, 0.06);
+
+    /* 语义色：仅克制用于教学反馈与真实化学现象 */
+    --ok: #2e6f4a;
+    --ok-bg: #e7f1ea;
+    --warn: #a0471f;
+    --warn-bg: #f9e9df;
+    --no: #8b3434;
+    --no-bg: #f6e6e6;
+
+    /* 溶液与物质真实色 */
+    --cuso4: #2a78b0;
+    --feso4: #7aa881;
+    --cu-solid: #b25233;
+    --ag-solid: #cfd6dc;
+    --fe-solid: #69717a;
+    --zn-solid: #83919e;
+    --mg-solid: #d5dae0;
+    --al-solid: #c2c9d1;
+    --k-solid: #9e9aa8;
+
+    /* 字体栈：离线安全 + 学术衬线 / 清晰中文搭配 */
+    --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, "Times New Roman", serif;
+    --font-sans: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    --font-chem: "Cambria Math", "Times New Roman", Georgia, "Songti SC", "SimSun", serif;
+    --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+
+    --radius: 14px;
+    --radius-sm: 9px;
+    --scale: 1;
+  }
+
+  body.projector-mode {
+    --scale: 1.13;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: calc(16px * var(--scale));
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--paper);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* 微妙宣纸/实验方格纹理层 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(rgba(122, 74, 43, 0.055) 1px, transparent 1px),
+      linear-gradient(to right, rgba(122, 74, 43, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(122, 74, 43, 0.028) 1px, transparent 1px);
+    background-size: 28px 28px, 112px 112px, 112px 112px;
+    opacity: 0.9;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(168, 100, 28, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 18%, rgba(42, 120, 176, 0.055), transparent 32%),
+      radial-gradient(circle at 80% 88%, rgba(122, 74, 43, 0.07), transparent 40%);
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 72px;
+  }
+
+  /* ===== 刊头与顶部档案条 ===== */
+  .top-ribbon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0 12px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .ribbon-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stamp-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    background: var(--paper-card);
+    color: var(--leather-deep);
+    font-weight: 600;
+    font-size: 0.78rem;
+  }
+
+  .stamp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 2px rgba(168, 100, 28, 0.2);
+  }
+
+  .ribbon-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-card);
+    color: var(--leather-deep);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--amber);
+    background: var(--amber-pale);
+    color: var(--ink);
+  }
+
+  .ctrl-btn.active {
+    background: var(--leather);
+    border-color: var(--leather);
+    color: #fffaf0;
+  }
+
+  /* 粘性章节索引 */
+  .chapter-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(247, 241, 230, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 -24px 28px;
+    padding: 9px 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chapter-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    color: var(--ink-muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--leather-deep);
+    background: var(--paper-card);
+    border-color: var(--rule-strong);
+    box-shadow: 0 2px 6px rgba(122, 74, 43, 0.08);
+  }
+
+  .nav-num {
+    font-family: var(--font-chem);
+    color: var(--amber);
+    margin-right: 4px;
+    font-weight: 700;
+  }
+
+  /* ===== Hero 封面区块 ===== */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 32px;
+    align-items: stretch;
+    padding: 20px 0 38px;
+    border-bottom: 2px solid var(--leather);
+    position: relative;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: var(--rule-strong);
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--amber);
+    font-weight: 700;
+    font-size: 0.86rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .hero-kicker::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--amber);
+  }
+
+  .hero-title {
+    margin: 0 0 12px;
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4.2vw, 3.35rem);
+    font-weight: 800;
+    line-height: 1.18;
+    color: var(--leather-deep);
+    letter-spacing: 0.03em;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--amber);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-title em::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    height: 8px;
+    background: rgba(168, 100, 28, 0.18);
+    z-index: -1;
+    border-radius: 3px;
+  }
+
+  .hero-lead {
+    font-size: 1.04rem;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+    max-width: 56ch;
+  }
+
+  .hero-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .hero-stat {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .hero-stat-label {
+    font-size: 0.72rem;
+    color: var(--ink-light);
+    letter-spacing: 0.06em;
+    margin-bottom: 2px;
+  }
+
+  .hero-stat-val {
+    font-family: var(--font-serif);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--leather-deep);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    appearance: none;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary {
+    background: var(--amber);
+    color: #fffaf0;
+    border: 1px solid var(--leather-deep);
+    box-shadow: 0 4px 12px rgba(168, 100, 28, 0.26);
+  }
+
+  .btn-primary:hover {
+    background: var(--leather);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: var(--paper-card);
+    color: var(--leather-deep);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .btn-secondary:hover {
+    background: var(--amber-pale);
+    border-color: var(--amber);
+  }
+
+  /* Hero 右侧：动态置换通式演示卡 */
+  .model-card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .model-card::before {
+    content: "FIG. 01 · 核心反应模型";
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-light);
+  }
+
+  .model-card-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .model-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--leather-deep);
+    margin: 0;
+  }
+
+  .model-svg-wrap {
+    background: var(--paper-soft);
+    border: 1px dashed var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    margin-bottom: 12px;
+  }
+
+  .model-stage-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .stage-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper-soft);
+    color: var(--ink-muted);
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .stage-btn:hover {
+    border-color: var(--amber);
+    color: var(--leather-deep);
+  }
+
+  .stage-btn.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #fffaf0;
+  }
+
+  .model-caption {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    background: var(--amber-pale);
+    border-left: 3px solid var(--amber);
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* ===== 规范化学方程式组件（严格遵循 CONVENTIONS.md） ===== */
+  .chem-eq {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    font-family: var(--font-chem);
+    font-size: 1.24rem;
+    line-height: 1.3;
+    color: var(--ink);
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .chem-eq.lg {
+    font-size: 1.48rem;
+  }
+
+  .chem-eq.sm {
+    font-size: 1.04rem;
+  }
+
+  .chem-formula {
+    display: inline-block;
+    letter-spacing: 0;
+  }
+
+  .chem-formula sub {
+    font-size: 0.72em;
+    vertical-align: -0.22em;
+    line-height: 0;
+    font-style: normal;
+  }
+
+  .chem-formula sup {
+    font-size: 0.7em;
+    vertical-align: 0.42em;
+    line-height: 0;
+    font-style: normal;
+  }
+
+  .chem-op {
+    display: inline-block;
+    margin: 0 0.28em;
+    font-weight: 400;
+  }
+
+  .chem-up,
+  .chem-down,
+  .chem-delta {
+    font-style: normal !important;
+    font-family: var(--font-chem);
+    font-weight: 500;
+    display: inline-block;
+  }
+
+  .chem-eq-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin: 0 0.52em;
+    position: relative;
+    line-height: 1;
+    min-width: 2.35em;
+    height: 1em;
+    transform: translateY(-0.08em);
+  }
+
+  .chem-eq-wrap.has-cond {
+    min-width: 3.2em;
+  }
+
+  .chem-cond-top,
+  .chem-cond-bot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75em; /* CONVENTIONS.md: 条件字号 = 正文 75% */
+    line-height: 1;
+    color: var(--ink);
+    font-style: normal;
+    font-family: var(--font-serif);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .chem-cond-top {
+    bottom: calc(100% - 0.16em);
+  }
+
+  .chem-cond-bot {
+    top: calc(100% - 0.16em);
+  }
+
+  /* 连续无缝长等号 */
+  .chem-long-eq {
+    display: block;
+    width: 100%;
+    height: 0.34em;
+    border-top: 1.55px solid currentColor;
+    border-bottom: 1.55px solid currentColor;
+    box-sizing: border-box;
+    margin: 0.04em 0;
+  }
+
+  /* ===== 章节通用标题 ===== */
+  .section {
+    padding: 46px 0 22px;
+    scroll-margin-top: 56px;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    color: var(--amber);
+    font-weight: 700;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--leather-deep);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-desc {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    max-width: 58ch;
+  }
+
+  /* ===== 卡片通用 ===== */
+  .paper-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* ===== 二、互动虚拟实验台 ===== */
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .shelf-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .shelf-title {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--leather-deep);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .shelf-title span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-light);
+    font-weight: 500;
+  }
+
+  .reagent-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .reagent-btn {
+    appearance: none;
+    text-align: left;
+    border: 1px solid var(--rule);
+    background: var(--paper-soft);
+    border-radius: 9px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  .reagent-btn:hover {
+    border-color: var(--amber);
+    background: var(--amber-pale);
+    transform: translateY(-1px);
+  }
+
+  .reagent-btn.active {
+    border-color: var(--leather);
+    background: #fff3df;
+    box-shadow: inset 0 0 0 1px var(--amber), 0 3px 8px rgba(122, 74, 43, 0.12);
+  }
+
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    flex: 0 0 14px;
+    border: 1px solid rgba(42, 29, 19, 0.25);
+  }
+
+  .reagent-label {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .reagent-sym {
+    font-family: var(--font-chem);
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--leather-deep);
+  }
+
+  .reagent-name {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .lab-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bench-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--rule-strong);
+  }
+
+  .bench-pair {
+    display: block;
+    font-family: var(--font-serif);
+    font-weight: 800;
+    color: var(--leather-deep);
+    font-size: 1.12rem;
+  }
+
+  .bench-pair sub {
+    font-family: var(--font-chem);
+    font-size: 0.72em;
+    vertical-align: -0.2em;
+    line-height: 0;
+  }
+
+  .view-switch {
+    display: inline-flex;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .view-tab {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .view-tab.active {
+    background: var(--paper-card);
+    color: var(--leather-deep);
+    box-shadow: 0 2px 6px rgba(74, 44, 22, 0.12);
+  }
+
+  .vessel-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .vessel-box {
+    background:
+      linear-gradient(180deg, #faf4e8 0%, #f1e6d3 78%, #e4d3b8 78%, #d7c09e 100%);
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 12px;
+    padding: 10px;
+    position: relative;
+    min-height: 318px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .vessel-tag {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--leather-deep);
+    background: rgba(255, 252, 246, 0.85);
+    border: 1px solid var(--rule);
+    padding: 2px 8px;
+    border-radius: 999px;
+    z-index: 3;
+  }
+
+  .vessel-status-badge {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    z-index: 3;
+    border: 1px solid transparent;
+  }
+
+  .badge-ready { background: #efe5d5; color: var(--leather-deep); border-color: var(--rule); }
+  .badge-ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(46,111,74,0.3); }
+  .badge-no { background: var(--no-bg); color: var(--no); border-color: rgba(139,52,52,0.3); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(160,71,31,0.32); }
+
+  #labSvg, #microCanvas {
+    width: 100%;
+    height: 280px;
+    display: block;
+    border-radius: 8px;
+  }
+
+  #microCanvas {
+    background: #fcf8ef;
+    border: 1px dashed var(--rule-strong);
+    width: 100%;
+    height: 280px;
+    display: block;
+    border-radius: 8px;
+  }
+
+  #microBox.solo-micro {
+    min-height: 432px;
+    padding: 12px;
+  }
+
+  #microBox.solo-micro #microCanvas {
+    height: 408px;
+  }
+
+  #microBox.solo-micro #microLegend {
+    display: none !important;
+  }
+
+  .timeline-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+
+  .timeline-bar input[type="range"] {
+    flex: 1 1 160px;
+    accent-color: var(--amber);
+    cursor: pointer;
+  }
+
+  .readout-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 15px 16px;
+  }
+
+  .readout-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .eq-plate {
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-left: 4px solid var(--amber);
+    border-radius: 8px;
+    padding: 15px 14px 11px;
+    overflow-x: auto;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+  }
+
+  .phenomenon-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  .phenomenon-list li {
+    margin-bottom: 4px;
+  }
+
+  .warn-note {
+    background: var(--warn-bg);
+    border: 1px solid rgba(160, 71, 31, 0.35);
+    color: #6b2b0e;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+
+  .color-shift-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+
+  .mini-drop {
+    width: 16px;
+    height: 16px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 1px solid rgba(42, 29, 19, 0.25);
+    display: inline-block;
+    flex: 0 0 16px;
+  }
+
+  /* 电子手账实验记录表 */
+  .log-wrap {
+    margin-top: 16px;
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .log-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .log-table-scroll {
+    overflow-x: auto;
+  }
+
+  table.notebook-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+
+  table.notebook-table th {
+    text-align: left;
+    background: var(--paper-deep);
+    color: var(--leather-deep);
+    padding: 8px 10px;
+    border-bottom: 1.5px solid var(--rule-strong);
+    font-family: var(--font-serif);
+    white-space: nowrap;
+  }
+
+  table.notebook-table td {
+    padding: 8px 10px;
+    border-bottom: 1px dashed var(--rule);
+    vertical-align: middle;
+  }
+
+  table.notebook-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* ===== 三、金属活动性顺序交互标尺 ===== */
+  .ruler-strip {
+    display: grid;
+    grid-template-columns: repeat(15, minmax(44px, 1fr));
+    gap: 5px;
+    overflow-x: auto;
+    padding: 10px 4px 14px;
+  }
+
+  .metal-tile {
+    appearance: none;
+    border: 1px solid var(--rule-strong);
+    border-radius: 9px;
+    background: var(--paper-soft);
+    padding: 10px 4px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    position: relative;
+  }
+
+  .metal-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--amber);
+    box-shadow: 0 5px 12px rgba(122, 74, 43, 0.14);
+  }
+
+  .metal-tile.is-h {
+    background: var(--amber-pale);
+    border: 1.5px dashed var(--amber);
+  }
+
+  .metal-tile.is-water {
+    background: #f5e9e1;
+  }
+
+  .metal-tile.pick-a {
+    background: var(--amber);
+    color: #fffaf0;
+    border-color: var(--leather-deep);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(168, 100, 28, 0.3);
+  }
+
+  .metal-tile.pick-b {
+    background: var(--leather);
+    color: #fffaf0;
+    border-color: var(--leather-deep);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(122, 74, 43, 0.3);
+  }
+
+  .metal-tile.between {
+    background: rgba(168, 100, 28, 0.14);
+    border-color: rgba(168, 100, 28, 0.45);
+  }
+
+  .tile-sym {
+    font-family: var(--font-chem);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .tile-zh {
+    font-size: 0.72rem;
+    opacity: 0.88;
+  }
+
+  .ruler-axis {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--leather-deep);
+    font-weight: 700;
+    padding: 0 6px 12px;
+    position: relative;
+  }
+
+  .ruler-axis-line {
+    flex: 1;
+    height: 2px;
+    margin: 0 12px;
+    background: linear-gradient(90deg, var(--amber), var(--leather), rgba(122, 74, 43, 0.25));
+    position: relative;
+  }
+
+  .ruler-axis-line::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: -4px;
+    border-left: 7px solid rgba(122, 74, 43, 0.45);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+
+  .compare-panel {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .compare-box {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .mnemonic-box {
+    background: var(--amber-pale);
+    border: 1px dashed var(--amber);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mnemonic-text {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--leather-deep);
+    letter-spacing: 0.08em;
+    transition: filter 0.25s ease;
+  }
+
+  .mnemonic-text.blurred {
+    filter: blur(6px);
+    user-select: none;
+  }
+
+  /* ===== 四、方程式规范排版示范台 ===== */
+  .eq-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .eq-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .eq-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .eq-card-name {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--leather-deep);
+  }
+
+  .eq-src-tag {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--paper-deep);
+    color: var(--ink-muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .eq-reveal {
+    background: var(--paper-soft);
+    border: 1px dashed var(--rule-strong);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.84rem;
+    color: var(--ink);
+    display: none;
+  }
+
+  .eq-reveal.open {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  /* ===== 五、是不是置换反应？互动判别器 ===== */
+  .judge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .judge-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 15px 17px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s ease;
+  }
+
+  .judge-card.correct { border-color: var(--ok); background: #f5fbf6; }
+  .judge-card.wrong { border-color: var(--no); background: #fcf4f4; }
+
+  .judge-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .j-btn {
+    flex: 1;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-soft);
+    color: var(--ink);
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .j-btn:hover {
+    background: var(--amber-pale);
+    border-color: var(--amber);
+  }
+
+  .j-btn.picked-ok {
+    background: var(--ok);
+    color: #fff;
+    border-color: var(--ok);
+  }
+
+  .j-btn.picked-no {
+    background: var(--no);
+    color: #fff;
+    border-color: var(--no);
+  }
+
+  .judge-explain {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    background: rgba(237, 226, 207, 0.55);
+    padding: 8px 10px;
+    border-radius: 7px;
+    display: none;
+  }
+
+  .judge-explain.open {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .type-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 4px;
+    border: 1px solid rgba(122, 74, 43, 0.22);
+    background: var(--paper-card);
+  }
+
+  .type-pill.elem { background: #fbead1; color: var(--leather-deep); border-color: rgba(168,100,28,0.4); }
+  .type-pill.comp { background: #e6eef4; color: #244f6e; border-color: rgba(42,120,176,0.35); }
+
+  /* ===== 六、随堂分层测验 ===== */
+  .quiz-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .quiz-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .quiz-q {
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 12px;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .quiz-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--leather);
+    color: #fffaf0;
+    font-family: var(--font-chem);
+    font-size: 0.85rem;
+    flex: 0 0 24px;
+  }
+
+  .quiz-opts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    border: 1px solid var(--rule);
+    background: var(--paper-soft);
+    color: var(--ink);
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--amber);
+    background: var(--amber-pale);
+  }
+
+  .opt-btn.right {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: #194d2f;
+    font-weight: 700;
+  }
+
+  .opt-btn.wrong {
+    background: var(--no-bg);
+    border-color: var(--no);
+    color: #6b1d1d;
+  }
+
+  .quiz-analysis {
+    margin-top: 11px;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    background: var(--paper-soft);
+    border-left: 3px solid var(--amber);
+    padding: 9px 12px;
+    border-radius: 0 8px 8px 0;
+    display: none;
+  }
+
+  .quiz-analysis.open {
+    display: block;
+  }
+
+  /* 规范计算大题卡（CONVENTIONS.md: 解 → 方程式 + 关系量/已知量列对齐 → 比例式 → 答） */
+  .calc-paper {
+    background: var(--paper-card);
+    border: 1.5px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-soft);
+    margin-top: 18px;
+  }
+
+  .calc-steps {
+    display: none;
+    margin-top: 14px;
+    background: #fcf9f2;
+    border: 1px dashed var(--rule-strong);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    line-height: 1.9;
+  }
+
+  .calc-steps.open {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .stoich-grid {
+    display: inline-grid;
+    grid-template-columns: auto auto auto auto auto auto auto auto auto;
+    column-gap: 10px;
+    row-gap: 4px;
+    align-items: center;
+    font-family: var(--font-chem);
+    font-size: 1.08rem;
+    margin: 6px 0 8px 12px;
+    text-align: center;
+  }
+
+  .stoich-grid .align-eq {
+    min-width: 2.3em;
+  }
+
+  .stoich-row-lbl {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    text-align: left;
+    padding-right: 6px;
+  }
+
+  .score-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--amber-pale);
+    border: 1px solid var(--amber);
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    color: var(--leather-deep);
+    font-weight: 700;
+  }
+
+  /* 规范角注 & 页脚 */
+  .spec-note {
+    margin-top: 32px;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .spec-note h4 {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    color: var(--leather-deep);
+    font-size: 0.94rem;
+  }
+
+  .spec-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .spec-chip {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.76rem;
+    color: var(--leather-deep);
+  }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--ink-light);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 响应式适配 */
+  @media (max-width: 980px) {
+    .hero,
+    .lab-grid,
+    .vessel-grid,
+    .compare-panel,
+    .eq-cards,
+    .judge-grid,
+    .quiz-opts {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-meta-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 14px 48px; }
+    .chapter-nav { margin: 0 -14px 20px; padding: 8px 14px; }
+    .hero-meta-grid { grid-template-columns: 1fr; }
+    .chem-eq { font-size: 1.06rem; }
+    .chem-eq.lg { font-size: 1.18rem; }
+  }
+
+  @media print {
+    .chapter-nav, .ribbon-controls, .btn-primary, .btn-secondary { display: none !important; }
+    body::before, body::after { display: none; }
+    .paper-card, .eq-card, .quiz-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 顶部档案眉 -->
+  <header class="top-ribbon">
+    <div class="ribbon-meta">
+      <span class="stamp-pill"><span class="stamp-dot"></span>2024 新人教版 · 九下第八单元课题2</span>
+      <span>档案编号：CHEM-LAB-08-02</span>
+      <span>主题：置换反应原理与金属活动性</span>
+    </div>
+    <div class="ribbon-controls">
+      <button class="ctrl-btn" id="soundToggle" type="button" title="开启或关闭温和实验音效">🔇 音效：关</button>
+      <button class="ctrl-btn" id="projToggle" type="button" title="教室投屏放大字号">📽 投影放大</button>
+      <button class="ctrl-btn" type="button" onclick="window.print()" title="打印手账讲义">🖨 打印</button>
+    </div>
+  </header>
+
+  <!-- 粘性章节索引 -->
+  <nav class="chapter-nav" aria-label="章节导航">
+    <a class="nav-link active" href="#core"><span class="nav-num">01</span>核心模型</a>
+    <a class="nav-link" href="#lab"><span class="nav-num">02</span>互动实验台</a>
+    <a class="nav-link" href="#series"><span class="nav-num">03</span>活动性标尺</a>
+    <a class="nav-link" href="#equations"><span class="nav-num">04</span>规范方程式</a>
+    <a class="nav-link" href="#judge"><span class="nav-num">05</span>易错判别</a>
+    <a class="nav-link" href="#quiz"><span class="nav-num">06</span>随堂闯关</a>
+  </nav>
+
+  <!-- 01 Hero 封面 & 通式动态模型 -->
+  <section class="hero" id="core">
+    <div>
+      <div class="hero-kicker">Single Displacement · Interactive Notebook</div>
+      <h1 class="hero-title"><em>置换反应</em><br>从宏观变色到电子迁徙</h1>
+      <p class="hero-lead">
+        一种<strong>单质</strong>与一种<strong>化合物</strong>反应，生成另一种<strong>单质</strong>和另一种<strong>化合物</strong>——
+        像一场按“金属活动性规则”进行的公平换位：更活泼的一方交出电子，把另一方请出化合物。
+      </p>
+      <div class="hero-meta-grid">
+        <div class="hero-stat">
+          <div class="hero-stat-label">反应通式</div>
+          <div class="hero-stat-val" id="heroGeneralEq"></div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">本质特征</div>
+          <div class="hero-stat-val">电子得失 · 价态必变</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">关键铁律</div>
+          <div class="hero-stat-val">铁只生成亚铁 <span class="chem-formula">Fe<sup>2+</sup></span></div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#lab">🧪 立即进入互动实验台</a>
+        <a class="btn-secondary" href="#series">📏 翻看金属活动性标尺</a>
+      </div>
+    </div>
+
+    <!-- 右侧动态示意图卡片 -->
+    <div class="model-card">
+      <div class="model-card-head">
+        <h2 class="model-card-title">单质换位动态图解</h2>
+      </div>
+      <div class="model-svg-wrap">
+        <svg id="heroModelSvg" viewBox="0 0 430 198" width="100%" height="198" aria-label="置换反应通式动画">
+          <defs>
+            <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#a8641c"/>
+            </marker>
+            <radialGradient id="gradA" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#f0b667"/>
+              <stop offset="100%" stop-color="#a8641c"/>
+            </radialGradient>
+            <radialGradient id="gradB" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#d87f60"/>
+              <stop offset="100%" stop-color="#a44427"/>
+            </radialGradient>
+            <radialGradient id="gradC" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#6caad6"/>
+              <stop offset="100%" stop-color="#2a6b98"/>
+            </radialGradient>
+          </defs>
+          <!-- 淡淡轨道底纹 -->
+          <rect x="10" y="14" width="410" height="170" rx="10" fill="none" stroke="rgba(122,74,43,0.18)" stroke-dasharray="4 4"/>
+          <line x1="30" y1="112" x2="400" y2="112" stroke="rgba(122,74,43,0.2)" stroke-width="1"/>
+
+          <!-- 化学键连线 -->
+          <line id="bondBC" x1="234" y1="92" x2="338" y2="92" stroke="#5a341c" stroke-width="5" stroke-linecap="round"/>
+          <line id="bondAC" x1="158" y1="92" x2="295" y2="92" stroke="#a8641c" stroke-width="5" stroke-linecap="round" opacity="0"/>
+
+          <!-- 电子转移虚弧 -->
+          <path id="electronArc" d="M 105 62 Q 178 14 234 62" fill="none" stroke="#a8641c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowAmber)" opacity="0"/>
+          <text id="electronTxt" x="172" y="30" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-size="12" font-weight="700" fill="#8b4d0f" opacity="0">转移 e⁻（A 失电子，B 得电子）</text>
+
+          <!-- 球 A -->
+          <g id="ballA" transform="translate(88, 92)" style="transition: transform 0.7s cubic-bezier(.34,1.25,.5,1);">
+            <circle r="28" fill="url(#gradA)" stroke="#5a341c" stroke-width="2"/>
+            <text y="6" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-size="22" font-weight="700" fill="#fffaf0">A</text>
+            <text id="valA" y="48" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#7a4a2b">0 价 · 单质</text>
+          </g>
+
+          <!-- 球 B -->
+          <g id="ballB" transform="translate(234, 92)" style="transition: transform 0.7s cubic-bezier(.34,1.25,.5,1);">
+            <circle r="25" fill="url(#gradB)" stroke="#6d2914" stroke-width="2"/>
+            <text y="6" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-size="21" font-weight="700" fill="#fffaf0">B</text>
+            <text id="valB" y="48" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#8b341c">+n 价 · 阳离子</text>
+          </g>
+
+          <!-- 球 C -->
+          <g id="ballC" transform="translate(338, 92)" style="transition: transform 0.7s cubic-bezier(.34,1.25,.5,1);">
+            <circle r="25" fill="url(#gradC)" stroke="#1d4d70" stroke-width="2"/>
+            <text y="6" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-size="21" font-weight="700" fill="#fffaf0">C</text>
+            <text id="valC" y="48" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1f5378">−n 价 · 阴离子</text>
+          </g>
+
+          <!-- 加号 -->
+          <text id="plusSign" x="162" y="99" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-size="26" font-weight="700" fill="#7a4a2b">+</text>
+          <!-- 顶部标签 -->
+          <text id="heroSvgTopLbl" x="215" y="168" text-anchor="middle" font-family="Songti SC, Georgia, serif" font-size="13.5" font-weight="700" fill="#5a341c">示例：Fe（单质） + CuSO₄（蓝色溶液）</text>
+        </svg>
+      </div>
+
+      <div class="model-stage-tabs" role="tablist" aria-label="反应阶段">
+        <button class="stage-btn active" data-stage="0" type="button">① 反应前</button>
+        <button class="stage-btn" data-stage="1" type="button">② 电子交换</button>
+        <button class="stage-btn" data-stage="2" type="button">③ 反应后</button>
+      </div>
+      <div class="model-caption" id="heroStageCaption">
+        反应前：活泼金属 A 处于游离态（0 价），B 离子与阴离子 C 结合在化合物 BC 中。
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 互动虚拟实验台 -->
+  <section class="section" id="lab">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 02 · Interactive Lab Bench</div>
+        <h2 class="section-title">互动虚拟实验台</h2>
+      </div>
+      <p class="section-desc">
+        自由组合金属与溶液，点击<strong>「投入金属」</strong>观看宏观现象（颜色渐变、气泡速率、析出层）与微观粒子电子迁徙；每次完成的实验都会自动记入手账记录表。
+      </p>
+    </div>
+
+    <div class="lab-grid">
+      <!-- 左侧试剂架 -->
+      <aside class="paper-card shelf-panel" aria-label="实验试剂架">
+        <div>
+          <h3 class="shelf-title">① 金属单质 <span>SOLID</span></h3>
+          <div class="reagent-grid" id="metalShelf"></div>
+        </div>
+        <div>
+          <h3 class="shelf-title">② 溶液试剂 <span>AQUEOUS</span></h3>
+          <div class="reagent-grid" id="solutionShelf"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-primary" id="runExpBtn" type="button" style="flex:1; justify-content:center;">▶ 投入金属</button>
+          <button class="btn-secondary" id="resetExpBtn" type="button">↺ 重置</button>
+        </div>
+        <div style="font-size:0.78rem; color:var(--ink-muted); line-height:1.45;">
+          <strong>课堂推荐组合：</strong><br>
+          <button class="ctrl-btn" style="margin:4px 4px 0 0;" data-preset="Fe,CuSO4" type="button">Fe + CuSO₄</button>
+          <button class="ctrl-btn" style="margin:4px 4px 0 0;" data-preset="Zn,H2SO4" type="button">Zn + 稀 H₂SO₄</button>
+          <button class="ctrl-btn" style="margin:4px 4px 0 0;" data-preset="Cu,AgNO3" type="button">Cu + AgNO₃</button>
+          <button class="ctrl-btn" style="margin:4px 4px 0 0;" data-preset="K,CuSO4" type="button">K + CuSO₄ (禁)</button>
+        </div>
+      </aside>
+
+      <!-- 右侧实时反应舱 -->
+      <div class="paper-card lab-stage">
+        <div class="bench-head">
+          <div class="bench-pair" id="benchPairTitle">铁（Fe） + 硫酸铜溶液（CuSO₄）</div>
+          <div class="view-switch" role="tablist" aria-label="视图切换">
+            <button class="view-tab active" data-view="both" type="button">宏观 + 微观并排</button>
+            <button class="view-tab" data-view="macro" type="button">仅宏观试管</button>
+            <button class="view-tab" data-view="micro" type="button">仅微观粒子</button>
+          </div>
+        </div>
+
+        <div class="vessel-grid" id="vesselGrid">
+          <!-- 宏观 SVG 实验舱 -->
+          <div class="vessel-box" id="macroBox">
+            <span class="vessel-tag">MACRO · 试管实景</span>
+            <span class="vessel-status-badge badge-ready" id="statusBadge">待投入金属</span>
+            <svg id="labSvg" viewBox="0 0 360 280" aria-label="互动试管模拟">
+              <defs>
+                <linearGradient id="glassReflect" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.58)"/>
+                  <stop offset="16%" stop-color="rgba(255,255,255,0.12)"/>
+                  <stop offset="78%" stop-color="rgba(255,255,255,0.03)"/>
+                  <stop offset="100%" stop-color="rgba(122,74,43,0.14)"/>
+                </linearGradient>
+                <clipPath id="liquidClip">
+                  <path d="M 118 96 L 242 96 L 242 198 A 62 62 0 0 1 118 198 Z"/>
+                </clipPath>
+                <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- 实验桌面阴影 -->
+              <ellipse cx="180" cy="262" rx="92" ry="9" fill="rgba(74,44,22,0.16)"/>
+
+              <!-- 试管架木托 -->
+              <path d="M 80 250 L 280 250 L 270 264 L 90 264 Z" fill="#a87c52" stroke="#5a341c" stroke-width="1.5"/>
+              <rect x="86" y="138" width="12" height="114" rx="2" fill="#b88d62" stroke="#5a341c" stroke-width="1.3"/>
+              <rect x="262" y="138" width="12" height="114" rx="2" fill="#b88d62" stroke="#5a341c" stroke-width="1.3"/>
+              <rect x="80" y="132" width="200" height="10" rx="3" fill="#c79e72" stroke="#5a341c" stroke-width="1.3"/>
+
+              <!-- 试管内部液体 -->
+              <g clip-path="url(#liquidClip)">
+                <rect id="liquidRect" x="115" y="114" width="130" height="152" fill="#2a78b0" opacity="0.58"/>
+                <!-- 液面高光弯月面 -->
+                <ellipse id="meniscus" cx="180" cy="114" rx="62" ry="8" fill="#5da7d9" opacity="0.45"/>
+
+                <!-- 投入的金属棒/钉/片 -->
+                <g id="metalPiece" transform="translate(180, -30) rotate(-14)">
+                  <rect id="metalBody" x="-10" y="0" width="20" height="132" rx="6" fill="#69717a" stroke="#363b40" stroke-width="1.6"/>
+                  <!-- 金属高光 -->
+                  <rect x="-5" y="6" width="4" height="118" rx="2" fill="rgba(255,255,255,0.28)"/>
+                  <!-- 反应沉积层（Cu 紫红 / Ag 银白） -->
+                  <g id="depositLayer" opacity="0"></g>
+                </g>
+
+                <!-- 底部沉淀 / 脱落碎屑 -->
+                <g id="precipitateLayer"></g>
+
+                <!-- 动态气泡层 -->
+                <g id="bubbleLayer"></g>
+              </g>
+
+              <!-- 试管火焰警示（仅 K 与水反应时显示） -->
+              <g id="kFlameLayer" opacity="0" filter="url(#softGlow)"></g>
+
+              <!-- 试管玻璃外壁 -->
+              <path d="M 118 44 L 118 198 A 62 62 0 0 0 242 198 L 242 44" fill="url(#glassReflect)" stroke="#5b4a3d" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- 试管卷边瓶口 -->
+              <ellipse cx="180" cy="44" rx="66" ry="9" fill="rgba(255,255,255,0.32)" stroke="#5b4a3d" stroke-width="2.2"/>
+              <!-- 玻璃刻度线 -->
+              <g stroke="rgba(68,50,35,0.38)" stroke-width="1.2">
+                <line x1="226" y1="120" x2="239" y2="120"/>
+                <line x1="230" y1="140" x2="239" y2="140"/>
+                <line x1="226" y1="160" x2="239" y2="160"/>
+                <line x1="230" y1="180" x2="239" y2="180"/>
+                <line x1="226" y1="200" x2="239" y2="200"/>
+              </g>
+              <!-- 玻璃左侧竖向反光 -->
+              <path d="M 129 60 L 129 194 A 52 52 0 0 0 144 231" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- 手账牛皮纸试剂贴纸 -->
+              <g transform="translate(16, 178)">
+                <rect width="84" height="52" rx="4" fill="#fffaf0" stroke="#7a4a2b" stroke-width="1.2"/>
+                <rect x="4" y="4" width="76" height="44" rx="2" fill="none" stroke="rgba(168,100,28,0.4)" stroke-dasharray="2 2"/>
+                <text id="labelSolFormula" x="42" y="25" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-size="14" font-weight="700" fill="#5a341c">CuSO₄</text>
+                <text id="labelSolName" x="42" y="41" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="9.5" fill="#644f3e">蓝色溶液</text>
+              </g>
+
+              <!-- 右侧进度百分表 -->
+              <g transform="translate(286, 166)">
+                <rect width="58" height="62" rx="6" fill="#fffaf0" stroke="rgba(122,74,43,0.45)"/>
+                <text x="29" y="18" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#8a735e">PROGRESS</text>
+                <text id="svgProgPct" x="29" y="42" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-size="17" font-weight="700" fill="#a8641c">0%</text>
+                <text id="svgTempTxt" x="29" y="55" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="8.5" fill="#644f3e">常温</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 微观 Canvas 粒子视图 -->
+          <div class="vessel-box" id="microBox" style="background: #fcf8ef;">
+            <span class="vessel-tag">MICRO · 粒子与电子迁徙</span>
+            <canvas id="microCanvas" width="400" height="280" aria-label="微观粒子反应动画"></canvas>
+            <div style="font-size:0.74rem; color:var(--ink-muted); padding:6px 4px 0; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;" id="microLegend">
+              <span>提示：点击「投入金属」观察粒子撞击与电子转移</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 时间控制条 -->
+        <div class="timeline-bar">
+          <strong style="font-size:0.8rem; color:var(--leather-deep);">反应进度</strong>
+          <input type="range" id="progressSlider" min="0" max="100" value="0" aria-label="拖动查看不同时刻的反应状态">
+          <span id="progressLabel" style="font-family:var(--font-mono); font-size:0.8rem; min-width:38px; text-align:right; color:var(--amber); font-weight:700;">0%</span>
+          <button class="ctrl-btn" id="pauseBtn" type="button">⏸ 暂停</button>
+        </div>
+
+        <!-- 实时解析输出区 -->
+        <div class="readout-panel">
+          <div>
+            <div class="readout-label">规范化学方程式（CONVENTIONS.md 排版）</div>
+            <div class="eq-plate" id="labEqPlate"></div>
+          </div>
+          <div id="labColorShiftRow" class="color-shift-row"></div>
+          <div id="labWarnBox" class="warn-note" style="display:none;"></div>
+          <div>
+            <div class="readout-label">宏观实验现象</div>
+            <ul class="phenomenon-list" id="labPhenomena"></ul>
+          </div>
+          <div id="labIonicBox" style="font-size:0.84rem; color:var(--ink-muted); border-top:1px dashed var(--rule); padding-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 自动记录手账表 -->
+    <div class="log-wrap">
+      <div class="log-head">
+        <div>
+          <strong style="font-family:var(--font-serif); color:var(--leather-deep);">📒 我的实验记录手账</strong>
+          <span style="font-size:0.78rem; color:var(--ink-light); margin-left:8px;">（每完成一次反应自动归档）</span>
+        </div>
+        <button class="ctrl-btn" id="clearLogBtn" type="button">清空记录</button>
+      </div>
+      <div class="log-table-scroll">
+        <table class="notebook-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>金属 + 溶液</th>
+              <th>判定</th>
+              <th>关键现象</th>
+              <th>化学方程式</th>
+            </tr>
+          </thead>
+          <tbody id="logTbody">
+            <tr><td colspan="5" style="color:var(--ink-light); text-align:center; padding:14px;">尚未开始实验——先在上方选择一组金属与溶液，点击「投入金属」吧！</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 金属活动性顺序交互标尺 -->
+  <section class="section" id="series">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 03 · Activity Series Ruler</div>
+        <h2 class="section-title">金属活动性顺序交互标尺</h2>
+      </div>
+      <p class="section-desc">
+        任意点选<strong>两种元素</strong>即可实时比较谁排在前面、能否把对方从其盐溶液（或酸溶液）中置换出来。
+      </p>
+    </div>
+
+    <div class="paper-card">
+      <div class="ruler-axis">
+        <span>活动性由强 →</span>
+        <div class="ruler-axis-line"></div>
+        <span>→ 逐渐减弱</span>
+      </div>
+
+      <div class="ruler-strip" id="seriesRuler" role="group" aria-label="金属活动性顺序表"></div>
+
+      <div class="compare-panel">
+        <div class="compare-box" id="seriesCompareBox">
+          <div class="readout-label">置换关系实时比拼</div>
+          <p style="margin:6px 0 0; font-size:0.9rem; color:var(--ink-muted);">
+            点击标尺中的任意两个元素（例如 <strong>Fe</strong> 和 <strong>Cu</strong>）查看判断结论与教材提醒。
+          </p>
+        </div>
+        <div class="mnemonic-box">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span class="readout-label" style="margin:0;">课堂背诵口诀</span>
+            <button class="ctrl-btn" id="toggleMnemonicBtn" type="button">👁 隐藏抽背</button>
+          </div>
+          <div class="mnemonic-text" id="mnemonicText">钾钙钠镁铝，锌铁锡铅氢，铜汞银铂金</div>
+          <div style="font-size:0.76rem; color:var(--ink-muted);">
+            提示：<strong>(H)</strong> 是非金属参照线，仅排在 <strong>(H) 前</strong>的金属能置换稀盐酸、稀硫酸中的氢；<strong>K、Ca、Na</strong> 会先与水反应，不用于盐溶液置换。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 高频规范方程式示范台 -->
+  <section class="section" id="equations">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 04 · Standard Equations</div>
+        <h2 class="section-title">高频考点方程式与质量变化示范</h2>
+      </div>
+      <p class="section-desc">
+        每条方程式均严格执行化学排版规范：<strong>连续无缝长等号</strong>、<strong>75% 条件字号</strong>、<strong>直立 Δ / ↑</strong>、<strong>系数与化学式连写</strong>、<strong>基线对齐</strong>。点击按钮揭晓颜色与质量变化。
+      </p>
+    </div>
+
+    <div class="eq-cards" id="eqCards"></div>
+  </section>
+
+  <!-- 05 易错辨析：是不是置换反应？ -->
+  <section class="section" id="judge">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 05 · Misconception Lab</div>
+        <h2 class="section-title">火眼金睛：这是置换反应吗？</h2>
+      </div>
+      <p class="section-desc">
+        牢记定义抓手——<strong>左：单质 + 化合物；右：单质 + 化合物</strong>。特别警惕 <span class="chem-formula">CO</span> 还原金属氧化物这一高频“伪装者”！
+      </p>
+    </div>
+
+    <div class="score-banner">
+      <span id="judgeScoreTxt">已辨析 0 / 6 题 · 正确 0 题</span>
+      <button class="ctrl-btn" id="resetJudgeBtn" type="button">↺ 重新挑战</button>
+    </div>
+    <div class="judge-grid" id="judgeGrid"></div>
+  </section>
+
+  <!-- 06 随堂分层闯关 & 规范计算示范 -->
+  <section class="section" id="quiz">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 06 · Checkpoint Quiz & Stoichiometry</div>
+        <h2 class="section-title">随堂闯关与计算大题规范</h2>
+      </div>
+      <p class="section-desc">
+        从现象识别、成分推断到中考高频质量差计算，检验今天的手账收获。
+      </p>
+    </div>
+
+    <div class="score-banner">
+      <span id="quizScoreTxt">随堂闯关进度：0 / 5 题 · 得分 0 分</span>
+      <button class="ctrl-btn" id="resetQuizBtn" type="button">↺ 清空作答</button>
+    </div>
+
+    <div class="quiz-wrap" id="quizWrap"></div>
+
+    <!-- 计算大题规范演示 -->
+    <div class="calc-paper">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div class="readout-label">规范计算大题示例 · 质量差法</div>
+          <p style="margin:4px 0 0; font-family:var(--font-serif); font-size:1rem; font-weight:700;">
+            将 10.0 g 洁净铁钉浸入足量 <span class="chem-formula">CuSO<sub>4</sub></span> 溶液中，反应一段时间后取出、洗净、烘干，称得固体总质量为 10.8 g。求参加反应的铁的质量。（相对原子质量：Fe—56，Cu—64）
+          </p>
+        </div>
+        <button class="btn-secondary" id="toggleCalcBtn" type="button">📐 展开规范解答</button>
+      </div>
+
+      <div class="calc-steps" id="calcSteps">
+        <div><strong>解：</strong>设参加反应的铁的质量为 <em>x</em>。</div>
+        <div style="margin:4px 0 2px;">反应前后固体质量增加：Δ<em>m</em> = 10.8 g − 10.0 g = 0.8 g</div>
+        <div class="stoich-grid" aria-label="列对齐化学计算关系">
+          <span class="stoich-row-lbl">方程式：</span>
+          <span>Fe</span><span>+</span><span>CuSO<sub>4</sub></span>
+          <span class="align-eq"><span class="chem-long-eq"></span></span>
+          <span>FeSO<sub>4</sub></span><span>+</span><span>Cu</span><span>Δ<em>m</em></span>
+
+          <span class="stoich-row-lbl">关系量：</span>
+          <span>56</span><span></span><span></span><span></span><span></span><span></span><span>64</span><span>64 − 56 = 8</span>
+
+          <span class="stoich-row-lbl">已知量：</span>
+          <span><em>x</em></span><span></span><span></span><span></span><span></span><span></span><span></span><span>0.8 g</span>
+        </div>
+        <div style="margin-left:12px;">
+          56 / 8 = <em>x</em> / 0.8 g &nbsp;&nbsp;⇒&nbsp;&nbsp; <em>x</em> = (56 × 0.8 g) / 8 = <strong>5.6 g</strong>
+        </div>
+        <div><strong>答：</strong>参加反应的铁的质量为 5.6 g。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 规范与出处脚注 -->
+  <div class="spec-note">
+    <h4>📚 教材口径与化学排版规范说明</h4>
+    <div>
+      内容依据 <strong>2024 新人教版《义务教育教科书·化学》九年级下册 第八单元 课题2《金属的化学性质》</strong>（金属与稀酸、金属与盐溶液、金属活动性顺序）及九上第六单元碳还原氧化铜拓展编制；
+      排版遵循 <code>CONVENTIONS.md</code> 核心细则：
+    </div>
+    <div class="spec-chips">
+      <span class="spec-chip">连续无缝长等号（不用箭头）</span>
+      <span class="spec-chip">条件字号 = 正文 75%</span>
+      <span class="spec-chip">单条件居上 / 高温Δ多条件居下</span>
+      <span class="spec-chip">系数与化学式连写（2HCl）</span>
+      <span class="spec-chip">Δ、↑、↓ 直立字体</span>
+      <span class="spec-chip">离子电荷数字在前（Fe²⁺）</span>
+      <span class="spec-chip">计算题列对齐（解→列量→比例→答）</span>
+    </div>
+  </div>
+
+  <footer>
+    置换反应原理 · 互动化学实验手账 ｜ 离线单文件 HTML（零外部依赖 · 可直接课堂投屏或打印）
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* =========================================================
+     1. 化学方程式规范渲染器（严格遵守 CONVENTIONS.md）
+     ========================================================= */
+  function fmtFormula(str) {
+    // 离子/化学式快速 HTML 格式化，保证数字下标、离子上标与直立箭头
+    return str
+      .replace(/↑/g, '<span class="chem-up">↑</span>')
+      .replace(/↓/g, '<span class="chem-down">↓</span>')
+      .replace(/Δ/g, '<span class="chem-delta">Δ</span>');
+  }
+
+  function renderEq(spec, sizeClass = "") {
+    const { lhs, rhs, condTop = "", condBot = "" } = spec;
+    const hasCond = condTop || condBot;
+    const leftHtml = lhs.map((t, i) =>
+      `${i > 0 ? '<span class="chem-op">+</span>' : ""}<span class="chem-formula">${fmtFormula(t)}</span>`
+    ).join("");
+    const rightHtml = rhs.map((t, i) =>
+      `${i > 0 ? '<span class="chem-op">+</span>' : ""}<span class="chem-formula">${fmtFormula(t)}</span>`
+    ).join("");
+    return `
+      <span class="chem-eq ${sizeClass}">
+        ${leftHtml}
+        <span class="chem-eq-wrap ${hasCond ? "has-cond" : ""}">
+          ${condTop ? `<span class="chem-cond-top">${fmtFormula(condTop)}</span>` : ""}
+          <span class="chem-long-eq" aria-label="等于"></span>
+          ${condBot ? `<span class="chem-cond-bot">${fmtFormula(condBot)}</span>` : ""}
+        </span>
+        ${rightHtml}
+      </span>
+    `;
+  }
+
+  /* =========================================================
+     2. 温和 Web Audio 实验音效（默认关闭，用户点击开启）
+     ========================================================= */
+  let soundOn = false;
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!soundOn) return null;
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function playChime(freq = 520, dur = 0.14, gainVal = 0.05) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.18, ctx.currentTime + dur);
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(gainVal, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur + 0.02);
+  }
+  function playPlink() {
+    playChime(660, 0.09, 0.045);
+    setTimeout(() => playChime(880, 0.11, 0.03), 65);
+  }
+  function playBubblePop(rate = 1) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const base = 360 + Math.random() * 340 * Math.min(rate, 1.8);
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(base, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(base * 1.65, ctx.currentTime + 0.045);
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.028, ctx.currentTime + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.055);
+  }
+
+  document.getElementById("soundToggle").addEventListener("click", (e) => {
+    soundOn = !soundOn;
+    e.currentTarget.classList.toggle("active", soundOn);
+    e.currentTarget.textContent = soundOn ? "🔊 音效：开" : "🔇 音效：关";
+    if (soundOn) playChime(587, 0.15, 0.05);
+  });
+
+  document.getElementById("projToggle").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("projector-mode");
+    e.currentTarget.classList.toggle("active", on);
+    e.currentTarget.textContent = on ? "📽 退出放大" : "📽 投影放大";
+  });
+
+  /* =========================================================
+     3. 01 Hero 核心通式动画
+     ========================================================= */
+  document.getElementById("heroGeneralEq").innerHTML = renderEq({ lhs: ["A", "BC"], rhs: ["AC", "B"] }, "sm");
+
+  const stageBtns = document.querySelectorAll(".stage-btn");
+  const heroCaptions = [
+    "反应前：活泼金属 A 处于游离态（0 价），B 离子与阴离子 C 结合在化合物 BC 中。",
+    "电子交换瞬间：活动性更强的 A 把价电子转移给 B 离子——A 被氧化升高价态，B 被还原析出为单质。",
+    "反应后：A 取代 B 位置形成新化合物 AC，原化合物中的 B 变成游离单质被释放出来！"
+  ];
+
+  function setHeroStage(idx) {
+    stageBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+    const ballA = document.getElementById("ballA");
+    const ballB = document.getElementById("ballB");
+    const ballC = document.getElementById("ballC");
+    const bondBC = document.getElementById("bondBC");
+    const bondAC = document.getElementById("bondAC");
+    const eArc = document.getElementById("electronArc");
+    const eTxt = document.getElementById("electronTxt");
+    const plus = document.getElementById("plusSign");
+    const valA = document.getElementById("valA");
+    const valB = document.getElementById("valB");
+    const topLbl = document.getElementById("heroSvgTopLbl");
+    document.getElementById("heroStageCaption").textContent = heroCaptions[idx];
+
+    if (idx === 0) {
+      ballA.setAttribute("transform", "translate(88, 92)");
+      ballB.setAttribute("transform", "translate(234, 92)");
+      ballC.setAttribute("transform", "translate(338, 92)");
+      bondBC.setAttribute("opacity", "1");
+      bondAC.setAttribute("opacity", "0");
+      eArc.setAttribute("opacity", "0");
+      eTxt.setAttribute("opacity", "0");
+      plus.setAttribute("x", "162");
+      valA.textContent = "0 价 · 单质";
+      valB.textContent = "+n 价 · 阳离子";
+      topLbl.textContent = "示例：Fe（单质） + CuSO₄（蓝色溶液）";
+    } else if (idx === 1) {
+      ballA.setAttribute("transform", "translate(154, 92)");
+      ballB.setAttribute("transform", "translate(242, 92)");
+      ballC.setAttribute("transform", "translate(340, 92)");
+      bondBC.setAttribute("opacity", "0.45");
+      bondAC.setAttribute("opacity", "0.35");
+      bondAC.setAttribute("x1", "154");
+      bondAC.setAttribute("x2", "340");
+      eArc.setAttribute("opacity", "1");
+      eTxt.setAttribute("opacity", "1");
+      plus.setAttribute("x", "92");
+      valA.textContent = "失电子 → +n";
+      valB.textContent = "得电子 → 0";
+      topLbl.textContent = "微观瞬间：Fe → Fe²⁺ + 2e⁻ ｜ Cu²⁺ + 2e⁻ → Cu";
+    } else {
+      ballA.setAttribute("transform", "translate(94, 92)");
+      ballC.setAttribute("transform", "translate(188, 92)");
+      ballB.setAttribute("transform", "translate(338, 92)");
+      bondBC.setAttribute("opacity", "0");
+      bondAC.setAttribute("opacity", "1");
+      bondAC.setAttribute("x1", "94");
+      bondAC.setAttribute("x2", "188");
+      eArc.setAttribute("opacity", "0");
+      eTxt.setAttribute("opacity", "0");
+      plus.setAttribute("x", "264");
+      valA.textContent = "+n 价 · 新化合物";
+      valB.textContent = "0 价 · 析出单质";
+      topLbl.textContent = "结果：FeSO₄（浅绿色溶液） + Cu（紫红色固体）";
+    }
+  }
+  stageBtns.forEach((btn) => btn.addEventListener("click", () => {
+    setHeroStage(Number(btn.dataset.stage));
+    playChime(440 + Number(btn.dataset.stage) * 110, 0.08, 0.03);
+  }));
+
+  /* =========================================================
+     4. 02 互动虚拟实验台（核心数据库 + 宏观 SVG + 微观 Canvas）
+     ========================================================= */
+  const METALS = [
+    { id: "K",  sym: "K",  name: "钾",   rank: 0,  val: 1, color: "#9e9aa8", stroke: "#595561", water: true,  desc: "极活泼碱金属，常温下即与水剧烈反应" },
+    { id: "Mg", sym: "Mg", name: "镁",   rank: 3,  val: 2, color: "#d5dae0", stroke: "#6c737d", water: false, desc: "活动性很强，与稀酸剧烈放气并放热" },
+    { id: "Al", sym: "Al", name: "铝",   rank: 4,  val: 3, color: "#c2c9d1", stroke: "#666e77", water: false, desc: "表面易生致密氧化膜，实验中需先打磨" },
+    { id: "Zn", sym: "Zn", name: "锌",   rank: 5,  val: 2, color: "#83919e", stroke: "#47525e", water: false, desc: "实验室制取氢气的经典金属" },
+    { id: "Fe", sym: "Fe", name: "铁",   rank: 6,  val: 2, color: "#69717a", stroke: "#363b40", water: false, desc: "置换反应中一律生成 +2 价亚铁盐（浅绿色）" },
+    { id: "Cu", sym: "Cu", name: "铜",   rank: 10, val: 2, color: "#b25233", stroke: "#6e2c18", water: false, desc: "紫红色金属，排在 (H) 后，不与稀酸置换" },
+    { id: "Ag", sym: "Ag", name: "银",   rank: 12, val: 1, color: "#cfd6dc", stroke: "#757e87", water: false, desc: "银白色贵金属，活动性极弱" }
+  ];
+
+  const SOLUTIONS = [
+    { id: "HCl",   formula: "HCl",    html: "HCl",            name: "稀盐酸",     cation: "H",  cationHtml: "H<sup>+</sup>",  anion: "Cl",  anionHtml: "Cl<sup>−</sup>",      rank: 9,  color: "#e9f2f7", alpha: 0.42, isAcid: true },
+    { id: "H2SO4", formula: "H₂SO₄",  html: "H<sub>2</sub>SO<sub>4</sub>", name: "稀硫酸", cation: "H", cationHtml: "H<sup>+</sup>", anion: "SO4", anionHtml: "SO<sub>4</sub><sup>2−</sup>", rank: 9,  color: "#ebf3f7", alpha: 0.42, isAcid: true },
+    { id: "MgSO4", formula: "MgSO₄",  html: "MgSO<sub>4</sub>", name: "硫酸镁溶液", cation: "Mg", cationHtml: "Mg<sup>2+</sup>", anion: "SO4", anionHtml: "SO<sub>4</sub><sup>2−</sup>", rank: 3,  color: "#eef4f5", alpha: 0.44, isAcid: false },
+    { id: "ZnSO4", formula: "ZnSO₄",  html: "ZnSO<sub>4</sub>", name: "硫酸锌溶液", cation: "Zn", cationHtml: "Zn<sup>2+</sup>", anion: "SO4", anionHtml: "SO<sub>4</sub><sup>2−</sup>", rank: 5,  color: "#eef3f6", alpha: 0.44, isAcid: false },
+    { id: "FeSO4", formula: "FeSO₄",  html: "FeSO<sub>4</sub>", name: "硫酸亚铁",   cation: "Fe", cationHtml: "Fe<sup>2+</sup>", anion: "SO4", anionHtml: "SO<sub>4</sub><sup>2−</sup>", rank: 6,  color: "#7aa881", alpha: 0.56, isAcid: false },
+    { id: "CuSO4", formula: "CuSO₄",  html: "CuSO<sub>4</sub>", name: "硫酸铜溶液", cation: "Cu", cationHtml: "Cu<sup>2+</sup>", anion: "SO4", anionHtml: "SO<sub>4</sub><sup>2−</sup>", rank: 10, color: "#2a78b0", alpha: 0.62, isAcid: false },
+    { id: "AgNO3", formula: "AgNO₃",  html: "AgNO<sub>3</sub>", name: "硝酸银溶液", cation: "Ag", cationHtml: "Ag<sup>+</sup>",  anion: "NO3", anionHtml: "NO<sub>3</sub><sup>−</sup>", rank: 12, color: "#eef2f4", alpha: 0.44, isAcid: false }
+  ];
+
+  function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+  function lcm(a, b) { return (a * b) / gcd(a, b); }
+
+  const CATION_VAL = { H: 1, Mg: 2, Al: 3, Zn: 2, Fe: 2, Cu: 2, Ag: 1 };
+  const ANION_VAL  = { Cl: 1, SO4: 2, NO3: 1 };
+  const CATION_COLOR = { H: "#7ea8be", Mg: "#cfd6dc", Al: "#b9c2cb", Zn: "#83919e", Fe: "#6c9e76", Cu: "#2a78b0", Ag: "#bfc7cf" };
+  const SOLID_COLOR  = { Mg: "#d5dae0", Al: "#c2c9d1", Zn: "#83919e", Fe: "#69717a", Cu: "#b25233", Ag: "#d8dee4" };
+  const SOL_COLOR_BY_CATION = {
+    H:  { hex: "#eaf2f6", label: "无色" },
+    Mg: { hex: "#eef4f5", label: "无色" },
+    Al: { hex: "#eef3f6", label: "无色" },
+    Zn: { hex: "#edf3f6", label: "无色" },
+    Fe: { hex: "#7aa881", label: "浅绿色" },
+    Cu: { hex: "#2a78b0", label: "蓝色" },
+    Ag: { hex: "#eef2f4", label: "无色" }
+  };
+
+  function makeCompoundFormula(cat, valC, ani) {
+    const valA = ANION_VAL[ani];
+    const g = gcd(valC, valA);
+    const nC = valA / g;
+    const nA = valC / g;
+    const aniText = ani === "Cl" ? "Cl" : (ani === "SO4" ? "SO<sub>4</sub>" : "NO<sub>3</sub>");
+    const aniWrap = (nA > 1 && ani !== "Cl") ? `(${aniText})` : aniText;
+    return `${cat}${nC > 1 ? `<sub>${nC}</sub>` : ""}${aniWrap}${nA > 1 ? `<sub>${nA}</sub>` : ""}`;
+  }
+
+  function buildReaction(metal, sol) {
+    // 特殊情况：K 会直接与水剧烈反应
+    if (metal.water) {
+      return {
+        type: "warn",
+        badge: "先与水剧烈反应（禁忌）",
+        badgeClass: "badge-warn",
+        eq: { lhs: ["2K", "2H<sub>2</sub>O"], rhs: ["2KOH", "H<sub>2</sub>↑"] },
+        plainEq: "2K + 2H₂O ═ 2KOH + H₂↑",
+        endColor: sol.cation === "Cu" ? "#2d6e9d" : sol.color,
+        endColorLabel: sol.cation === "Cu" ? "生成蓝色絮状沉淀" : "碱性溶液",
+        speed: 1.9,
+        bubbles: true,
+        flame: true,
+        depositColor: sol.cation === "Cu" ? "#3b8bc4" : (sol.cation === "Fe" ? "#5d8768" : null),
+        warn: "⚠️ 教材铁律：K、Ca、Na 极其活泼，投入盐溶液中会<strong>先与水反应</strong>生成强碱和氢气（若含 Cu²⁺ 则再生成蓝色的 Cu(OH)₂ 沉淀），<strong>不能发生置换金属的反应！</strong>",
+        phenomena: [
+          "钾块迅速熔成闪亮小球并四处剧烈游动，产生大量气泡与热量",
+          "可能伴随紫色火焰并伴有嘶嘶响声（危险，禁止课堂随意演示）",
+          sol.cation === "Cu" ? "生成碱 KOH 后继续与 CuSO₄ 生成蓝色絮状 Cu(OH)₂ 沉淀，无紫红色铜析出" : "溶液中产生大量碱性 OH⁻，无法置换出目标金属单质"
+        ],
+        ionic: "第一阶段：K 直接还原水中的 H（2K + 2H₂O ═ 2K⁺ + 2OH⁻ + H₂↑）；不作为金属置换盐溶液反应。"
+      };
+    }
+
+    // 不反应情况
+    if (metal.rank >= sol.rank) {
+      return {
+        type: "no",
+        badge: "不发生置换反应",
+        badgeClass: "badge-no",
+        eq: null,
+        plainEq: "不反应",
+        endColor: sol.color,
+        endColorLabel: `${SOL_COLOR_BY_CATION[sol.cation].label}（无变化）`,
+        speed: 0,
+        bubbles: false,
+        flame: false,
+        depositColor: null,
+        warn: null,
+        phenomena: [
+          `金属 ${metal.sym} 的活动性${metal.rank === sol.rank ? "与" : "弱于"} ${sol.cation === "H" ? "(H)" : sol.cation}，无法将其从化合物中置换出来`,
+          "静置观察：金属表面无明显变化，溶液颜色与澄清度保持不变",
+          "微观上：粒子不停撞击，但不能发生稳定的电子转移"
+        ],
+        ionic: sol.isAcid
+          ? `活动性顺序中 ${metal.sym} 排在 (H) 后面或等于，不与 ${sol.formula} 发生置换。`
+          : `活动性顺序中 ${metal.sym} 不在 ${sol.cation} 之前，无法将 ${sol.cationHtml} 还原为单质。`
+      };
+    }
+
+    // 发生真实置换反应！自动配平化学计量数
+    const vM = metal.val;
+    const vC = CATION_VAL[sol.cation];
+    const vA = ANION_VAL[sol.anion];
+    const solC_sub = ANION_VAL[sol.anion] / gcd(vC, vA);
+    let mCoeff, solCoeff, prodSaltCoeff, prodB_coeff;
+
+    if (sol.isAcid) {
+      const eLCM = lcm(vM, 2); // 1 mol H2 需要 2 mol e-
+      mCoeff = eLCM / vM;
+      prodB_coeff = eLCM / 2;
+      solCoeff = (prodB_coeff * 2) / solC_sub;
+      prodSaltCoeff = mCoeff / (vA / gcd(vM, vA));
+    } else {
+      const eLCM = lcm(vM, vC);
+      mCoeff = eLCM / vM;
+      prodB_coeff = eLCM / vC;
+      solCoeff = prodB_coeff / solC_sub;
+      prodSaltCoeff = mCoeff / (vA / gcd(vM, vA));
+    }
+
+    const saltFormula = makeCompoundFormula(metal.sym, vM, sol.anion);
+    const fmtC = (n) => n === 1 ? "" : String(n);
+    const rhsB = sol.isAcid ? `${fmtC(prodB_coeff)}H<sub>2</sub>↑` : `${fmtC(prodB_coeff)}${sol.cation}`;
+
+    const gap = sol.rank - metal.rank;
+    const speed = Math.min(1.85, Math.max(0.55, gap * 0.25));
+    const endInfo = SOL_COLOR_BY_CATION[metal.sym] || { hex: "#edf3f6", label: "无色" };
+    const startLabel = SOL_COLOR_BY_CATION[sol.cation].label;
+
+    const phenomena = [];
+    if (sol.isAcid) {
+      const rateWord = gap >= 5 ? "剧烈" : (gap >= 3 ? "较快" : "缓慢");
+      phenomena.push(`金属 ${metal.name} 表面${rateWord}产生大量无色气泡（H₂），同时金属逐渐溶解`);
+      if (metal.sym === "Fe") phenomena.push("溶液由无色逐渐变为<strong>浅绿色</strong>（生成 Fe²⁺，切勿写成 Fe³⁺ 黄色！）");
+      else phenomena.push("反应放热，试管壁温度升高，溶液仍保持无色");
+      if (metal.sym === "Al") phenomena.push("实验提醒：铝表面有致密 Al₂O₃ 薄膜，需先用砂纸打磨才会顺利冒气泡");
+    } else {
+      const depDesc = sol.cation === "Cu" ? "紫红色铜单质" : (sol.cation === "Ag" ? "银白色银单质（树枝状结晶）" : `${sol.cation} 金属析出层`);
+      phenomena.push(`${metal.name} 表面逐渐附着一层<strong>${depDesc}</strong>`);
+      if (startLabel !== endInfo.label) {
+        phenomena.push(`溶液颜色由<strong>${startLabel}</strong>逐渐变为<strong>${endInfo.label}</strong>`);
+      } else {
+        phenomena.push(`溶液始终为<strong>${endInfo.label}</strong>，但离子种类已悄然替换`);
+      }
+      if (metal.sym === "Fe" && sol.cation === "Cu") {
+        phenomena.push("固体总质量<strong>增大</strong>（每消耗 56 g Fe 析出 64 g Cu，溶液质量减小）");
+      } else if (metal.sym === "Cu" && sol.cation === "Ag") {
+        phenomena.push("固体总质量显著<strong>增大</strong>（每消耗 64 g Cu 析出 216 g Ag，溶液由无色变蓝）");
+      }
+    }
+
+    const tempNote = sol.isAcid ? (gap >= 5 ? "明显放热" : "略微放热") : "微放热";
+    const ionicEq = sol.isAcid
+      ? `离子本质：${fmtC(mCoeff)}${metal.sym} + ${prodB_coeff * 2}H⁺ ═ ${fmtC(mCoeff)}${metal.sym}${vM > 1 ? `<sup>${vM}+</sup>` : "<sup>+</sup>"} + ${fmtC(prodB_coeff)}H₂↑`
+      : `离子本质：${fmtC(mCoeff)}${metal.sym} + ${fmtC(prodB_coeff)}${sol.cationHtml} ═ ${fmtC(mCoeff)}${metal.sym}${vM > 1 ? `<sup>${vM}+</sup>` : "<sup>+</sup>"} + ${fmtC(prodB_coeff)}${sol.cation}`;
+
+    return {
+      type: "ok",
+      badge: "可发生置换反应",
+      badgeClass: "badge-ok",
+      eq: {
+        lhs: [`${fmtC(mCoeff)}${metal.sym}`, `${fmtC(solCoeff)}${sol.html}`],
+        rhs: [`${fmtC(prodSaltCoeff)}${saltFormula}`, rhsB]
+      },
+      plainEq: `${fmtC(mCoeff)}${metal.sym} + ${fmtC(solCoeff)}${sol.formula} ═ ${fmtC(prodSaltCoeff)}${saltFormula.replace(/<\/?sub>/g, (m) => m)} + ${sol.isAcid ? `${fmtC(prodB_coeff)}H₂↑` : `${fmtC(prodB_coeff)}${sol.cation}`}`,
+      endColor: endInfo.hex,
+      endColorLabel: endInfo.label,
+      speed,
+      tempNote,
+      bubbles: sol.isAcid,
+      flame: false,
+      depositColor: sol.isAcid ? null : SOLID_COLOR[sol.cation],
+      warn: null,
+      phenomena,
+      ionic: ionicEq
+    };
+  }
+
+  // 实验状态
+  let selMetal = METALS.find((m) => m.id === "Fe");
+  let selSol   = SOLUTIONS.find((s) => s.id === "CuSO4");
+  let currentRxn = buildReaction(selMetal, selSol);
+  let progress = 0; // 0 ~ 100
+  let running = false;
+  let paused = false;
+  let dropped = false;
+  let lastTs = 0;
+  let bubbles = [];
+  let microParticles = [];
+  let sparks = [];
+  let expLog = [];
+  let recordedCurrent = false;
+  let bubbleSoundTimer = 0;
+
+  // 渲染试剂架
+  const metalShelfEl = document.getElementById("metalShelf");
+  const solShelfEl = document.getElementById("solutionShelf");
+
+  function renderShelves() {
+    metalShelfEl.innerHTML = METALS.map((m) => `
+      <button class="reagent-btn ${m.id === selMetal.id ? "active" : ""}" data-metal="${m.id}" type="button">
+        <span class="swatch" style="background:${m.color};"></span>
+        <span class="reagent-label">
+          <span class="reagent-sym">${m.sym}</span>
+          <span class="reagent-name">${m.name}${m.water ? " (极活泼)" : ""}</span>
+        </span>
+      </button>
+    `).join("");
+
+    solShelfEl.innerHTML = SOLUTIONS.map((s) => `
+      <button class="reagent-btn ${s.id === selSol.id ? "active" : ""}" data-sol="${s.id}" type="button">
+        <span class="swatch" style="background:${s.color};"></span>
+        <span class="reagent-label">
+          <span class="reagent-sym">${s.html}</span>
+          <span class="reagent-name">${s.name}</span>
+        </span>
+      </button>
+    `).join("");
+
+    metalShelfEl.querySelectorAll(".reagent-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        selMetal = METALS.find((m) => m.id === b.dataset.metal);
+        resetExperiment(false);
+        playChime(500, 0.07, 0.03);
+      })
+    );
+    solShelfEl.querySelectorAll(".reagent-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        selSol = SOLUTIONS.find((s) => s.id === b.dataset.sol);
+        resetExperiment(false);
+        playChime(600, 0.07, 0.03);
+      })
+    );
+  }
+
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [mId, sId] = btn.dataset.preset.split(",");
+      selMetal = METALS.find((m) => m.id === mId);
+      selSol = SOLUTIONS.find((s) => s.id === sId);
+      resetExperiment(false);
+      startExperiment();
+    });
+  });
+
+  // 视图切换
+  let activeLabView = "both";
+  document.querySelectorAll(".view-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".view-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      const v = tab.dataset.view;
+      activeLabView = v;
+      const grid = document.getElementById("vesselGrid");
+      const macroBox = document.getElementById("macroBox");
+      const microBox = document.getElementById("microBox");
+      microBox.classList.toggle("solo-micro", v === "micro");
+      if (v === "both") {
+        grid.style.gridTemplateColumns = "";
+        macroBox.style.display = "";
+        microBox.style.display = "";
+      } else if (v === "macro") {
+        grid.style.gridTemplateColumns = "1fr";
+        macroBox.style.display = "";
+        microBox.style.display = "none";
+      } else {
+        grid.style.gridTemplateColumns = "1fr";
+        macroBox.style.display = "none";
+        microBox.style.display = "";
+      }
+      if (v !== "macro") {
+        requestAnimationFrame(() => syncMicroCanvasSize(true));
+      }
+    });
+  });
+
+  // 颜色插值工具
+  function hexToRgb(h) {
+    const x = h.replace("#", "");
+    return [parseInt(x.slice(0,2),16), parseInt(x.slice(2,4),16), parseInt(x.slice(4,6),16)];
+  }
+  function lerpColor(h1, h2, t) {
+    const a = hexToRgb(h1), b = hexToRgb(h2);
+    const r = Math.round(a[0] + (b[0] - a[0]) * t);
+    const g = Math.round(a[1] + (b[1] - a[1]) * t);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  function updateReadout() {
+    document.getElementById("benchPairTitle").innerHTML = `${selMetal.name}（${selMetal.sym}） + ${selSol.name}（${selSol.html}）`;
+    document.getElementById("labelSolFormula").textContent = selSol.formula;
+    document.getElementById("labelSolName").textContent = selSol.name;
+
+    const eqPlate = document.getElementById("labEqPlate");
+    if (currentRxn.eq) {
+      eqPlate.innerHTML = renderEq(currentRxn.eq);
+    } else {
+      eqPlate.innerHTML = `<span style="color:var(--no); font-family:var(--font-serif); font-weight:700;">不发生化学反应（${selMetal.sym} 无法置换 ${selSol.cation === "H" ? "(H)" : selSol.cation}）</span>`;
+    }
+
+    const startColor = SOL_COLOR_BY_CATION[selSol.cation];
+    document.getElementById("labColorShiftRow").innerHTML = `
+      <span class="mini-drop" style="background:${startColor.hex};"></span>
+      <span>反应前：<strong>${startColor.label}</strong></span>
+      <span style="color:var(--amber); font-weight:700;">→</span>
+      <span class="mini-drop" style="background:${currentRxn.endColor};"></span>
+      <span>反应后：<strong>${currentRxn.endColorLabel}</strong></span>
+    `;
+
+    const warnBox = document.getElementById("labWarnBox");
+    if (currentRxn.warn) {
+      warnBox.style.display = "block";
+      warnBox.innerHTML = currentRxn.warn;
+    } else {
+      warnBox.style.display = "none";
+    }
+
+    document.getElementById("labPhenomena").innerHTML = currentRxn.phenomena.map((p) => `<li>${p}</li>`).join("");
+    document.getElementById("labIonicBox").innerHTML = currentRxn.ionic;
+
+    const badge = document.getElementById("statusBadge");
+    if (!dropped) {
+      badge.className = "vessel-status-badge badge-ready";
+      badge.textContent = "待投入金属";
+    } else {
+      badge.className = `vessel-status-badge ${currentRxn.badgeClass}`;
+      badge.textContent = currentRxn.badge;
+    }
+
+    // 更新微观图例
+    const leg = document.getElementById("microLegend");
+    leg.innerHTML = `
+      <span><b style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${selMetal.color};border:1px solid #333;"></b> ${selMetal.sym} 原子/离子</span>
+      <span><b style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${CATION_COLOR[selSol.cation]};border:1px solid #333;"></b> ${selSol.cationHtml}</span>
+      <span><b style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c97d28;"></b> e⁻ 电子转移</span>
+    `;
+  }
+
+  // Canvas 规范化学式/离子角标渲染器（支持真实上标、下标及 SO₄²⁻ 堆叠角标）
+  function drawChemBadge(ctx, parts, cx, cy, baseSize, color) {
+    const family = "Cambria Math, Georgia, Times New Roman, serif";
+    const subSize = Math.round(baseSize * 0.68 * 10) / 10;
+    const supSize = Math.round(baseSize * 0.66 * 10) / 10;
+    const baseFont = `bold ${baseSize}px ${family}`;
+    const subFont = `bold ${subSize}px ${family}`;
+    const supFont = `bold ${supSize}px ${family}`;
+
+    // 预计算总宽度以精准水平居中
+    let totalW = 0;
+    const measured = parts.map((p) => {
+      if (p.sub && p.sup) {
+        ctx.font = subFont;
+        const wSub = ctx.measureText(p.sub).width;
+        ctx.font = supFont;
+        const wSup = ctx.measureText(p.sup).width;
+        const w = Math.max(wSub, wSup);
+        totalW += w;
+        return { kind: "stack", sub: p.sub, sup: p.sup, w };
+      }
+      const f = p.sub ? subFont : (p.sup ? supFont : baseFont);
+      ctx.font = f;
+      const w = ctx.measureText(p.t).width;
+      totalW += w;
+      return { kind: p.sub ? "sub" : (p.sup ? "sup" : "base"), t: p.t, f, w };
+    });
+
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    // 基线整体微调，使带角标符号在圆球内视觉居中
+    const baseY = cy + baseSize * 0.08;
+    let x = cx - totalW / 2;
+
+    for (const m of measured) {
+      if (m.kind === "stack") {
+        ctx.font = subFont;
+        ctx.fillText(m.sub, x, baseY + baseSize * 0.28);
+        ctx.font = supFont;
+        ctx.fillText(m.sup, x, baseY - baseSize * 0.34);
+        x += m.w;
+      } else if (m.kind === "sub") {
+        ctx.font = m.f;
+        ctx.fillText(m.t, x, baseY + baseSize * 0.28);
+        x += m.w;
+      } else if (m.kind === "sup") {
+        ctx.font = m.f;
+        ctx.fillText(m.t, x, baseY - baseSize * 0.34);
+        x += m.w;
+      } else {
+        ctx.font = m.f;
+        ctx.fillText(m.t, x, baseY);
+        x += m.w;
+      }
+    }
+    ctx.restore();
+  }
+
+  function cationParts(sym, val) {
+    return [{ t: sym }, { t: val > 1 ? `${val}+` : "+", sup: true }];
+  }
+
+  function anionParts(ani) {
+    if (ani === "SO4") return [{ t: "SO" }, { sub: "4", sup: "2−" }];
+    if (ani === "NO3") return [{ t: "NO" }, { sub: "3", sup: "−" }];
+    return [{ t: "Cl" }, { t: "−", sup: true }];
+  }
+
+  function initMicroParticles() {
+    microParticles = [];
+    sparks = [];
+    const spanX = Math.max(80, microGeo.poolX1 - microGeo.poolX0 - 20);
+    const spanY = Math.max(80, microGeo.poolY1 - microGeo.poolY0 - 16);
+    // 溶液里的 12 个目标阳离子（H⁺ 或金属阳离子）
+    for (let i = 0; i < 12; i++) {
+      const cVal = CATION_VAL[selSol.cation];
+      const col = i % 4, row = Math.floor(i / 4);
+      microParticles.push({
+        kind: "solCation",
+        parts: cationParts(selSol.cation, cVal),
+        solidParts: selSol.cation === "H" ? [{ t: "H" }, { t: "2", sub: true }] : [{ t: selSol.cation }],
+        x: microGeo.poolX0 + 18 + (col + 0.15 + Math.random() * 0.7) * (spanX / 4),
+        y: microGeo.poolY0 + 10 + (row + 0.15 + Math.random() * 0.7) * (spanY / 3),
+        vx: (Math.random() - 0.5) * 1.15,
+        vy: (Math.random() - 0.5) * 1.15,
+        r: selSol.cation === "H" ? 13 : 16,
+        reacted: false,
+        color: CATION_COLOR[selSol.cation]
+      });
+    }
+    // 6 个金属晶格原子（排在左侧电极/金属棒边缘）
+    for (let i = 0; i < 6; i++) {
+      microParticles.push({
+        kind: "metalAtom",
+        parts: [{ t: selMetal.sym }],
+        ionParts: cationParts(selMetal.sym, selMetal.val),
+        baseX: microGeo.elecW + 6,
+        baseY: microGeo.headerH + 28 + i * 31,
+        x: microGeo.elecW + 6,
+        y: microGeo.headerH + 28 + i * 31,
+        vx: 0, vy: 0,
+        r: 16,
+        reacted: false,
+        color: selMetal.color
+      });
+    }
+    // 少量旁观阴离子（SO₄²⁻ / Cl⁻ / NO₃⁻）
+    for (let i = 0; i < 5; i++) {
+      microParticles.push({
+        kind: "spectator",
+        parts: anionParts(selSol.anion),
+        x: microGeo.poolX0 + 28 + ((i + 0.5) / 5) * Math.max(60, spanX - 24),
+        y: microGeo.poolY0 + 20 + Math.random() * Math.max(40, spanY - 24),
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: (Math.random() - 0.5) * 0.8,
+        r: selSol.anion === "Cl" ? 14.5 : 18.5,
+        color: "#e6dcc9"
+      });
+    }
+    layoutMetalAtoms();
+  }
+
+  function rebuildDeposits() {
+    const layer = document.getElementById("depositLayer");
+    const precip = document.getElementById("precipitateLayer");
+    layer.innerHTML = "";
+    precip.innerHTML = "";
+    if (!currentRxn.depositColor) return;
+    const ns = "http://www.w3.org/2000/svg";
+    // 在浸入液面的金属棒下半截长出析出结晶斑块
+    for (let i = 0; i < 24; i++) {
+      const c = document.createElementNS(ns, "circle");
+      const side = i % 2 === 0 ? -1 : 1;
+      c.setAttribute("cx", String(side * (7 + Math.random() * 4.5)));
+      c.setAttribute("cy", String(44 + Math.random() * 82));
+      c.setAttribute("r", String(2.6 + Math.random() * 2.8));
+      c.setAttribute("fill", currentRxn.depositColor);
+      c.setAttribute("opacity", "0.9");
+      layer.appendChild(c);
+    }
+    // 试管底部的少量脱落碎屑
+    for (let i = 0; i < 10; i++) {
+      const d = document.createElementNS(ns, "circle");
+      d.setAttribute("cx", String(145 + Math.random() * 70));
+      d.setAttribute("cy", String(245 + Math.random() * 9));
+      d.setAttribute("r", String(2.5 + Math.random() * 3.5));
+      d.setAttribute("fill", currentRxn.depositColor);
+      d.setAttribute("opacity", "0");
+      precip.appendChild(d);
+    }
+  }
+
+  function applyVisualProgress() {
+    const p = progress / 100;
+    document.getElementById("progressSlider").value = Math.round(progress);
+    document.getElementById("progressLabel").textContent = `${Math.round(progress)}%`;
+    document.getElementById("svgProgPct").textContent = `${Math.round(progress)}%`;
+    document.getElementById("svgTempTxt").textContent =
+      (dropped && currentRxn.type !== "no" && p > 0.08) ? (currentRxn.tempNote || "明显放热") : "常温";
+
+    // 金属棒位置
+    const metalPiece = document.getElementById("metalPiece");
+    const metalBody = document.getElementById("metalBody");
+    metalBody.setAttribute("fill", selMetal.color);
+    metalBody.setAttribute("stroke", selMetal.stroke);
+
+    if (!dropped) {
+      metalPiece.setAttribute("transform", "translate(180, -32) rotate(-14)");
+    } else if (selMetal.water) {
+      // 钾块浮在水面游动
+      const jitterX = Math.sin(performance.now() * 0.015) * 26 * (running && !paused ? 1 : 0);
+      metalPiece.setAttribute("transform", `translate(${180 + jitterX}, 102) scale(0.7, 0.2) rotate(12)`);
+    } else {
+      metalPiece.setAttribute("transform", "translate(180, 92) rotate(-11)");
+    }
+
+    // 溶液颜色渐变
+    const startHex = SOL_COLOR_BY_CATION[selSol.cation].hex;
+    const liqColor = lerpColor(startHex, currentRxn.endColor, dropped ? p : 0);
+    const liqRect = document.getElementById("liquidRect");
+    liqRect.setAttribute("fill", liqColor);
+    const men = document.getElementById("meniscus");
+    men.setAttribute("fill", lerpColor(liqColor, "#ffffff", 0.35));
+
+    // 析出层透明度
+    const depLayer = document.getElementById("depositLayer");
+    depLayer.setAttribute("opacity", (dropped && currentRxn.depositColor) ? String(Math.min(1, p * 1.15)) : "0");
+
+    // 沉淀碎屑
+    document.querySelectorAll("#precipitateLayer circle").forEach((el, idx) => {
+      const thresh = idx * 0.08;
+      el.setAttribute("opacity", (dropped && p > thresh && currentRxn.depositColor) ? String(Math.min(0.85, (p - thresh) * 2)) : "0");
+    });
+
+    // K 的紫色火焰闪烁
+    const flame = document.getElementById("kFlameLayer");
+    if (dropped && currentRxn.flame && p > 0.02 && p < 0.98) {
+      const flick = 0.65 + 0.35 * Math.sin(performance.now() * 0.03);
+      flame.setAttribute("opacity", String(flick));
+      const fx = 180 + Math.sin(performance.now() * 0.015) * 26;
+      flame.innerHTML = `
+        <path d="M ${fx-14} 112 Q ${fx-2} 72 ${fx+14} 112 Z" fill="#c073d8"/>
+        <path d="M ${fx-7} 112 Q ${fx} 84 ${fx+8} 112 Z" fill="#f7c96b"/>
+      `;
+    } else {
+      flame.setAttribute("opacity", "0");
+    }
+
+    // 微观粒子进度联动（让拖动进度条也立即看到反应程度）
+    const targetReacted = (dropped && currentRxn.type === "ok") ? Math.floor(p * 6) : 0;
+    const atoms = microParticles.filter((pt) => pt.kind === "metalAtom");
+    const cations = microParticles.filter((pt) => pt.kind === "solCation");
+    atoms.forEach((a, i) => {
+      if (i < targetReacted && !a.reacted) {
+        a.reacted = true;
+        a.vx = 0.8 + Math.random() * 0.6;
+        a.vy = (Math.random() - 0.5) * 0.8;
+        sparks.push({ x: a.x, y: a.y, tx: cations[i] ? cations[i].x : 180, ty: cations[i] ? cations[i].y : 120, life: 1 });
+      } else if (i >= targetReacted && a.reacted) {
+        a.reacted = false;
+        a.x = a.baseX; a.y = a.baseY; a.vx = 0; a.vy = 0;
+      }
+    });
+    cations.forEach((c, i) => {
+      c.reacted = i < targetReacted * 2 && (currentRxn.type === "ok");
+    });
+  }
+
+  function recordExperiment() {
+    if (recordedCurrent) return;
+    recordedCurrent = true;
+    const key = `${selMetal.id}+${selSol.id}`;
+    if (expLog.some((e) => e.key === key)) return;
+    expLog.push({
+      key,
+      pair: `${selMetal.name}（${selMetal.sym}） + ${selSol.name}`,
+      verdict: currentRxn.badge,
+      badgeClass: currentRxn.badgeClass,
+      phen: currentRxn.phenomena[0],
+      eqHtml: currentRxn.eq ? renderEq(currentRxn.eq, "sm") : '<span style="color:var(--no);">不反应</span>'
+    });
+    renderLog();
+  }
+
+  function renderLog() {
+    const tbody = document.getElementById("logTbody");
+    if (expLog.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--ink-light); text-align:center; padding:14px;">尚未开始实验——先在上方选择一组金属与溶液，点击「投入金属」吧！</td></tr>';
+      return;
+    }
+    tbody.innerHTML = expLog.map((row, idx) => `
+      <tr>
+        <td style="font-family:var(--font-mono); color:var(--amber); font-weight:700;">#${String(idx + 1).padStart(2, "0")}</td>
+        <td style="font-weight:700; white-space:nowrap;">${row.pair}</td>
+        <td><span class="vessel-status-badge ${row.badgeClass}" style="position:static; display:inline-block;">${row.verdict}</span></td>
+        <td style="font-size:0.8rem; color:var(--ink-muted); max-width:260px;">${row.phen}</td>
+        <td style="overflow-x:auto;">${row.eqHtml}</td>
+      </tr>
+    `).join("");
+  }
+
+  document.getElementById("clearLogBtn").addEventListener("click", () => {
+    expLog = [];
+    renderLog();
+  });
+
+  function startExperiment() {
+    dropped = true;
+    running = true;
+    paused = false;
+    progress = 0;
+    recordedCurrent = false;
+    bubbles = [];
+    document.getElementById("pauseBtn").textContent = "⏸ 暂停";
+    playPlink();
+    updateReadout();
+    recordExperiment();
+  }
+
+  function resetExperiment(keepRunning = false) {
+    currentRxn = buildReaction(selMetal, selSol);
+    progress = 0;
+    dropped = false;
+    running = keepRunning;
+    paused = false;
+    recordedCurrent = false;
+    bubbles = [];
+    document.getElementById("bubbleLayer").innerHTML = "";
+    document.getElementById("pauseBtn").textContent = "⏸ 暂停";
+    renderShelves();
+    rebuildDeposits();
+    initMicroParticles();
+    updateReadout();
+    applyVisualProgress();
+  }
+
+  document.getElementById("runExpBtn").addEventListener("click", startExperiment);
+  document.getElementById("resetExpBtn").addEventListener("click", () => resetExperiment(false));
+  document.getElementById("pauseBtn").addEventListener("click", (e) => {
+    paused = !paused;
+    e.currentTarget.textContent = paused ? "▶ 继续" : "⏸ 暂停";
+  });
+  document.getElementById("progressSlider").addEventListener("input", (e) => {
+    dropped = true;
+    progress = Number(e.target.value);
+    if (progress > 0) recordExperiment();
+    updateReadout();
+    applyVisualProgress();
+  });
+
+  // 微观 Canvas 高清自适应布局与绘制引擎
+  const microCanvas = document.getElementById("microCanvas");
+  const mctx = microCanvas.getContext("2d");
+  const microGeo = {
+    W: 400, H: 280, dpr: 1,
+    isSolo: false, showPanel: false,
+    elecW: 72, headerH: 58, footerH: 26,
+    panelW: 0, panelX: 400,
+    poolX0: 96, poolX1: 380, poolY0: 76, poolY1: 244
+  };
+
+  function computeMicroGeo(cssW, cssH) {
+    const isSolo = activeLabView === "micro";
+    const showPanel = isSolo && cssW >= 620;
+    const panelW = showPanel ? Math.min(256, Math.round(cssW * 0.34)) : 0;
+    const panelX = showPanel ? cssW - panelW - 14 : cssW;
+    const elecW = showPanel ? 104 : 74;
+    const headerH = showPanel ? 62 : 58;
+    const footerH = showPanel ? 32 : 28;
+    return {
+      W: cssW,
+      H: cssH,
+      isSolo,
+      showPanel,
+      elecW,
+      headerH,
+      footerH,
+      panelW,
+      panelX,
+      poolX0: elecW + 24,
+      poolX1: showPanel ? panelX - 24 : cssW - 22,
+      poolY0: headerH + 22,
+      poolY1: cssH - footerH - 18
+    };
+  }
+
+  function layoutMetalAtoms() {
+    const atoms = microParticles.filter((pt) => pt.kind === "metalAtom");
+    const topY = microGeo.headerH + 28;
+    const botY = microGeo.H - microGeo.footerH - 22;
+    const span = Math.max(80, botY - topY);
+    const step = atoms.length > 1 ? span / (atoms.length - 1) : 0;
+    atoms.forEach((a, i) => {
+      a.baseX = microGeo.elecW + 6;
+      a.baseY = topY + i * step;
+      if (!a.reacted) {
+        a.x = a.baseX;
+        a.y = a.baseY;
+      }
+    });
+  }
+
+  function syncMicroCanvasSize(rescale = false) {
+    const rect = microCanvas.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    const prev = { ...microGeo };
+    const cssW = Math.round(rect.width);
+    const cssH = Math.round(rect.height);
+    const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+
+    if (microCanvas.width !== targetW || microCanvas.height !== targetH || microGeo.dpr !== dpr) {
+      microCanvas.width = targetW;
+      microCanvas.height = targetH;
+      microGeo.dpr = dpr;
+    }
+    const next = computeMicroGeo(cssW, cssH);
+    Object.assign(microGeo, next);
+    mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // 若从并排切到独享（或窗口缩放），把粒子按比例平滑映射到新的反应舱
+    if (rescale && microParticles.length > 0 && prev.poolX1 > prev.poolX0 && prev.poolY1 > prev.poolY0) {
+      for (const pt of microParticles) {
+        if (pt.kind === "metalAtom" && !pt.reacted) continue;
+        const u = Math.max(0.05, Math.min(0.95, (pt.x - prev.poolX0) / (prev.poolX1 - prev.poolX0)));
+        const v = Math.max(0.05, Math.min(0.95, (pt.y - prev.poolY0) / (prev.poolY1 - prev.poolY0)));
+        pt.x = microGeo.poolX0 + u * Math.max(40, microGeo.poolX1 - microGeo.poolX0);
+        pt.y = microGeo.poolY0 + v * Math.max(40, microGeo.poolY1 - microGeo.poolY0);
+      }
+      layoutMetalAtoms();
+    }
+  }
+
+  function resolveParticleCollisions() {
+    const mobile = microParticles.filter((pt) =>
+      pt.kind === "spectator" ||
+      (pt.kind === "solCation" && !pt.reacted) ||
+      (pt.kind === "metalAtom" && pt.reacted) ||
+      (pt.kind === "solCation" && pt.reacted && selSol.isAcid)
+    );
+    for (let i = 0; i < mobile.length; i++) {
+      for (let j = i + 1; j < mobile.length; j++) {
+        const a = mobile[i], b = mobile[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 0.001;
+        const minDist = a.r + b.r + (microGeo.showPanel ? 6 : 2.5);
+        if (dist < minDist) {
+          const overlap = (minDist - dist) * 0.5;
+          const nx = dx / dist, ny = dy / dist;
+          a.x -= nx * overlap; a.y -= ny * overlap;
+          b.x += nx * overlap; b.y += ny * overlap;
+          // 轻微弹性速度交换，让热运动自然不黏连
+          const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
+          const vn = dvx * nx + dvy * ny;
+          if (vn < 0) {
+            const imp = vn * 0.72;
+            a.vx += imp * nx; a.vy += imp * ny;
+            b.vx -= imp * nx; b.vy -= imp * ny;
+          }
+        }
+      }
+    }
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawMicroHalfEq(ctx, x, y, tokens, color) {
+    let cx = x;
+    const baseSize = 12;
+    const subSize = 8.4;
+    const supSize = 8.2;
+    const fam = "Cambria Math, Georgia, Times New Roman, serif";
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    for (const tk of tokens) {
+      if (tk.sub && tk.sup) {
+        ctx.font = `bold ${subSize}px ${fam}`;
+        const ws = ctx.measureText(tk.sub).width;
+        ctx.font = `bold ${supSize}px ${fam}`;
+        const wp = ctx.measureText(tk.sup).width;
+        ctx.font = `bold ${subSize}px ${fam}`;
+        ctx.fillText(tk.sub, cx, y + baseSize * 0.28);
+        ctx.font = `bold ${supSize}px ${fam}`;
+        ctx.fillText(tk.sup, cx, y - baseSize * 0.34);
+        cx += Math.max(ws, wp) + 0.5;
+      } else if (tk.sub) {
+        ctx.font = `bold ${subSize}px ${fam}`;
+        ctx.fillText(tk.sub, cx, y + baseSize * 0.28);
+        cx += ctx.measureText(tk.sub).width;
+      } else if (tk.sup) {
+        ctx.font = `bold ${supSize}px ${fam}`;
+        ctx.fillText(tk.sup, cx, y - baseSize * 0.34);
+        cx += ctx.measureText(tk.sup).width;
+      } else {
+        ctx.font = `bold ${baseSize}px ${fam}`;
+        ctx.fillText(tk.t, cx, y);
+        cx += ctx.measureText(tk.t).width;
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawSoloDashboard(ctx) {
+    const x = microGeo.panelX;
+    const y = microGeo.headerH + 10;
+    const w = microGeo.panelW;
+    const h = microGeo.H - microGeo.headerH - 22;
+
+    // 卡片背景
+    drawRoundedRect(ctx, x, y, w, h, 11);
+    ctx.fillStyle = "rgba(255, 252, 246, 0.96)";
+    ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = "rgba(122, 74, 43, 0.32)";
+    ctx.stroke();
+
+    let curY = y + 18;
+    const padX = x + 14;
+    const innerW = w - 28;
+
+    // 标题
+    ctx.fillStyle = "#a8641c";
+    ctx.font = "bold 10px Consolas, monospace";
+    ctx.fillText("ELECTRON TRANSFER · 半反应", padX, curY);
+    curY += 16;
+
+    // 半反应卡片
+    drawRoundedRect(ctx, padX, curY, innerW, 74, 8);
+    ctx.fillStyle = "#f7f1e6";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(122, 74, 43, 0.22)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    if (currentRxn.type === "no") {
+      ctx.fillStyle = "#8b3434";
+      ctx.font = "bold 12px Microsoft YaHei, sans-serif";
+      ctx.fillText("无法发生电子转移", padX + 12, curY + 28);
+      ctx.fillStyle = "#644f3e";
+      ctx.font = "11px Microsoft YaHei, sans-serif";
+      ctx.fillText(`${selMetal.sym} 活动性弱于 ${selSol.cation === "H" ? "(H)" : selSol.cation}`, padX + 12, curY + 50);
+    } else if (currentRxn.type === "warn") {
+      ctx.fillStyle = "#a0471f";
+      ctx.font = "bold 11.5px Microsoft YaHei, sans-serif";
+      ctx.fillText("禁忌：K 直接还原水中 H", padX + 12, curY + 28);
+      drawMicroHalfEq(ctx, padX + 12, curY + 52, [
+        { t: "2K → 2K" }, { sup: "+" }, { t: " + 2e" }, { sup: "−" }
+      ], "#5a341c");
+    } else {
+      ctx.fillStyle = "#2e6f4a";
+      ctx.font = "bold 10.5px Microsoft YaHei, sans-serif";
+      ctx.fillText("失电子（氧化）", padX + 10, curY + 18);
+      drawMicroHalfEq(ctx, padX + 94, curY + 18, [
+        { t: selMetal.sym }, { t: " → " }, { t: selMetal.sym },
+        { sup: selMetal.val > 1 ? `${selMetal.val}+` : "+" },
+        { t: ` + ${selMetal.val}e` }, { sup: "−" }
+      ], "#2a1d13");
+
+      ctx.strokeStyle = "rgba(122,74,43,0.16)";
+      ctx.beginPath(); ctx.moveTo(padX + 10, curY + 37); ctx.lineTo(padX + innerW - 10, curY + 37); ctx.stroke();
+
+      ctx.fillStyle = "#2a6b98";
+      ctx.font = "bold 10.5px Microsoft YaHei, sans-serif";
+      ctx.fillText("得电子（还原）", padX + 10, curY + 55);
+      const redTokens = selSol.isAcid
+        ? [{ t: "2H" }, { sup: "+" }, { t: " + 2e" }, { sup: "−" }, { t: " → H" }, { sub: "2" }, { t: "↑" }]
+        : [{ t: selSol.cation }, { sup: CATION_VAL[selSol.cation] > 1 ? `${CATION_VAL[selSol.cation]}+` : "+" }, { t: ` + ${CATION_VAL[selSol.cation]}e` }, { sup: "−" }, { t: ` → ${selSol.cation}` }];
+      drawMicroHalfEq(ctx, padX + 94, curY + 55, redTokens, "#2a1d13");
+    }
+
+    curY += 94;
+
+    // 实时粒子统计
+    const totalAtoms = microParticles.filter((p) => p.kind === "metalAtom");
+    const remAtoms = totalAtoms.filter((p) => !p.reacted).length;
+    const totalCat = microParticles.filter((p) => p.kind === "solCation");
+    const reactedCat = totalCat.filter((p) => p.reacted).length;
+    const remCat = totalCat.length - reactedCat;
+    const specCount = microParticles.filter((p) => p.kind === "spectator").length;
+
+    ctx.fillStyle = "#a8641c";
+    ctx.font = "bold 10px Consolas, monospace";
+    ctx.fillText("LIVE PARTICLE COUNT · 粒子计数", padX, curY);
+    curY += 16;
+
+    const rows = [
+      { label: `${selMetal.name}晶格原子`, val: remAtoms, max: totalAtoms.length, color: selMetal.color },
+      { label: `反应阳离子 (${selSol.cation === "H" ? "H⁺" : selSol.cation})`, val: remCat, max: totalCat.length, color: CATION_COLOR[selSol.cation] },
+      { label: selSol.isAcid ? "生成 H₂ 气体粒子" : `析出 ${selSol.cation} 原子`, val: reactedCat, max: totalCat.length, color: selSol.isAcid ? "#648394" : (SOLID_COLOR[selSol.cation] || "#b25233") },
+      { label: "旁观阴离子（守恒）", val: specCount, max: specCount, color: "#a88b66" }
+    ];
+
+    for (const r of rows) {
+      ctx.fillStyle = "#3b2c20";
+      ctx.font = "11px Microsoft YaHei, sans-serif";
+      ctx.fillText(r.label, padX, curY + 5);
+      ctx.font = "bold 11px Consolas, monospace";
+      ctx.fillStyle = "#5a341c";
+      ctx.textAlign = "right";
+      ctx.fillText(`${r.val} / ${r.max}`, padX + innerW, curY + 5);
+      ctx.textAlign = "left";
+
+      drawRoundedRect(ctx, padX, curY + 13, innerW, 7, 3.5);
+      ctx.fillStyle = "#ede2cf";
+      ctx.fill();
+      const fw = Math.max(0, Math.round((r.val / Math.max(1, r.max)) * innerW));
+      if (fw > 0) {
+        drawRoundedRect(ctx, padX, curY + 13, fw, 7, 3.5);
+        ctx.fillStyle = r.color;
+        ctx.fill();
+      }
+      curY += 32;
+    }
+
+    // 底部图例
+    curY = Math.max(curY + 4, y + h - 42);
+    ctx.strokeStyle = "rgba(122,74,43,0.18)";
+    ctx.beginPath(); ctx.moveTo(padX, curY); ctx.lineTo(padX + innerW, curY); ctx.stroke();
+    curY += 15;
+    const legItems = [
+      { c: selMetal.color, t: `${selMetal.sym} / 离子` },
+      { c: CATION_COLOR[selSol.cation], t: selSol.cation === "H" ? "H⁺" : selSol.cation },
+      { c: "#c97d28", t: "e⁻" },
+      { c: "#e6dcc9", t: "阴离子" }
+    ];
+    let lx = padX;
+    ctx.font = "10.5px Microsoft YaHei, sans-serif";
+    for (const item of legItems) {
+      ctx.beginPath();
+      ctx.arc(lx + 4, curY, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = item.c;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(42,29,19,0.45)";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.fillStyle = "#644f3e";
+      ctx.fillText(item.t, lx + 11, curY + 3.5);
+      lx += ctx.measureText(item.t).width + 20;
+    }
+  }
+
+  function drawMicroFrame(dt) {
+    // 保证始终与当前真实 CSS 尺寸和 DPR 同步（彻底杜绝拉伸与模糊）
+    const rect = microCanvas.getBoundingClientRect();
+    if (rect.width >= 10 && rect.height >= 10) {
+      const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+      if (Math.round(rect.width) !== microGeo.W || Math.round(rect.height) !== microGeo.H || dpr !== microGeo.dpr) {
+        syncMicroCanvasSize(true);
+      }
+    }
+
+    const { W, H, elecW, headerH, footerH, showPanel, poolX0, poolX1, poolY0, poolY1 } = microGeo;
+    mctx.clearRect(0, 0, W, H);
+
+    // 淡背景与液色渐变
+    const p = progress / 100;
+    const startHex = SOL_COLOR_BY_CATION[selSol.cation].hex;
+    mctx.fillStyle = lerpColor(startHex, currentRxn.endColor, dropped ? p * 0.45 : 0.14);
+    mctx.fillRect(0, 0, W, H);
+
+    // 顶部柔和标题安全带（所有粒子严格止步于 headerH 下方，绝不遮挡标题！）
+    mctx.fillStyle = "rgba(252, 248, 239, 0.72)";
+    mctx.fillRect(0, 0, W, headerH);
+    mctx.strokeStyle = "rgba(122, 74, 43, 0.18)";
+    mctx.lineWidth = 1;
+    mctx.beginPath(); mctx.moveTo(0, headerH); mctx.lineTo(W, headerH); mctx.stroke();
+
+    // 左侧放大金属电极块 + 真实金属晶格原子点阵
+    const elecGrad = mctx.createLinearGradient(0, headerH, elecW, headerH);
+    elecGrad.addColorStop(0, selMetal.color);
+    elecGrad.addColorStop(0.28, lerpColor(selMetal.color, "#ffffff", 0.28));
+    elecGrad.addColorStop(1, lerpColor(selMetal.color, "#2a1d13", 0.12));
+    mctx.fillStyle = elecGrad;
+    mctx.strokeStyle = selMetal.stroke;
+    mctx.lineWidth = 1.8;
+    mctx.fillRect(-1, headerH + 6, elecW + 1, H - headerH - footerH - 4);
+    mctx.strokeRect(-1, headerH + 6, elecW + 1, H - headerH - footerH - 4);
+
+    // 内部规则晶格连线与原子
+    const latticeCols = showPanel ? 3 : 2;
+    const latticeGapX = elecW / (latticeCols + 0.6);
+    const latticeTop = headerH + 28;
+    const latticeBot = H - footerH - 20;
+    const latticeRows = Math.max(4, Math.floor((latticeBot - latticeTop) / 34) + 1);
+    const latticeGapY = (latticeBot - latticeTop) / Math.max(1, latticeRows - 1);
+
+    mctx.save();
+    mctx.strokeStyle = "rgba(42, 29, 19, 0.14)";
+    mctx.lineWidth = 1;
+    for (let r = 0; r < latticeRows; r++) {
+      const ly = latticeTop + r * latticeGapY;
+      mctx.beginPath(); mctx.moveTo(6, ly); mctx.lineTo(elecW - 4, ly); mctx.stroke();
+    }
+    for (let c = 0; c < latticeCols; c++) {
+      const lx = 14 + c * latticeGapX;
+      mctx.beginPath(); mctx.moveTo(lx, latticeTop - 6); mctx.lineTo(lx, latticeBot + 6); mctx.stroke();
+    }
+    for (let r = 0; r < latticeRows; r++) {
+      for (let c = 0; c < latticeCols; c++) {
+        const lx = 14 + c * latticeGapX;
+        const ly = latticeTop + r * latticeGapY;
+        mctx.beginPath();
+        mctx.arc(lx, ly, showPanel ? 8 : 6.2, 0, Math.PI * 2);
+        mctx.fillStyle = "rgba(255, 250, 240, 0.24)";
+        mctx.fill();
+        mctx.strokeStyle = "rgba(42, 29, 19, 0.25)";
+        mctx.stroke();
+      }
+    }
+    mctx.restore();
+
+    // 固液反应界面虚线
+    mctx.strokeStyle = "rgba(122,74,43,0.28)";
+    mctx.setLineDash([4, 4]);
+    mctx.beginPath(); mctx.moveTo(elecW + 2, headerH + 6); mctx.lineTo(elecW + 2, H - footerH); mctx.stroke();
+    mctx.setLineDash([]);
+
+    // 顶部栏标题文案
+    mctx.fillStyle = "#3a2515";
+    mctx.font = `bold ${showPanel ? 12.5 : 11.5}px Microsoft YaHei, sans-serif`;
+    mctx.textAlign = "left";
+    mctx.textBaseline = "middle";
+    mctx.fillText(`${selMetal.name}晶格`, 10, headerH - 15);
+    const poolMidX = (poolX0 + poolX1) / 2;
+    mctx.textAlign = "center";
+    mctx.fillText(showPanel ? `${selSol.name} · 微观反应区` : selSol.name, poolMidX, headerH - 15);
+    if (showPanel) {
+      mctx.fillText("半反应与实时计数", microGeo.panelX + microGeo.panelW / 2, headerH - 15);
+    }
+    mctx.textAlign = "left";
+
+    // 更新粒子位置
+    for (const pt of microParticles) {
+      if (!paused) {
+        if (pt.kind === "spectator" || (pt.kind === "solCation" && !pt.reacted)) {
+          pt.x += pt.vx * dt * 44;
+          pt.y += pt.vy * dt * 44;
+        } else if (pt.kind === "metalAtom" && pt.reacted) {
+          pt.x += pt.vx * dt * 38;
+          pt.y += pt.vy * dt * 38;
+        } else if (pt.kind === "solCation" && pt.reacted) {
+          if (selSol.isAcid) {
+            pt.y -= 0.62 * dt * 44;
+            if (pt.y < poolY0) {
+              pt.y = poolY1;
+              pt.x = poolX0 + 18 + Math.random() * Math.max(40, poolX1 - poolX0 - 36);
+            }
+          } else {
+            pt.x += ((elecW + 10) - pt.x) * Math.min(1, dt * 3.2);
+          }
+        }
+      }
+    }
+
+    // 柔和防重叠碰撞推开（只在溶液区域内）
+    if (!paused) {
+      resolveParticleCollisions();
+    }
+
+    // 边界钳制，确保任何粒子都不越界、不进顶部标题带、不进右侧仪表盘
+    for (const pt of microParticles) {
+      if (pt.kind === "metalAtom" && !pt.reacted) {
+        pt.x = pt.baseX;
+        pt.y = pt.baseY;
+        continue;
+      }
+      if (pt.kind === "solCation" && pt.reacted && !selSol.isAcid) {
+        pt.y = Math.max(poolY0, Math.min(poolY1, pt.y));
+        continue;
+      }
+      if (pt.x < poolX0) { pt.x = poolX0; pt.vx = Math.abs(pt.vx); }
+      if (pt.x > poolX1) { pt.x = poolX1; pt.vx = -Math.abs(pt.vx); }
+      if (pt.y < poolY0) { pt.y = poolY0; pt.vy = Math.abs(pt.vy); }
+      if (pt.y > poolY1) { pt.y = poolY1; pt.vy = -Math.abs(pt.vy); }
+    }
+
+    // 绘制所有圆球
+    for (const pt of microParticles) {
+      mctx.beginPath();
+      mctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      if (pt.kind === "spectator") {
+        mctx.fillStyle = "rgba(241, 232, 214, 0.9)";
+        mctx.strokeStyle = "rgba(122, 74, 43, 0.42)";
+      } else if (pt.kind === "metalAtom") {
+        mctx.fillStyle = pt.reacted ? (SOL_COLOR_BY_CATION[selMetal.sym]?.hex || "#7aa881") : pt.color;
+        mctx.strokeStyle = pt.reacted ? "#2e6f4a" : "#3a2a1e";
+      } else if (pt.reacted) {
+        mctx.fillStyle = selSol.isAcid ? "rgba(255,255,255,0.92)" : (SOLID_COLOR[selSol.cation] || "#b25233");
+        mctx.strokeStyle = selSol.isAcid ? "#56788a" : "#5a2414";
+      } else {
+        mctx.fillStyle = pt.color;
+        mctx.strokeStyle = "#1d4663";
+      }
+      mctx.lineWidth = 1.5;
+      mctx.fill();
+      mctx.stroke();
+
+      // 细微高光弧点
+      mctx.beginPath();
+      mctx.arc(pt.x - pt.r * 0.28, pt.y - pt.r * 0.3, pt.r * 0.22, 0, Math.PI * 2);
+      mctx.fillStyle = "rgba(255,255,255,0.28)";
+      mctx.fill();
+
+      let txtColor = (pt.kind === "solCation" && pt.reacted && selSol.isAcid) || pt.kind === "spectator" ? "#3b2c20" : "#fffaf0";
+      if (pt.kind === "metalAtom" && !pt.reacted && (selMetal.sym === "Mg" || selMetal.sym === "Al" || selMetal.sym === "Ag")) txtColor = "#2b2119";
+      if (pt.kind === "solCation" && pt.reacted && selSol.cation === "Ag") txtColor = "#2b2119";
+      const parts = pt.kind === "metalAtom"
+        ? (pt.reacted ? pt.ionParts : pt.parts)
+        : (pt.kind === "solCation" ? (pt.reacted ? pt.solidParts : pt.parts) : pt.parts);
+      const fontSize = pt.kind === "spectator" ? (selSol.anion === "Cl" ? 11.5 : 10.5) : 11.5;
+      drawChemBadge(mctx, parts, pt.x, pt.y, fontSize, txtColor);
+    }
+
+    // 电子转移闪烁轨迹
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const sp = sparks[i];
+      sp.life -= dt * 1.1;
+      if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+      const ex = sp.x + (sp.tx - sp.x) * (1 - sp.life);
+      const ey = sp.y + (sp.ty - sp.y) * (1 - sp.life) - Math.sin((1 - sp.life) * Math.PI) * 26;
+      mctx.beginPath();
+      mctx.arc(ex, ey, 6.8, 0, Math.PI * 2);
+      mctx.fillStyle = `rgba(201, 125, 40, ${sp.life})`;
+      mctx.fill();
+      drawChemBadge(mctx, [{ t: "e" }, { t: "−", sup: true }], ex, ey, 8.8, `rgba(255,250,240,${sp.life})`);
+    }
+
+    // 宽屏独享模式：绘制右侧半反应与实时粒子计数仪表盘
+    if (showPanel) {
+      drawSoloDashboard(mctx);
+    }
+
+    // 底部状态角标
+    mctx.fillStyle = "rgba(42,29,19,0.78)";
+    mctx.font = `bold ${showPanel ? 11.5 : 10.5}px Microsoft YaHei, sans-serif`;
+    mctx.textAlign = "left";
+    mctx.textBaseline = "middle";
+    const footMsg = !dropped
+      ? "待投入：点击「投入金属」开始碰撞"
+      : (currentRxn.type === "no"
+          ? "无效碰撞：活动性不足，无法完成电子转移"
+          : (currentRxn.type === "warn" ? "极剧烈：K 直接将水中的 H 还原！" : `实时进行中：${Math.round(progress)}% 完成`));
+    mctx.fillText(footMsg, elecW + 14, H - footerH / 2);
+  }
+
+  // 监听窗口大小与 Canvas 尺寸变化，确保任意缩放都高清无变形
+  window.addEventListener("resize", () => syncMicroCanvasSize(true));
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => syncMicroCanvasSize(true)).observe(microCanvas);
+  }
+
+  // SVG 气泡生成器
+  const bubbleLayer = document.getElementById("bubbleLayer");
+  const svgNS = "http://www.w3.org/2000/svg";
+
+  function tickBubbles(dt) {
+    if (dropped && !paused && currentRxn.bubbles && progress < 100) {
+      const spawnChance = currentRxn.speed * dt * 12;
+      if (Math.random() < spawnChance && bubbles.length < 34) {
+        const el = document.createElementNS(svgNS, "circle");
+        const bx = selMetal.water ? (150 + Math.random() * 60) : (164 + Math.random() * 34);
+        const by = selMetal.water ? 128 : (152 + Math.random() * 68);
+        const r = 2.2 + Math.random() * 3.8;
+        el.setAttribute("cx", String(bx));
+        el.setAttribute("cy", String(by));
+        el.setAttribute("r", String(r));
+        el.setAttribute("fill", "rgba(255,255,255,0.72)");
+        el.setAttribute("stroke", "rgba(90,120,140,0.45)");
+        el.setAttribute("stroke-width", "0.9");
+        bubbleLayer.appendChild(el);
+        bubbles.push({ el, x: bx, y: by, vy: 32 + Math.random() * 44 * currentRxn.speed });
+        bubbleSoundTimer += dt;
+        if (bubbleSoundTimer > 0.14) {
+          bubbleSoundTimer = 0;
+          playBubblePop(currentRxn.speed);
+        }
+      }
+    }
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      if (!paused) {
+        b.y -= b.vy * dt;
+        b.x += Math.sin(b.y * 0.12) * 10 * dt;
+      }
+      if (b.y < 115) {
+        b.el.remove();
+        bubbles.splice(i, 1);
+      } else {
+        b.el.setAttribute("cx", String(b.x));
+        b.el.setAttribute("cy", String(b.y));
+      }
+    }
+  }
+
+  function mainLoop(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    if (running && !paused && currentRxn.type !== "no") {
+      progress = Math.min(100, progress + dt * 15 * Math.max(0.7, currentRxn.speed));
+      if (progress >= 100) running = false;
+      applyVisualProgress();
+    } else if (running && !paused && currentRxn.type === "no") {
+      progress = Math.min(100, progress + dt * 35);
+      if (progress >= 100) running = false;
+      applyVisualProgress();
+    }
+
+    tickBubbles(dt);
+    drawMicroFrame(dt);
+    requestAnimationFrame(mainLoop);
+  }
+
+  /* =========================================================
+     5. 03 金属活动性顺序标尺
+     ========================================================= */
+  const SERIES = [
+    { sym: "K",  zh: "钾", water: true,  tip: "极活泼，常温与水剧烈反应生成 KOH 和 H₂，不能用于盐溶液置换。" },
+    { sym: "Ca", zh: "钙", water: true,  tip: "很活泼，与冷水反应生成 Ca(OH)₂ 和 H₂，不用于盐溶液置换。" },
+    { sym: "Na", zh: "钠", water: true,  tip: "极活泼，浮在水面熔成小球反应，不能直接置换盐溶液中的金属。" },
+    { sym: "Mg", zh: "镁", water: false, tip: "排在最前常用活泼金属，与稀酸反应极其剧烈并大量放热。" },
+    { sym: "Al", zh: "铝", water: false, tip: "空气中易形成致密 Al₂O₃ 保护膜；打磨后能与稀酸及 CuSO₄ 反应。" },
+    { sym: "Zn", zh: "锌", water: false, tip: "反应速率适中，是实验室制取 H₂ 的标准金属原料。" },
+    { sym: "Fe", zh: "铁", water: false, tip: "置换反应中一律生成 +2 价亚铁盐（Fe²⁺），溶液呈浅绿色。" },
+    { sym: "Sn", zh: "锡", water: false, tip: "位于氢之前，可缓慢与稀酸发生置换反应。" },
+    { sym: "Pb", zh: "铅", water: false, tip: "位于氢之前，但与稀硫酸生成的 PbSO₄ 微溶会阻止反应继续。" },
+    { sym: "H",  zh: "氢", isH: true,    tip: "金属活动性标尺的黄金分界线！只有 (H) 前金属能置换稀酸中的氢。" },
+    { sym: "Cu", zh: "铜", water: false, tip: "紫红色，排在 (H) 后，不与稀酸反应，但可置换 AgNO₃ 中的银。" },
+    { sym: "Hg", zh: "汞", water: false, tip: "常温唯一液态金属，位于 (H) 后，不与稀酸反应。" },
+    { sym: "Ag", zh: "银", water: false, tip: "银白色贵金属，活动性极弱，常见于 AgNO₃ 检验置换。" },
+    { sym: "Pt", zh: "铂", water: false, tip: "极不活泼，化学性质非常稳定。" },
+    { sym: "Au", zh: "金", water: false, tip: "最不活泼的常见金属之一，“真金不怕火炼”。" }
+  ];
+
+  let pickA = 6; // Fe
+  let pickB = 10; // Cu
+  let pickTurn = 0;
+
+  function renderSeries() {
+    const ruler = document.getElementById("seriesRuler");
+    const lo = Math.min(pickA, pickB), hi = Math.max(pickA, pickB);
+    ruler.innerHTML = SERIES.map((el, i) => {
+      const cls = ["metal-tile"];
+      if (el.isH) cls.push("is-h");
+      if (el.water) cls.push("is-water");
+      if (i === pickA) cls.push("pick-a");
+      else if (i === pickB) cls.push("pick-b");
+      else if (i > lo && i < hi) cls.push("between");
+      return `
+        <button class="${cls.join(" ")}" data-sidx="${i}" type="button" title="${el.zh}（${el.sym}）">
+          <span class="tile-sym">${el.isH ? "(H)" : el.sym}</span>
+          <span class="tile-zh">${el.zh}</span>
+        </button>
+      `;
+    }).join("");
+
+    ruler.querySelectorAll(".metal-tile").forEach((b) => {
+      b.addEventListener("click", () => {
+        const idx = Number(b.dataset.sidx);
+        if (pickTurn % 2 === 0) pickA = idx;
+        else pickB = idx;
+        pickTurn++;
+        renderSeries();
+        playChime(460 + (15 - idx) * 28, 0.08, 0.03);
+      });
+    });
+
+    const a = SERIES[pickA], b = SERIES[pickB];
+    const box = document.getElementById("seriesCompareBox");
+    if (pickA === pickB) {
+      box.innerHTML = `<div class="readout-label">元素档案：${a.zh}（${a.sym}）</div><p style="margin:6px 0 0; font-size:0.9rem;">${a.tip}</p>`;
+      return;
+    }
+    const stronger = pickA < pickB ? a : b;
+    const weaker = pickA < pickB ? b : a;
+    let verdict = "";
+    if (stronger.water) {
+      verdict = `<span style="color:var(--warn); font-weight:700;">⚠️ 特别警告：</span><strong>${stronger.zh}（${stronger.sym}）</strong>排在最前，投入溶液会先与水剧烈反应生成碱和氢气，<strong>不能直接用来置换 ${weaker.zh}</strong>！`;
+    } else if (stronger.isH) {
+      verdict = `<strong>(H)</strong> 是分界线；<strong>${weaker.zh}（${weaker.sym}）</strong>排在氢之后，<strong>不与稀盐酸、稀硫酸</strong>发生置换反应。`;
+    } else if (weaker.isH) {
+      verdict = `<span style="color:var(--ok); font-weight:700;">✓ 可以置换：</span><strong>${stronger.zh}（${stronger.sym}）</strong>排在 (H) 前，可与稀盐酸/稀硫酸反应放出 <span class="chem-formula">H<sub>2</sub>↑</span>。`;
+    } else {
+      verdict = `<span style="color:var(--ok); font-weight:700;">✓ 可以置换：</span><strong>${stronger.zh}（${stronger.sym}）</strong>活动性强于 <strong>${weaker.zh}（${weaker.sym}）</strong>，可把 ${weaker.sym} 从其可溶性盐溶液中置换出来！`;
+    }
+    box.innerHTML = `
+      <div class="readout-label">置换关系实时比拼 · 间隔 ${Math.abs(pickA - pickB)} 位</div>
+      <p style="margin:6px 0 8px; font-size:0.92rem;">${verdict}</p>
+      <div style="font-size:0.8rem; color:var(--ink-muted); border-top:1px dashed var(--rule); padding-top:6px;">
+        <strong>${stronger.zh}：</strong>${stronger.tip}<br>
+        <strong>${weaker.zh}：</strong>${weaker.tip}
+      </div>
+    `;
+  }
+
+  document.getElementById("toggleMnemonicBtn").addEventListener("click", (e) => {
+    const txt = document.getElementById("mnemonicText");
+    const hidden = txt.classList.toggle("blurred");
+    e.currentTarget.textContent = hidden ? "👁 显示答案" : "👁 隐藏抽背";
+  });
+
+  /* =========================================================
+     6. 04 规范方程式示范台
+     ========================================================= */
+  const EQ_SHOWCASE = [
+    {
+      name: "铁与稀硫酸反应（制亚铁盐）",
+      src: "九下第八单元课题2",
+      eq: { lhs: ["Fe", "H<sub>2</sub>SO<sub>4</sub>"], rhs: ["FeSO<sub>4</sub>", "H<sub>2</sub>↑"] },
+      note: "<strong>现象：</strong>铁钉表面缓慢冒气泡，溶液由无色变为<strong>浅绿色</strong>。<br><strong>易错点：</strong>生成的是 <strong>+2 价 FeSO<sub>4</sub></strong>，绝不能写成 Fe₂(SO₄)₃！气体符号 ↑ 使用直立字体。"
+    },
+    {
+      name: "实验室制取氢气（锌与稀硫酸）",
+      src: "九下第八单元课题2",
+      eq: { lhs: ["Zn", "H<sub>2</sub>SO<sub>4</sub>"], rhs: ["ZnSO<sub>4</sub>", "H<sub>2</sub>↑"] },
+      note: "<strong>现象：</strong>锌粒表面较快产生大量无色气泡，试管放热，溶液保持无色。<br><strong>质量变化：</strong>Zn 进入溶液质量 65，放出 H₂ 质量 2 → 溶液总质量<strong>增加</strong>。"
+    },
+    {
+      name: "铁钉浸入硫酸铜（湿法炼铜）",
+      src: "九下第八单元课题2",
+      eq: { lhs: ["Fe", "CuSO<sub>4</sub>"], rhs: ["FeSO<sub>4</sub>", "Cu"] },
+      note: "<strong>现象：</strong>铁钉表面析出<strong>紫红色</strong>固体，溶液由<strong>蓝色变浅绿色</strong>。<br><strong>质量变化：</strong>56 g Fe 换出 64 g Cu → 固体增重，溶液变轻。"
+    },
+    {
+      name: "铜丝浸入硝酸银（银树实验）",
+      src: "九下第八单元课题2",
+      eq: { lhs: ["Cu", "2AgNO<sub>3</sub>"], rhs: ["Cu(NO<sub>3</sub>)<sub>2</sub>", "2Ag"] },
+      note: "<strong>现象：</strong>铜丝表面附着<strong>银白色</strong>固体，溶液由<strong>无色变蓝色</strong>。<br><strong>排版要点：</strong>系数与化学式连写（2AgNO₃、2Ag），中间无多余细空格。"
+    },
+    {
+      name: "铝与稀盐酸（打磨后反应）",
+      src: "九下第八单元课题2",
+      eq: { lhs: ["2Al", "6HCl"], rhs: ["2AlCl<sub>3</sub>", "3H<sub>2</sub>↑"] },
+      note: "<strong>现象：</strong>打磨除氧化膜后反应剧烈、大量放热并产生气泡。<br><strong>价态提醒：</strong>Al 在化合物中通常显 +3 价，配平系数为 2、6、2、3。"
+    },
+    {
+      name: "木炭还原氧化铜（非金属单质置换）",
+      src: "九上第六单元课题2",
+      eq: { lhs: ["C", "2CuO"], rhs: ["2Cu", "CO<sub>2</sub>↑"], condTop: "高温" },
+      note: "<strong>现象：</strong>黑色粉末逐渐变为<strong>紫红色</strong>，澄清石灰水变浑浊。<br><strong>规范示范：</strong>单条件「高温」居中位于连续长等号上方，字号为正文的 75%。"
+    }
+  ];
+
+  const eqCardsEl = document.getElementById("eqCards");
+  eqCardsEl.innerHTML = EQ_SHOWCASE.map((item, idx) => `
+    <div class="eq-card">
+      <div class="eq-card-top">
+        <span class="eq-card-name">${item.name}</span>
+        <span class="eq-src-tag">${item.src}</span>
+      </div>
+      <div class="eq-plate">${renderEq(item.eq)}</div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="ctrl-btn" data-reveal="${idx}" type="button">展开现象与得分点</button>
+      </div>
+      <div class="eq-reveal" id="eqRev${idx}">${item.note}</div>
+    </div>
+  `).join("");
+  eqCardsEl.querySelectorAll("[data-reveal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const el = document.getElementById(`eqRev${btn.dataset.reveal}`);
+      const open = el.classList.toggle("open");
+      btn.textContent = open ? "收起解析" : "展开现象与得分点";
+    });
+  });
+
+  /* =========================================================
+     7. 05 是不是置换反应？互动判别器
+     ========================================================= */
+  const JUDGE_ITEMS = [
+    {
+      eq: { lhs: ["H<sub>2</sub>", "CuO"], rhs: ["Cu", "H<sub>2</sub>O"], condTop: "Δ" },
+      ans: true,
+      tags: [["elem","H₂ 单质"], ["comp","CuO 化合物"], ["elem","Cu 单质"], ["comp","H₂O 化合物"]],
+      explain: "属于置换反应！H₂ 是非金属单质，与化合物 CuO 反应生成单质 Cu 和化合物 H₂O。"
+    },
+    {
+      eq: { lhs: ["CO", "CuO"], rhs: ["Cu", "CO<sub>2</sub>"], condTop: "Δ" },
+      ans: false,
+      tags: [["comp","CO 化合物"], ["comp","CuO 化合物"], ["elem","Cu 单质"], ["comp","CO₂ 化合物"]],
+      explain: "<strong>不是</strong>置换反应！高频陷阱：反应物 CO 和 CuO 都是化合物，没有单质参加反应。"
+    },
+    {
+      eq: { lhs: ["Fe<sub>2</sub>O<sub>3</sub>", "3CO"], rhs: ["2Fe", "3CO<sub>2</sub>"], condTop: "高温" },
+      ans: false,
+      tags: [["comp","Fe₂O₃ 化合物"], ["comp","CO 化合物"], ["elem","Fe 单质"], ["comp","CO₂ 化合物"]],
+      explain: "<strong>不是</strong>置换反应！工业炼铁核心原理属于氧化还原反应，但反应物无单质。"
+    },
+    {
+      eq: { lhs: ["Zn", "CuSO<sub>4</sub>"], rhs: ["ZnSO<sub>4</sub>", "Cu"] },
+      ans: true,
+      tags: [["elem","Zn 单质"], ["comp","CuSO₄ 化合物"], ["comp","ZnSO₄ 化合物"], ["elem","Cu 单质"]],
+      explain: "典型的金属与盐溶液置换反应：Zn 活动性强于 Cu，电子转移后顺利换位。"
+    },
+    {
+      eq: { lhs: ["CaCO<sub>3</sub>", "2HCl"], rhs: ["CaCl<sub>2</sub>", "H<sub>2</sub>O", "CO<sub>2</sub>↑"] },
+      ans: false,
+      tags: [["comp","CaCO₃ 化合物"], ["comp","HCl 化合物"], ["comp","三种化合物"]],
+      explain: "<strong>不是</strong>置换反应！这是复分解反应（先生成 CaCl₂ 和 H₂CO₃，碳酸再分解成 H₂O 和 CO₂）。"
+    },
+    {
+      eq: { lhs: ["Mg", "2HCl"], rhs: ["MgCl<sub>2</sub>", "H<sub>2</sub>↑"] },
+      ans: true,
+      tags: [["elem","Mg 单质"], ["comp","HCl 化合物"], ["comp","MgCl₂ 化合物"], ["elem","H₂ 单质"]],
+      explain: "属于置换反应！Mg 排在 (H) 前，置换出稀盐酸中的氢生成 H₂。"
+    }
+  ];
+
+  const judgeState = {};
+  function renderJudge() {
+    const grid = document.getElementById("judgeGrid");
+    grid.innerHTML = JUDGE_ITEMS.map((item, i) => {
+      const st = judgeState[i];
+      const cls = st === undefined ? "" : (st === item.ans ? "correct" : "wrong");
+      return `
+        <div class="judge-card ${cls}">
+          <div class="eq-plate">${renderEq(item.eq, "sm")}</div>
+          <div class="judge-btns">
+            <button class="j-btn ${st === true ? (item.ans ? "picked-ok" : "picked-no") : ""}" data-j="${i}" data-v="true" type="button">✓ 是置换反应</button>
+            <button class="j-btn ${st === false ? (!item.ans ? "picked-ok" : "picked-no") : ""}" data-j="${i}" data-v="false" type="button">✕ 不是置换反应</button>
+          </div>
+          <div class="judge-explain ${st !== undefined ? "open" : ""}">
+            <div style="margin-bottom:5px;">${item.tags.map(([t, label]) => `<span class="type-pill ${t}">${label}</span>`).join("")}</div>
+            ${st === item.ans ? '<strong style="color:var(--ok);">判断正确！</strong> ' : '<strong style="color:var(--no);">再看看反应物类别：</strong> '}${item.explain}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-j]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.j);
+        const v = btn.dataset.v === "true";
+        judgeState[i] = v;
+        playChime(v === JUDGE_ITEMS[i].ans ? 660 : 280, 0.1, 0.04);
+        renderJudge();
+      });
+    });
+
+    const answered = Object.keys(judgeState).length;
+    const correct = Object.entries(judgeState).filter(([i, v]) => v === JUDGE_ITEMS[i].ans).length;
+    document.getElementById("judgeScoreTxt").textContent = `已辨析 ${answered} / ${JUDGE_ITEMS.length} 题 · 正确 ${correct} 题`;
+  }
+  document.getElementById("resetJudgeBtn").addEventListener("click", () => {
+    for (const k in judgeState) delete judgeState[k];
+    renderJudge();
+  });
+
+  /* =========================================================
+     8. 06 随堂闯关小测
+     ========================================================= */
+  const QUIZ = [
+    {
+      q: "将洁净铁钉放入稀硫酸中，反应后溶液颜色与铁元素化合价分别是？",
+      opts: ["浅绿色、+2 价", "黄色、+3 价", "蓝色、+2 价", "无色、+3 价"],
+      ans: 0,
+      exp: "铁与稀盐酸、稀硫酸、CuSO₄ 等发生置换反应时，一律生成亚铁盐（Fe²⁺，+2 价），溶液呈现浅绿色。"
+    },
+    {
+      q: "欲一次性验证 Fe、Cu、Ag 三种金属的活动性顺序，下列试剂组合最优的是？",
+      opts: ["Fe、Cu、Ag 和稀盐酸", "Fe、Ag 和 CuSO₄ 溶液", "Cu、FeSO₄、CuSO₄ 溶液", "Fe、Cu 和 AgNO₃ 溶液"],
+      ans: 1,
+      exp: "「两头金属配中间盐」是经典方法：Fe 能置换 CuSO₄（证明 Fe > Cu），Ag 不能置换 CuSO₄（证明 Cu > Ag），一步搞定！"
+    },
+    {
+      q: "把少量金属钠（Na）投入 CuSO₄ 溶液中，实际观察到的主要现象是？",
+      opts: ["析出紫红色铜并溶液变浅绿", "剧烈放气并产生蓝色絮状沉淀", "无明显现象", "析出白色金属钠"],
+      ans: 1,
+      exp: "Na 极活泼，先与水反应：2Na + 2H₂O ═ 2NaOH + H₂↑，生成的 NaOH 再与 CuSO₄ 反应生成蓝色 Cu(OH)₂ 沉淀。"
+    },
+    {
+      q: "下列化学反应属于置换反应的是？",
+      opts: [
+        renderEq({ lhs: ["CO", "CuO"], rhs: ["Cu", "CO<sub>2</sub>"], condTop: "Δ" }, "sm"),
+        renderEq({ lhs: ["Fe", "2AgNO<sub>3</sub>"], rhs: ["Fe(NO<sub>3</sub>)<sub>2</sub>", "2Ag"] }, "sm"),
+        renderEq({ lhs: ["2H<sub>2</sub>O"], rhs: ["2H<sub>2</sub>↑", "O<sub>2</sub>↑"], condTop: "通电" }, "sm"),
+        renderEq({ lhs: ["NaOH", "HCl"], rhs: ["NaCl", "H<sub>2</sub>O"] }, "sm")
+      ],
+      ans: 1,
+      exp: "只有 Fe + 2AgNO₃ ═ Fe(NO₃)₂ + 2Ag 满足「单质 + 化合物 → 另一单质 + 另一化合物」。"
+    },
+    {
+      q: "向含 AgNO₃ 和 Cu(NO₃)₂ 的混合溶液中加入一定量 Zn 粉，滤液仍呈蓝色，则滤渣中一定含有？",
+      opts: ["只有 Zn", "Ag 和 Cu", "一定有 Ag，可能有 Cu", "一定有 Cu，可能有 Zn"],
+      ans: 2,
+      exp: "遵循「远先置换」原则：Zn 先置换活动性最弱的 Ag⁺。滤液仍显蓝色说明 Cu²⁺ 尚未反应完，故滤渣一定有 Ag、可能有部分 Cu，但一定没有剩余的 Zn！"
+    }
+  ];
+
+  const quizState = {};
+  function renderQuiz() {
+    const wrap = document.getElementById("quizWrap");
+    wrap.innerHTML = QUIZ.map((q, qi) => {
+      const picked = quizState[qi];
+      return `
+        <div class="quiz-card">
+          <div class="quiz-q"><span class="quiz-num">${qi + 1}</span><span>${q.q}</span></div>
+          <div class="quiz-opts">
+            ${q.opts.map((opt, oi) => {
+              let cls = "opt-btn";
+              if (picked !== undefined) {
+                if (oi === q.ans) cls += " right";
+                else if (oi === picked) cls += " wrong";
+              }
+              return `<button class="${cls}" data-q="${qi}" data-o="${oi}" type="button">${"ABCD"[oi]}. ${opt}</button>`;
+            }).join("")}
+          </div>
+          <div class="quiz-analysis ${picked !== undefined ? "open" : ""}">
+            <strong>${picked === q.ans ? "✓ 回答正确！" : "✗ 参考解析："}</strong>${q.exp}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    wrap.querySelectorAll("[data-q]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qi = Number(btn.dataset.q);
+        const oi = Number(btn.dataset.o);
+        quizState[qi] = oi;
+        playChime(oi === QUIZ[qi].ans ? 700 : 260, 0.1, 0.04);
+        renderQuiz();
+      });
+    });
+
+    const done = Object.keys(quizState).length;
+    const score = Object.entries(quizState).filter(([qi, oi]) => oi === QUIZ[qi].ans).length * 20;
+    document.getElementById("quizScoreTxt").textContent = `随堂闯关进度：${done} / ${QUIZ.length} 题 · 得分 ${score} 分`;
+  }
+
+  document.getElementById("resetQuizBtn").addEventListener("click", () => {
+    for (const k in quizState) delete quizState[k];
+    renderQuiz();
+  });
+
+  document.getElementById("toggleCalcBtn").addEventListener("click", (e) => {
+    const open = document.getElementById("calcSteps").classList.toggle("open");
+    e.currentTarget.textContent = open ? "📐 收起解答" : "📐 展开规范解答";
+  });
+
+  // 滚动高亮章节导航
+  const navLinks = [...document.querySelectorAll(".nav-link")];
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY + 120;
+    let activeId = sections[0]?.id;
+    for (const s of sections) {
+      if (s.offsetTop <= y) activeId = s.id;
+    }
+    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
+  }, { passive: true });
+
+  // 初始化启动
+  renderShelves();
+  rebuildDeposits();
+  initMicroParticles();
+  updateReadout();
+  applyVisualProgress();
+  renderSeries();
+  renderJudge();
+  renderQuiz();
+  requestAnimationFrame(mainLoop);
+})();
+</script>
+</body>
+</html>
