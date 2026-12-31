@@ -3,63 +3,209 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>初中化学系列知识 · 互动课件与提纲合集</title>
+  <title>星辉化学实验室 · 初中化学互动课件与复习提纲合集</title>
   <style>
     :root {
-      --bg: #f7f1e6;
-      --bg-accent: #efe5d3;
-      --card: #fffdf9;
-      --card-hover: #ffffff;
-      --primary: #a8641c;
-      --primary-soft: rgba(168, 100, 28, 0.12);
-      --secondary: #7a4a2b;
-      --text: #2d221b;
-      --muted: #6e5a4b;
-      --border: #e3d5c0;
-      --shadow: 0 10px 28px rgba(122, 74, 43, 0.08);
-      --shadow-hover: 0 16px 36px rgba(122, 74, 43, 0.14);
+      --bg-0: #10112e;
+      --bg-1: #171942;
+      --bg-2: #20235a;
+      --panel: rgba(31, 34, 86, 0.82);
+      --panel-solid: #1d204f;
+      --panel-2: rgba(45, 48, 112, 0.72);
+      --border: rgba(154, 140, 255, 0.26);
+      --border-strong: rgba(201, 139, 230, 0.55);
+      --text: #f2efff;
+      --text-soft: #d5d0f7;
+      --text-muted: #b6b0e2;
+      --lavender: #7b6fe0;
+      --lavender-soft: #a79cff;
+      --pink: #c98be6;
+      --navy: #2a2a62;
+      --cream: #f6f1e6;
+      --gold: #c79a4b;
+      --gold-bright: #f3cb6b;
+      --cyan: #8fd3e8;
+      --ok: #6ef0c8;
+      --glow: rgba(123, 111, 224, 0.35);
+      --shadow: 0 12px 32px rgba(6, 7, 28, 0.38);
+      --shadow-hover: 0 18px 40px rgba(6, 7, 28, 0.52), 0 0 24px rgba(123, 111, 224, 0.26);
       --radius: 18px;
+    }
+
+    body.light-mode {
+      --bg-0: #f6f1e6;
+      --bg-1: #efe9fb;
+      --bg-2: #e5defa;
+      --panel: rgba(255, 253, 248, 0.94);
+      --panel-solid: #fffdf8;
+      --panel-2: rgba(240, 234, 255, 0.85);
+      --border: rgba(123, 111, 224, 0.28);
+      --border-strong: rgba(123, 111, 224, 0.65);
+      --text: #2a2a62;
+      --text-soft: #383673;
+      --text-muted: #56528c;
+      --lavender-soft: #6255c9;
+      --gold-bright: #a8721d;
+      --cyan: #17748e;
+      --ok: #0d8a67;
+      --glow: rgba(123, 111, 224, 0.18);
+      --shadow: 0 10px 26px rgba(66, 52, 130, 0.12);
+      --shadow-hover: 0 16px 34px rgba(66, 52, 130, 0.18), 0 0 18px rgba(123, 111, 224, 0.16);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(168, 100, 28, 0.10), transparent 38%),
-        radial-gradient(circle at 88% 15%, rgba(122, 74, 43, 0.09), transparent 42%),
-        var(--bg);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      font-size: 16px;
+      line-height: 1.68;
       color: var(--text);
+      background:
+        radial-gradient(1100px 700px at 12% -5%, rgba(123, 111, 224, 0.28), transparent 60%),
+        radial-gradient(900px 650px at 95% 20%, rgba(201, 139, 230, 0.2), transparent 60%),
+        radial-gradient(900px 700px at 50% 100%, rgba(143, 211, 232, 0.14), transparent 65%),
+        linear-gradient(160deg, var(--bg-0), var(--bg-1) 45%, var(--bg-2));
+      background-attachment: fixed;
       min-height: 100vh;
-      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.25s ease;
+    }
+
+    body.light-mode {
+      background:
+        radial-gradient(900px 600px at 10% 0%, rgba(201, 139, 230, 0.16), transparent 60%),
+        radial-gradient(800px 600px at 95% 30%, rgba(143, 211, 232, 0.18), transparent 60%),
+        linear-gradient(160deg, #f6f1e6, #f1ecfa 50%, #f6f1e6);
+      background-attachment: fixed;
+    }
+
+    /* 背景凹边四芒星点阵（星辉母版纹样） */
+    .star-dust-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.16;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M30 12 Q32 28 48 30 Q32 32 30 48 Q28 32 12 30 Q28 28 30 12Z' fill='%23a79cff'/%3E%3Cpath d='M92 74 Q93.4 85 104 86 Q93.4 87 92 98 Q90.6 87 80 86 Q90.6 85 92 74Z' fill='%23f3cb6b'/%3E%3C/svg%3E");
+    }
+
+    body.light-mode .star-dust-bg {
+      opacity: 0.12;
     }
 
     .container {
-      max-width: 1120px;
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 24px 20px 64px;
     }
 
-    header.hero {
-      background: linear-gradient(135deg, #fffdf8 0%, #f5ead8 100%);
+    /* 顶部工具条 */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 32px;
+      backdrop-filter: blur(10px);
       box-shadow: var(--shadow);
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-star {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      filter: drop-shadow(0 0 10px rgba(201, 139, 230, 0.55));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: rgba(123, 111, 224, 0.2);
+      color: var(--text);
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(123, 111, 224, 0.34);
+      box-shadow: 0 6px 18px var(--glow);
+    }
+
+    /* 星辉 Hero 横幅 */
+    header.hero-banner {
       position: relative;
       overflow: hidden;
+      border-radius: 22px;
+      padding: 34px 32px;
+      background:
+        radial-gradient(600px 300px at 88% 15%, rgba(243, 203, 107, 0.18), transparent 60%),
+        radial-gradient(500px 300px at 15% 90%, rgba(143, 211, 232, 0.18), transparent 65%),
+        linear-gradient(135deg, rgba(42, 42, 98, 0.96) 0%, rgba(61, 47, 128, 0.94) 55%, rgba(45, 36, 102, 0.96) 100%);
+      border: 1px solid rgba(201, 139, 230, 0.42);
+      box-shadow: var(--shadow);
+      color: #f2efff;
     }
 
-    header.hero::after {
-      content: "⚗️";
+    .hero-stars-deco {
       position: absolute;
-      right: 28px;
-      top: 18px;
-      font-size: 68px;
-      opacity: 0.14;
+      right: 22px;
+      top: 10px;
+      width: 170px;
+      height: 170px;
+      opacity: 0.42;
       pointer-events: none;
     }
 
@@ -68,48 +214,68 @@
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid rgba(168, 100, 28, 0.22);
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(123, 111, 224, 0.34);
+      color: #e9e4ff;
+      border: 1px solid rgba(167, 156, 255, 0.45);
     }
 
-    .badge.secondary {
-      background: rgba(122, 74, 43, 0.09);
-      color: var(--secondary);
-      border-color: rgba(122, 74, 43, 0.2);
+    .badge.gold {
+      background: rgba(199, 154, 75, 0.26);
+      color: #f8da8b;
+      border-color: rgba(243, 203, 107, 0.5);
     }
 
-    h1 {
+    .hero-kicker {
+      font-size: 12px;
+      letter-spacing: 2.2px;
+      color: #e5b7f7;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-banner h1 {
       margin: 0 0 10px;
-      font-size: clamp(28px, 4vw, 38px);
-      color: var(--secondary);
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      color: #fff8ea;
       letter-spacing: 0.5px;
+      line-height: 1.3;
+      position: relative;
+      z-index: 1;
     }
 
-    .subtitle {
+    .hero-banner .subtitle {
       margin: 0;
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 680px;
+      color: #e6dfff;
+      font-size: 15.5px;
+      max-width: 720px;
+      position: relative;
+      z-index: 1;
     }
 
+    /* 筛选与搜索工具栏 */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin: 28px 0 22px;
+      margin: 26px 0 22px;
     }
 
     .filter-group {
@@ -118,85 +284,109 @@
       gap: 8px;
     }
 
-    .filter-btn {
+    .chip-btn {
       appearance: none;
+      font-family: inherit;
       border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--secondary);
+      background: var(--panel);
+      color: var(--text-soft);
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+      transition: all 0.18s ease;
     }
 
-    .filter-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+    .chip-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      transform: translateY(-1px);
     }
 
-    .filter-btn.active {
-      background: var(--primary);
-      color: #fffdf9;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(168, 100, 28, 0.25);
+    .chip-btn.active {
+      background: linear-gradient(135deg, rgba(123, 111, 224, 0.72), rgba(201, 139, 230, 0.62));
+      color: #ffffff;
+      border-color: var(--pink);
+      box-shadow: 0 0 16px rgba(201, 139, 230, 0.3);
     }
 
     .search-box {
       position: relative;
       flex: 1 1 240px;
-      max-width: 320px;
+      max-width: 340px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 9px 14px 9px 36px;
+      padding: 9px 14px 9px 38px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--panel);
       color: var(--text);
+      font-family: inherit;
       font-size: 14px;
       outline: none;
+      backdrop-filter: blur(8px);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
     .search-box input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(168, 100, 28, 0.14);
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px var(--glow);
     }
 
     .search-box::before {
-      content: "🔍";
+      content: "✦";
       position: absolute;
-      left: 12px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
       font-size: 14px;
-      opacity: 0.7;
+      color: var(--gold-bright);
+      pointer-events: none;
     }
 
+    /* 专题卡片网格 */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 20px;
     }
 
     .card {
-      background: var(--card);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px 22px 20px;
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--lavender), var(--pink), var(--gold-bright));
+      opacity: 0.72;
     }
 
     .card:hover {
       transform: translateY(-4px);
-      background: var(--card-hover);
-      border-color: rgba(168, 100, 28, 0.45);
+      border-color: var(--border-strong);
       box-shadow: var(--shadow-hover);
     }
 
@@ -212,35 +402,55 @@
       width: 46px;
       height: 46px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #f8ecda, #efe0c6);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(123, 111, 224, 0.28), rgba(201, 139, 230, 0.24));
+      border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 23px;
       flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(123, 111, 224, 0.22);
     }
 
     .card-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: rgba(199, 154, 75, 0.2);
+      color: var(--gold-bright);
+      border: 1px solid rgba(199, 154, 75, 0.42);
+    }
+
+    .card-category.outline {
+      background: rgba(143, 211, 232, 0.16);
+      color: var(--cyan);
+      border-color: rgba(143, 211, 232, 0.38);
     }
 
     .card h2 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-size: 19px;
+      font-weight: 800;
       line-height: 1.4;
-      color: var(--secondary);
+      color: var(--text);
+    }
+
+    .card-sub {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--lavender-soft);
+      margin-bottom: 8px;
     }
 
     .card-desc {
       margin: 0 0 16px;
       font-size: 14px;
-      color: var(--muted);
+      color: var(--text-muted);
       flex: 1;
     }
 
@@ -253,11 +463,12 @@
 
     .tag {
       font-size: 12px;
-      color: var(--secondary);
-      background: var(--bg);
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 8px;
+      padding: 2px 9px;
+      border-radius: 999px;
     }
 
     .card-actions {
@@ -272,92 +483,147 @@
       flex: 1;
       text-align: center;
       text-decoration: none;
-      background: var(--primary);
-      color: #fffdf9;
-      font-weight: 600;
+      background: linear-gradient(135deg, #7b6fe0, #c98be6);
+      color: #ffffff;
+      font-weight: 700;
       font-size: 14px;
       padding: 10px 14px;
       border-radius: 12px;
-      transition: background 0.2s ease, transform 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .btn-primary:hover {
-      background: #8f5315;
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #8c80ec, #d89bf2);
+      box-shadow: 0 6px 18px var(--glow);
     }
 
     .btn-ghost {
       text-decoration: none;
-      color: var(--secondary);
-      background: var(--bg);
+      color: var(--text-soft);
+      background: var(--panel-2);
       border: 1px solid var(--border);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 10px 12px;
       border-radius: 12px;
-      transition: border-color 0.2s ease, color 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
       white-space: nowrap;
     }
 
     .btn-ghost:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: rgba(123, 111, 224, 0.24);
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
       padding: 48px 20px;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      background: var(--panel);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
+      backdrop-filter: blur(8px);
     }
 
     footer {
       margin-top: 48px;
       text-align: center;
       font-size: 13px;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
     footer a {
-      color: var(--primary);
+      color: var(--gold-bright);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     footer a:hover {
       text-decoration: underline;
     }
 
-    @media (max-width: 600px) {
-      header.hero {
+    @media (max-width: 640px) {
+      header.hero-banner {
         padding: 26px 20px;
       }
+      .hero-stars-deco {
+        width: 110px;
+        height: 110px;
+        right: 10px;
+        top: 6px;
+        opacity: 0.26;
+      }
       .container {
-        padding: 24px 14px 48px;
+        padding: 16px 14px 48px;
       }
     }
   </style>
 </head>
 <body>
+  <div class="star-dust-bg" aria-hidden="true"></div>
+
   <div class="container">
-    <header class="hero">
-      <div class="badge-row">
-        <span class="badge">🧪 人教版九年级化学</span>
-        <span class="badge secondary" id="course-count">已收录 4 个专题</span>
+    <nav class="topbar" aria-label="顶部导航栏">
+      <div class="brand-inline">
+        <!-- 四角星猫耳徽章 -->
+        <svg class="brand-star" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="starGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f3cb6b" />
+              <stop offset="50%" stop-color="#c98be6" />
+              <stop offset="100%" stop-color="#7b6fe0" />
+            </linearGradient>
+          </defs>
+          <!-- 左侧猫耳 -->
+          <path d="M13 24 L17 9 L28 19 Z" fill="#c98be6" opacity="0.88" />
+          <!-- 右侧猫耳 -->
+          <path d="M51 24 L47 9 L36 19 Z" fill="#7b6fe0" opacity="0.92" />
+          <!-- 中心凹边四芒星 -->
+          <path d="M32 10 Q35 29 54 32 Q35 35 32 54 Q29 35 10 32 Q29 29 32 10 Z" fill="url(#starGrad)" />
+          <circle cx="32" cy="32" r="3.5" fill="#fff8ea" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">星辉化学实验室 · Gemini 娘互动课堂</span>
+          <span class="brand-sub">人教版 2024 九年级化学专题合集</span>
+        </div>
       </div>
+      <div class="top-actions">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换明亮或暗夜主题">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">明亮课堂模式</span>
+        </button>
+      </div>
+    </nav>
+
+    <header class="hero-banner">
+      <!-- 右上角凹边四芒星装饰 -->
+      <svg class="hero-stars-deco" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M110 14 Q115 62 162 66 Q115 70 110 118 Q105 70 58 66 Q105 62 110 14 Z" fill="#f3cb6b" />
+        <path d="M46 98 Q48 118 68 120 Q48 122 46 142 Q44 122 24 120 Q44 118 46 98 Z" fill="#c98be6" />
+        <path d="M142 126 Q143.5 138 156 140 Q143.5 142 142 154 Q140.5 142 128 140 Q140.5 138 142 126 Z" fill="#8fd3e8" />
+      </svg>
+
+      <div class="badge-row">
+        <span class="badge">✦ 人教版九年级化学</span>
+        <span class="badge gold" id="course-count">已收录 4 个专题</span>
+      </div>
+      <div class="hero-kicker">STARLIGHT CHEMISTRY HUB</div>
       <h1>初中化学系列知识</h1>
       <p class="subtitle">
-        精选初中化学核心专题互动课件与系统复习提纲，打开即用、支持手机与电脑浏览，持续更新中。
+        精选初中化学核心专题互动课件、考点互动检测与系统复习提纲。支持星辉暗夜与明亮课堂双主题切换，手机与电脑打开即用，持续更新中。
       </p>
     </header>
 
     <section class="toolbar" aria-label="筛选与搜索">
       <div class="filter-group" id="filter-group">
-        <button class="filter-btn active" data-category="all">全部专题</button>
-        <button class="filter-btn" data-category="互动课件">互动课件</button>
-        <button class="filter-btn" data-category="综合提纲">综合提纲</button>
+        <button class="chip-btn active" data-category="all">✦ 全部专题</button>
+        <button class="chip-btn" data-category="互动课件">✨ 互动课件</button>
+        <button class="chip-btn" data-category="综合提纲">📘 综合提纲</button>
       </div>
       <div class="search-box">
         <input type="search" id="search-input" placeholder="搜索专题名称或知识点..." aria-label="搜索专题" />
@@ -367,7 +633,7 @@
     <main class="grid" id="course-grid"></main>
 
     <footer>
-      初中化学系列知识 · 托管于
+      ✦ 星辉化学实验室 · 托管于
       <a href="https://github.com/qq1571931013qq/junior-chemistry" target="_blank" rel="noopener">GitHub Pages</a>
     </footer>
   </div>
@@ -416,9 +682,28 @@
     const grid = document.getElementById("course-grid");
     const countEl = document.getElementById("course-count");
     const searchInput = document.getElementById("search-input");
-    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+    const filterButtons = Array.from(document.querySelectorAll(".chip-btn"));
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
 
     let activeCategory = "all";
+
+    function applyTheme(mode) {
+      const isLight = mode === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      themeIcon.textContent = isLight ? "🌙" : "☀️";
+      themeLabel.textContent = isLight ? "星辉暗夜模式" : "明亮课堂模式";
+    }
+
+    const savedTheme = localStorage.getItem("starlight_hub_theme") || "dark";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.body.classList.contains("light-mode") ? "dark" : "light";
+      localStorage.setItem("starlight_hub_theme", next);
+      applyTheme(next);
+    });
 
     function render() {
       const keyword = searchInput.value.trim().toLowerCase();
@@ -439,30 +724,31 @@
       countEl.textContent = `已收录 ${COURSES.length} 个专题`;
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">没有找到匹配的专题，换个关键词试试吧〜</div>`;
+        grid.innerHTML = `<div class="empty-state">✦ 没有找到匹配的专题，换个关键词试试吧〜</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((item) => `
-        <article class="card">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">${item.icon}</div>
-            <span class="card-category">${item.category}</span>
-          </div>
-          <h2>${item.title}</h2>
-          <p class="card-desc">
-            <strong style="color: var(--secondary); font-weight: 600;">${item.subtitle}</strong><br />
-            ${item.description}
-          </p>
-          <div class="tag-list">
-            ${item.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
-          </div>
-          <div class="card-actions">
-            <a class="btn-primary" href="${item.file}">进入学习 →</a>
-            <a class="btn-ghost" href="${item.file}" target="_blank" rel="noopener" title="在新标签页打开">新窗口 ↗</a>
-          </div>
-        </article>
-      `).join("");
+      grid.innerHTML = filtered.map((item) => {
+        const catClass = item.category === "综合提纲" ? "card-category outline" : "card-category";
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">${item.icon}</div>
+              <span class="${catClass}">✦ ${item.category}</span>
+            </div>
+            <h2>${item.title}</h2>
+            <span class="card-sub">${item.subtitle}</span>
+            <p class="card-desc">${item.description}</p>
+            <div class="tag-list">
+              ${item.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              <a class="btn-primary" href="${item.file}">进入学习 →</a>
+              <a class="btn-ghost" href="${item.file}" target="_blank" rel="noopener" title="在新标签页打开">新窗口 ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     filterButtons.forEach((btn) => {
