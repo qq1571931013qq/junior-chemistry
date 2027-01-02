@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="电解水宏观到微观互动动画：通电分解与原子重组，2:1 气体体积比，人教版九年级化学。">
+<title>电解水：宏观到微观</title>
+<style>
+
+  :root {
+    --dsh-bg:#0c0e2a; --dsh-surface:#15183f; --dsh-text:#f2efff; --dsh-text-2:#d8d3fa; --dsh-text-3:#aaa4d8;
+    --dsh-accent:#8fd3e8; --dsh-on-accent:#0b1024; --dsh-border:#3b3f7a; --dsh-success:#6ef0c8; --dsh-warning:#f3cb6b; --dsh-danger:#ff7a86;
+    --dsh-radius:14px; --dsh-pad:16px;
+    --dsh-font:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+    --dsh-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  }
+  html { background:#080a20; }
+  *, *::before, *::after { box-sizing:border-box; }
+  body {
+    margin:0 auto; max-width:520px; padding:18px 16px 28px;
+    background:
+      radial-gradient(700px 420px at 20% 0%, rgba(123,111,224,.25), transparent 60%),
+      linear-gradient(160deg,#0c0e2a,#15183f 60%,#1b1e4a);
+    color:var(--dsh-text); font-family:var(--dsh-font); min-height:100vh;
+  }
+  button {
+    font:inherit; color:var(--dsh-on-accent); background:var(--dsh-accent);
+    border:none; border-radius:99px; padding:0 14px; min-height:44px;
+    font-weight:600; cursor:pointer;
+  }
+  button:active { transform:scale(.98); }
+  .back { margin:14px 0 0; text-align:center; font-size:12px; }
+  .back a { color:var(--dsh-text-3); text-decoration:none; }
+  .back a:hover { color:var(--dsh-accent); }
+  header { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:6px; }
+  header h1 { margin:0; font-size:16px; }
+  header small { color:var(--dsh-text-3); font-size:11px; white-space:nowrap; }
+  .legend { display:flex; gap:12px; font-size:11.5px; color:var(--dsh-text-2); margin:4px 0 6px; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
+  canvas { display:block; width:100%; aspect-ratio:3/2; background:var(--dsh-surface);
+           border:1px solid var(--dsh-border); border-radius:var(--dsh-radius); touch-action:manipulation; }
+  .phases { display:flex; gap:5px; margin:9px 0 2px; }
+  .phases .chip { flex:1; min-height:44px; font-size:11px; color:var(--dsh-text-3);
+                  background:transparent; border:1px solid var(--dsh-border); border-radius:99px; padding:0 2px; }
+  .phases .chip.on { color:var(--dsh-on-accent); background:var(--dsh-accent); border-color:var(--dsh-accent); }
+  .tip { min-height:32px; margin-top:5px; font-size:12px; line-height:1.45;
+         color:var(--dsh-text-2); text-align:center; }
+  .eq { opacity:0; transition:opacity .5s; text-align:center; margin-top:4px; }
+  .eq.show { opacity:1; }
+  .eqline { display:flex; align-items:center; justify-content:center; gap:7px;
+            font:600 15.5px/1.2 var(--dsh-mono); padding-top:17px; }
+  .eqsign { position:relative; display:inline-flex; align-items:center; justify-content:center;
+            width:38px; height:22px; flex:none; }
+  .eqsign .lines { display:block; width:100%; height:8px;
+            border-top:2px solid var(--dsh-text); border-bottom:2px solid var(--dsh-text); }
+  .eqsign .cond { position:absolute; bottom:calc(50% + 7px); left:50%; transform:translateX(-50%);
+            white-space:nowrap; font:500 11px/1 var(--dsh-font); color:var(--dsh-accent); }
+  .eq small { display:block; color:var(--dsh-text-3); margin-top:5px; font-size:11px; }
+  .row { display:flex; gap:8px; margin-top:10px; }
+  .row > button { flex:1; min-height:44px; }
+  button.ghost { background:transparent; color:var(--dsh-text); box-shadow:inset 0 0 0 1px var(--dsh-border); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<header><h1>电解水 · 宏观到微观</h1><small>装置 → 分子 → 原子 → 气体</small></header>
+<div class="legend">
+  <span><i style="background:var(--dsh-text)"></i>氢原子 H</span>
+  <span><i style="background:var(--dsh-danger)"></i>氧原子 O</span>
+  <span><i style="background:var(--dsh-accent)"></i>电子 e⁻</span>
+</div>
+<canvas id="c" aria-label="电解水宏观到微观动画" role="img"></canvas>
+<div class="phases" id="ph">
+  <button class="chip" type="button">宏观</button>
+  <button class="chip" type="button">放大</button>
+  <button class="chip" type="button">通电分解</button>
+  <button class="chip" type="button">原子重组</button>
+  <button class="chip" type="button">回宏观</button>
+</div>
+<div class="tip" id="tip" aria-live="polite"></div>
+<div class="sr" id="sr" aria-live="polite"></div>
+<div class="eq" id="eq">
+  <div class="eqline">
+    <span>2H<sub>2</sub>O</span>
+    <span class="eqsign"><span class="cond">通电</span><span class="lines"></span></span>
+    <span>2H<sub>2</sub>↑ ＋ O<sub>2</sub>↑</span>
+  </div>
+  <small>生成氢气与氧气的体积比约为 2∶1（正氧负氢、氢二氧一）</small>
+</div>
+<div class="row">
+  <button id="pp">暂停</button>
+  <button class="ghost" id="re">重播</button>
+  <button class="ghost" id="sp">1×</button>
+</div>
+<p class="back"><a href="./">← 返回星辉化学实验室</a></p>
+<script>
+(function(){
+  const c = document.getElementById('c'), g = c.getContext('2d');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const lerp = (a,b,k) => a + (b-a)*k;
+  const easeInOut = v => v < .5 ? 2*v*v : 1 - Math.pow(-2*v+2,2)/2;
+  const easeIn = v => v*v*v;
+  const easeOutBack = v => { const c1=1.1, c3=c1+1; return 1 + c3*Math.pow(v-1,3) + c1*Math.pow(v-1,2); };
+
+  // 时间轴（秒）
+  const PH = [
+    ['macro',4.0], ['zoomIn',1.2], ['wander',3.0], ['power',2.5], ['split',3.0],
+    ['combine',3.5], ['escape',3.5], ['zoomOut',1.2], ['result',4.0]
+  ];
+  const PAUSE = 1.2;
+  const T = [0];
+  PH.forEach(p => T.push(T[T.length-1] + p[1]));
+  const TOTAL = T[9] + PAUSE;
+  const CHIP_OF = [0,1,1,2,2,3,4,4,4];
+  const CHIP_START = [T[0], T[1], T[3], T[5], T[6]];
+
+  const BASE = [[.34,.32],[.58,.28],[.40,.64],[.62,.58]];
+  const NM = 4;
+  const SPEEDS = [0.5,1,2]; let si = 1, speed = 1;
+  let W=0, H=0, rO=12, rH=8, L=24, gap=3, col={}, raf=0, last=0, t = RM ? T[8]+0.5 : 0, playing = !RM, needsDraw = true;
+
+  function hexA(hex, a) {
+    if (!hex) return `rgba(0,0,0,${a})`;
+    hex = hex.trim();
+    if (hex[0] === '#') {
+      let h = hex.slice(1);
+      if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+      if (h.length === 6 || h.length === 8) {
+        const r = parseInt(h.slice(0,2),16), gg = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+        const ha = h.length === 8 ? parseInt(h.slice(6,8),16)/255 : 1;
+        if ([r,gg,b].every(Number.isFinite)) return `rgba(${r},${gg},${b},${clamp01(a*ha)})`;
+      }
+    }
+    return hex;
+  }
+  function theme() {
+    col = {
+      text: css('--dsh-text') || '#1a1a1a', text2: css('--dsh-text-2') || '#555',
+      text3: css('--dsh-text-3') || '#888', surface: css('--dsh-surface') || '#fff',
+      accent: css('--dsh-accent') || '#2f6fed', danger: css('--dsh-danger') || '#d9534a',
+      border: css('--dsh-border') || '#ddd', onAccent: css('--dsh-on-accent') || '#fff',
+      font: css('--dsh-font') || 'sans-serif', mono: css('--dsh-mono') || 'monospace', success: css('--dsh-success') || '#2e9e5b'
+    };
+  }
+  function sizes() { const b = Math.min(W,H); rO = b*0.045; rH = b*0.030; L = rO + rH + b*0.015; gap = b*0.012; }
+  function phaseInfo(tt) {
+    for (let i=0;i<PH.length;i++) if (tt < T[i+1]) return { i, key: PH[i][0], p: (tt - T[i]) / (T[i+1] - T[i]) };
+    return { i: PH.length-1, key: 'result', p: 1 };
+  }
+  function text(s,x,y,size,color,align,baseline,weight) {
+    g.fillStyle = color;
+    g.font = `${weight||500} ${size}px ${col.font}`;
+    g.textAlign = align || 'center';
+    g.textBaseline = baseline || 'middle';
+    g.fillText(s,x,y);
+  }
+  function rr(x,y,w,h,r) {
+    r = Math.min(r, w/2, h/2);
+    g.beginPath();
+    g.moveTo(x+r,y);
+    g.lineTo(x+w-r,y); g.arcTo(x+w,y,x+w,y+r,r);
+    g.lineTo(x+w,y+h-r); g.arcTo(x+w,y+h,x+w-r,y+h,r);
+    g.lineTo(x+r,y+h); g.arcTo(x,y+h,x,y+h-r,r);
+    g.lineTo(x,y+r); g.arcTo(x,y,x+r,y,r);
+    g.closePath();
+  }
+  function pathPoint(u, pts) {
+    let segs = [], total = 0;
+    for (let k=1;k<pts.length;k++) {
+      const l = Math.hypot(pts[k][0]-pts[k-1][0], pts[k][1]-pts[k-1][1]);
+      segs.push(l); total += l;
+    }
+    let d = u * total;
+    for (let k=0;k<segs.length;k++) {
+      if (d <= segs[k]) {
+        const r = segs[k] ? d / segs[k] : 0;
+        return { x: pts[k][0] + (pts[k+1][0]-pts[k][0])*r, y: pts[k][1] + (pts[k+1][1]-pts[k][1])*r };
+      }
+      d -= segs[k];
+    }
+    const q = pts[pts.length-1];
+    return { x: q[0], y: q[1] };
+  }
+  function bezier2(A,B,bulge,k) {
+    const mx = (A.x+B.x)/2, my = (A.y+B.y)/2;
+    const dx = B.x-A.x, dy = B.y-A.y;
+    const len = Math.hypot(dx,dy) || 1;
+    const cx = mx - dy/len*bulge, cy = my + dx/len*bulge;
+    const u = 1-k;
+    return { x: u*u*A.x + 2*u*k*cx + k*k*B.x, y: u*u*A.y + 2*u*k*cy + k*k*B.y };
+  }
+
+  // ---------- 宏观场景 ----------
+  function drawMacro(sa, gas, powered, tt, showLabels) {
+    const A = a => { g.globalAlpha = clamp01(sa*a); };
+    const W_ = W, H_ = H;
+    // 导线
+    A(1); g.strokeStyle = col.text3; g.lineWidth = 1.4; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(.41*W_, .065*H_); g.lineTo(.06*W_, .065*H_); g.lineTo(.06*W_, .84*H_); g.lineTo(.30*W_, .84*H_);
+    g.moveTo(.59*W_, .065*H_); g.lineTo(.94*W_, .065*H_); g.lineTo(.94*W_, .84*H_); g.lineTo(.70*W_, .84*H_);
+    g.stroke();
+    // 电子（只在导线里）
+    if (powered) {
+      A(1); g.fillStyle = col.accent;
+      const paths = [
+        [[.70*W_, .84*H_],[.94*W_, .84*H_],[.94*W_, .065*H_],[.59*W_, .065*H_]],
+        [[.41*W_, .065*H_],[.06*W_, .065*H_],[.06*W_, .84*H_],[.30*W_, .84*H_]]
+      ];
+      paths.forEach(pts => {
+        for (let k=0;k<5;k++) {
+          const pt = pathPoint((tt*.30 + k/5) % 1, pts);
+          g.beginPath(); g.arc(pt.x, pt.y, 2.0, 0, Math.PI*2); g.fill();
+        }
+      });
+    }
+    // 电源
+    A(1); rr(.41*W_, .035*H_, .18*W_, .06*H_, 4);
+    g.fillStyle = col.surface; g.fill();
+    g.strokeStyle = col.text3; g.lineWidth = 1.2; g.stroke();
+    text('电源', .5*W_, .067*H_, 8.5, col.text2, 'center', 'middle', 600);
+    text('−', .425*W_, .067*H_, 10, col.text3, 'center', 'middle', 600);
+    text('＋', .575*W_, .067*H_, 10, col.text3, 'center', 'middle', 600);
+
+    // 烧杯与水
+    const waterTop = .30*H_, bottom = .90*H_;
+    A(1); g.fillStyle = hexA(col.accent, .10); g.fillRect(.12*W_, waterTop, .76*W_, bottom-waterTop);
+    g.strokeStyle = hexA(col.accent, .30); g.lineWidth = 1;
+    g.beginPath(); g.moveTo(.12*W_, waterTop); g.lineTo(.88*W_, waterTop); g.stroke();
+    g.strokeStyle = col.text3; g.lineWidth = 1.4; g.beginPath();
+    g.moveTo(.10*W_, .24*H_); g.lineTo(.10*W_, bottom); g.lineTo(.90*W_, bottom); g.lineTo(.90*W_, .24*H_); g.stroke();
+
+    // 两支倒扣收集管
+    const tubeTop = .10*H_, tubeBot = .82*H_, tw = .13*W_, tubeH = tubeBot - tubeTop;
+    const cx = [.30*W_, .70*W_];
+    const frac = [2/3, 1/3];
+    const levels = cx.map((x,k) => tubeTop + gas*frac[k]*tubeH);
+    const electTop = .62*H_, electBot = .84*H_, ew = .022*W_;
+    const bubbleStart = .81*H_;
+    for (let k=0;k<2;k++) {
+      const x = cx[k], level = levels[k];
+      // 管内部（裁剪）
+      g.save();
+      g.beginPath();
+      g.moveTo(x-tw/2, tubeBot);
+      g.lineTo(x-tw/2, tubeTop+tw/2);
+      g.arc(x, tubeTop+tw/2, tw/2, Math.PI, 0);
+      g.lineTo(x+tw/2, tubeBot);
+      g.closePath(); g.clip();
+      A(1);
+      g.fillStyle = hexA(col.accent, .17); g.fillRect(x-tw/2, level, tw, tubeBot-level);
+      g.fillStyle = hexA(col.accent, .05); g.fillRect(x-tw/2, tubeTop, tw, Math.max(0, level-tubeTop));
+      g.restore();
+
+      // 电极
+      A(1); g.fillStyle = col.text3; rr(x-ew/2, electTop, ew, electBot-electTop, ew/2); g.fill();
+
+      // 气泡
+      if (powered) {
+        const n = k === 0 ? 10 : 5;
+        for (let b=0;b<n;b++) {
+          const u = (tt*0.42 + b/n) % 1;
+          const y = lerp(bubbleStart, level, u);
+          const xb = x + Math.sin(tt*2.2 + b*2.1)*.012*W_;
+          const rad = 1.2 + 0.9*Math.abs(Math.sin(b*1.7));
+          A((.35 + .35*Math.sin(tt*3+b)) * (1-u*.4));
+          g.fillStyle = col.accent; g.beginPath(); g.arc(xb, y, rad, 0, Math.PI*2); g.fill();
+        }
+      }
+      // 管口（上方闭口、下方开口的 U 形）
+      A(1); g.strokeStyle = col.text3; g.lineWidth = 1.3;
+      g.beginPath();
+      g.moveTo(x+tw/2, tubeBot);
+      g.lineTo(x+tw/2, tubeTop+tw/2);
+      g.arc(x, tubeTop+tw/2, tw/2, 0, Math.PI, true);
+      g.lineTo(x-tw/2, tubeBot);
+      g.stroke();
+      // 管内液面
+      if (gas > .01) {
+        A(1); g.strokeStyle = hexA(col.accent, .55); g.lineWidth = 1;
+        g.beginPath(); g.moveTo(x-tw/2+1, level); g.lineTo(x+tw/2-1, level); g.stroke();
+      }
+      // 2:1 刻度数字
+      if (gas > .85) {
+        A((gas-.85)/.15);
+        text(k===0 ? '2' : '1', x+tw/2+9, level, 9, col.text2, 'left', 'middle', 600);
+      }
+    }
+    // 底部标注
+    if (showLabels) {
+      A(1);
+      text('阴极 −（H₂）', .30*W_, .955*H_, 9.5, col.text2, 'center', 'middle', 500);
+      text('阳极 ＋（O₂）', .70*W_, .955*H_, 9.5, col.text2, 'center', 'middle', 500);
+    }
+  }
+
+  // ---------- 微观场景 ----------
+  function wander(i, tw) {
+    const amp = RM ? 0 : 1;
+    return {
+      x: BASE[i][0]*W + amp*0.030*W*Math.sin(tw*(0.9+0.1*i)+i*1.7),
+      y: BASE[i][1]*H + amp*0.035*H*Math.cos(tw*(1.2+0.13*i)+i*2.3)
+    };
+  }
+  const targetA = [0,1,2,3].map(i => {
+    const rawEnd = i*1.1 + T[4]*0.35;
+    return Math.PI + 2*Math.PI*Math.round((rawEnd-Math.PI)/(2*Math.PI));
+  });
+  function baseAngle(i, tt) {
+    const raw = i*1.1 + tt*0.35;
+    if (tt >= T[4]) return targetA[i];
+    if (tt >= T[3]) {
+      return raw + (targetA[i]-raw)*easeInOut(clamp01((tt-T[3])/(T[4]-T[3])));
+    }
+    return raw;
+  }
+  function waterState(tt, i) {
+    const cw = wander(i, Math.min(tt, T[4]));
+    const a = baseAngle(i, tt), th1 = a - 0.912, th2 = a + 0.912;
+    return {
+      O: cw,
+      H1: { x: cw.x + Math.cos(th1)*L, y: cw.y + Math.sin(th1)*L },
+      H2: { x: cw.x + Math.cos(th2)*L, y: cw.y + Math.sin(th2)*L }
+    };
+  }
+  function hSlot(k) { return { x: .30*W, y: (.20 + .17*k)*H }; }
+  function oSlot(k) { return { x: .70*W, y: (.34 + .30*k)*H }; }
+  function stageH(i,s) { const q = hSlot(i); return { x: q.x, y: q.y + (s?1:-1)*rH*1.7 }; }
+  function stageO(i) { const k = i>>1, s = i&1, q = oSlot(k); return { x: q.x, y: q.y + (s?1:-1)*rO*1.6 }; }
+  function finalH(i,s) { const q = hSlot(i); return { x: q.x, y: q.y + (s?1:-1)*(rH+gap) }; }
+  function finalO(i) { const k = i>>1, s = i&1, q = oSlot(k); return { x: q.x, y: q.y + (s?1:-1)*(rO+gap) }; }
+  function targetH(i,s) { return { x: .24*W, y: (.20 + .12*i)*H + (s?1:-1)*(rH+gap) }; }
+  function targetO(i) { const k = i>>1, s = i&1; return { x: .76*W, y: (.30 + .20*k)*H + (s?1:-1)*(rO+gap) }; }
+
+  function drawMicro(sa, tt) {
+    const A = a => { g.globalAlpha = clamp01(sa*a); };
+    const info = phaseInfo(tt);
+    const powered = tt >= T[3];
+
+    // 外电路
+    A(1); g.strokeStyle = col.text3; g.lineWidth = 1.3; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(.92*W, .22*H); g.lineTo(.92*W, .07*H); g.lineTo(.56*W, .07*H);
+    g.moveTo(.44*W, .07*H); g.lineTo(.08*W, .07*H); g.lineTo(.08*W, .22*H);
+    g.stroke();
+    // 电源
+    A(1); rr(.44*W, .04*H, .12*W, .06*H, 3);
+    g.fillStyle = col.surface; g.fill(); g.strokeStyle = col.text3; g.lineWidth = 1.1; g.stroke();
+    text('−', .455*W, .073*H, 8, col.text3, 'center', 'middle', 600);
+    text('电源', .5*W, .073*H, 8, col.text2, 'center', 'middle', 600);
+    text('＋', .545*W, .073*H, 8, col.text3, 'center', 'middle', 600);
+    // 电子（只在导线里，阳极→电源→阴极）
+    if (powered) {
+      A(1); g.fillStyle = col.accent;
+      const paths = [
+        [[.92*W, .22*H],[.92*W, .07*H],[.56*W, .07*H]],
+        [[.44*W, .07*H],[.08*W, .07*H],[.08*W, .22*H]]
+      ];
+      paths.forEach(pts => {
+        for (let k=0;k<5;k++) {
+          const pt = pathPoint((tt*.35 + k/5) % 1, pts);
+          g.beginPath(); g.arc(pt.x, pt.y, 2.0, 0, Math.PI*2); g.fill();
+        }
+      });
+    }
+    // 两侧电极
+    const ew = .022*W;
+    for (const x of [.08*W, .92*W]) {
+      A(1); g.fillStyle = col.text3; rr(x-ew/2, .22*H, ew, .60*H, ew/2); g.fill();
+    }
+    A(1);
+    text('阴极 −', .08*W, .87*H, 9.5, col.text2, 'center', 'middle', 500);
+    text('阳极 ＋', .92*W, .87*H, 9.5, col.text2, 'center', 'middle', 500);
+
+    // 离子（仅通电阶段）
+    if (info.key === 'power') {
+      const p = easeInOut(clamp01(info.p));
+      const ions = [
+        { x: .58-.06*p, y: .43, s: '＋', label: 'Na⁺', c: col.success, tc: col.onAccent },
+        { x: .56-.06*p, y: .57, s: '＋', label: 'Na⁺', c: col.success, tc: col.onAccent },
+        { x: .42+.06*p, y: .50, s: '－', label: 'OH⁻', c: col.text2, tc: col.surface }
+      ];
+      const ia = Math.sin(Math.PI*clamp01(info.p));
+      ions.forEach((o,k) => {
+        const x = (o.x + Math.sin(tt*3+k)*.008)*W, y = (o.y + Math.cos(tt*2.4+k*2)*.008)*H;
+        A(.9*ia);
+        g.fillStyle = o.c; g.beginPath(); g.arc(x,y,5.2,0,Math.PI*2); g.fill();
+        text(o.s, x, y+.5, 8, o.tc, 'center', 'middle', 600);
+        A(.85*ia); text(o.label, x, y+11, 7, col.text2, 'center', 'middle', 500);
+      });
+    }
+
+    const ATOM = (kind,x,y,la) => {
+      if (la <= .01) return;
+      const r = kind === 'H' ? rH : rO;
+      A(la);
+      g.beginPath(); g.arc(x,y,r,0,Math.PI*2);
+      g.fillStyle = kind === 'H' ? col.text : col.danger; g.fill();
+      g.lineWidth = 1; g.strokeStyle = col.border; g.stroke();
+      text(kind, x, y+.5, Math.round(r*(kind==='H'?1.15:1.05)), kind === 'H' ? col.surface : col.onAccent, 'center', 'middle', 600);
+    };
+    const BOND = (P,Q,two,la,width) => {
+      if (la <= .01) return;
+      A(la); g.strokeStyle = col.text3; g.lineCap = 'round'; g.lineWidth = width;
+      if (!two) {
+        g.beginPath(); g.moveTo(P.x,P.y); g.lineTo(Q.x,Q.y); g.stroke(); return;
+      }
+      const dx = Q.x-P.x, dy = Q.y-P.y, len = Math.hypot(dx,dy) || 1;
+      const nx = -dy/len*2.2, ny = dx/len*2.2;
+      g.beginPath(); g.moveTo(P.x+nx,P.y+ny); g.lineTo(Q.x+nx,Q.y+ny); g.stroke();
+      g.beginPath(); g.moveTo(P.x-nx,P.y-ny); g.lineTo(Q.x-nx,Q.y-ny); g.stroke();
+    };
+    const PARTIAL = (O,H,k,la) => {
+      if (la <= .01) return;
+      const end = { x: lerp(H.x,O.x,k), y: lerp(H.y,O.y,k) };
+      A(la); g.strokeStyle = col.text3; g.lineCap = 'round'; g.lineWidth = Math.max(2, rH*.45);
+      g.beginPath(); g.moveTo(O.x,O.y); g.lineTo(end.x,end.y); g.stroke();
+    };
+    const md = Math.min(W,H);
+
+    if (tt < T[4]) {
+      // 水分子运动与通电取向
+      for (let i=0;i<NM;i++) {
+        const s = waterState(tt, i);
+        BOND(s.O, s.H1, false, 1, Math.max(2, rH*.45));
+        BOND(s.O, s.H2, false, 1, Math.max(2, rH*.45));
+        ATOM('O', s.O.x, s.O.y, 1);
+        ATOM('H', s.H1.x, s.H1.y, 1);
+        ATOM('H', s.H2.x, s.H2.y, 1);
+      }
+    } else if (tt < T[5]) {
+      // 分裂：断 O–H 键，氢原子向阴极侧，氧原子向阳极侧
+      const p = clamp01((tt - T[4]) / (T[5] - T[4]));
+      const bondK = clamp01(p / 0.22);
+      for (let i=0;i<NM;i++) {
+        const st = waterState(T[4], i);
+        PARTIAL(st.O, st.H1, bondK, 1-bondK);
+        PARTIAL(st.O, st.H2, bondK, 1-bondK);
+        for (let s=0;s<2;s++) {
+          const idx = 2*i+s;
+          const start = s ? st.H2 : st.H1;
+          const end = stageH(i,s);
+          const k = easeInOut(clamp01((p - 0.06 - idx*0.012) / 0.78));
+          const pos = bezier2(start, end, (idx%2?1:-1)*0.04*md, k);
+          ATOM('H', pos.x, pos.y, 1);
+        }
+        const k = easeInOut(clamp01((p - 0.06 - i*0.015) / 0.78));
+        const posO = bezier2(st.O, stageO(i), (i%2?1:-1)*0.05*md, k);
+        ATOM('O', posO.x, posO.y, 1);
+      }
+    } else if (tt < T[6]) {
+      // 结合：H+H → H₂，O+O → O₂
+      const p = clamp01((tt - T[5]) / (T[6] - T[5]));
+      const hp = [], op = [];
+      for (let i=0;i<NM;i++) {
+        for (let s=0;s<2;s++) {
+          const idx = 2*i+s;
+          const k = clamp01((p - idx*0.012) / 0.8);
+          const e = easeOutBack(k);
+          const a = stageH(i,s), b = finalH(i,s);
+          hp[2*i+s] = { x: lerp(a.x,b.x,e), y: lerp(a.y,b.y,e) };
+        }
+        const k = clamp01((p - i*0.015) / 0.8);
+        const e = easeOutBack(k);
+        const a = stageO(i), b = finalO(i);
+        op[i] = { x: lerp(a.x,b.x,e), y: lerp(a.y,b.y,e) };
+      }
+      const ba = clamp01((p - 0.45) / 0.25);
+      for (let i=0;i<NM;i++) BOND(hp[2*i], hp[2*i+1], false, ba, Math.max(2, rH*.45));
+      for (let k=0;k<2;k++) BOND(op[2*k], op[2*k+1], true, ba, Math.max(2.5, rH*.55));
+      for (let i=0;i<NM;i++) {
+        ATOM('H', hp[2*i].x, hp[2*i].y, 1);
+        ATOM('H', hp[2*i+1].x, hp[2*i+1].y, 1);
+        ATOM('O', op[i].x, op[i].y, 1);
+      }
+    } else {
+      // 逸出（以及缩小转场时保持最终位置）
+      const p = tt < T[7] ? clamp01((tt - T[6]) / (T[7] - T[6])) : 1;
+      const e = easeInOut(p);
+      const hp = [], op = [];
+      for (let i=0;i<NM;i++) {
+        for (let s=0;s<2;s++) {
+          const a = finalH(i,s), b = targetH(i,s);
+          hp[2*i+s] = { x: lerp(a.x,b.x,e), y: lerp(a.y,b.y,e) };
+        }
+        const a = finalO(i), b = targetO(i);
+        op[i] = { x: lerp(a.x,b.x,e), y: lerp(a.y,b.y,e) };
+      }
+      for (let i=0;i<NM;i++) BOND(hp[2*i], hp[2*i+1], false, 1, Math.max(2, rH*.45));
+      for (let k=0;k<2;k++) BOND(op[2*k], op[2*k+1], true, 1, Math.max(2.5, rH*.55));
+      for (let i=0;i<NM;i++) {
+        ATOM('H', hp[2*i].x, hp[2*i].y, 1);
+        ATOM('H', hp[2*i+1].x, hp[2*i+1].y, 1);
+        ATOM('O', op[i].x, op[i].y, 1);
+      }
+    }
+  }
+
+  // ---------- 场景合成 ----------
+  function draw() {
+    if (!W) return;
+    g.clearRect(0,0,W,H);
+    const info = phaseInfo(t);
+    const master = clamp01(t/0.35) * clamp01((TOTAL - t)/0.5);
+
+    if (info.i === 0) {
+      const pwrStart = T[0] + 1.6;
+      const powered = t >= pwrStart;
+      const gas = 0.25 * easeInOut(clamp01((t - pwrStart) / (T[1] - pwrStart)));
+      drawMacro(master, gas, powered, t, true);
+    } else if (info.i === 1) {
+      const p = easeInOut(info.p);
+      const ax = .30*W, ay = .60*H;
+      g.save();
+      g.translate(ax,ay); g.scale(1+4.5*p, 1+4.5*p); g.translate(-ax,-ay);
+      drawMacro(master*(1-p), 0.25, true, t, false);
+      g.restore();
+      g.save();
+      const s = .6 + .4*p;
+      g.translate(W/2,H/2); g.scale(s,s); g.translate(-W/2,-H/2);
+      drawMicro(master*p, t);
+      g.restore();
+    } else if (info.i >= 2 && info.i <= 6) {
+      drawMicro(master, t);
+    } else if (info.i === 7) {
+      const p = easeInOut(info.p);
+      drawMicro(master*(1-p), t);
+      const ax = .30*W, ay = .60*H;
+      const s = 1 + 4.5*(1-p);
+      g.save();
+      g.translate(ax,ay); g.scale(s,s); g.translate(-ax,-ay);
+      drawMacro(master*p, 0.25 + 0.75*easeInOut(info.p), true, t, p > .7);
+      g.restore();
+    } else {
+      drawMacro(master, 1, true, t, true);
+    }
+  }
+
+  // ---------- 界面 ----------
+  const chips = [...document.querySelectorAll('#ph .chip')];
+  const eqEl = document.getElementById('eq'), tipEl = document.getElementById('tip'), srEl = document.getElementById('sr');
+  const pp = document.getElementById('pp'), re = document.getElementById('re'), sp = document.getElementById('sp');
+  let lastChip = -1, lastTip = '', lastStage = '';
+  const CHIP_TITLES = ['宏观实验装置', '放大到微观', '通电分解', '原子重组', '缩小回宏观'];
+  function tipFor(info) {
+    const p = info.p;
+    switch (info.key) {
+      case 'macro': return p < .4 ? '电解水实验装置：水槽、电极、电源和两支收集管' : '闭合开关：两电极表面都冒出气泡';
+      case 'zoomIn': return '放大到微观：看看水分子由什么构成';
+      case 'wander': return '水分子由氢原子和氧原子构成，在不停地做无规则运动';
+      case 'power': return '通电：电子只在导线中移动；常加少量 NaOH 或稀 H₂SO₄ 增强导电性';
+      case 'split': return '化学变化中，水分子分解成氢原子和氧原子';
+      case 'combine': return '化学变化中原子不可分：氢原子结合成氢分子，氧原子结合成氧分子';
+      case 'escape': return '阴极产生氢气，阳极产生氧气，气体向上逸出收集';
+      case 'zoomOut': return '缩小回到宏观：看看两支收集管里的气体';
+      case 'result': return p < .35 ? '收集到氢气和氧气：阴极氢气多，阳极氧气少' : '正氧负氢、氢二氧一：H₂ 与 O₂ 的体积比约为 2∶1';
+    }
+    return '';
+  }
+  function updateUI() {
+    const info = phaseInfo(t);
+    const chip = CHIP_OF[info.i];
+    if (chip !== lastChip) {
+      chips.forEach((el,k) => el.classList.toggle('on', k === chip));
+      lastChip = chip;
+    }
+    const tip = tipFor(info);
+    if (tip !== lastTip) { tipEl.textContent = tip; lastTip = tip; }
+    const stage = CHIP_TITLES[chip] || '';
+    if (stage !== lastStage) { srEl.textContent = stage; lastStage = stage; }
+    eqEl.classList.toggle('show', info.i === 8 && info.p > .03);
+  }
+  chips.forEach((el,k) => { el.onclick = () => { t = CHIP_START[k] + 0.001; needsDraw = true; }; });
+  pp.textContent = playing ? '暂停' : '播放';
+  pp.onclick = () => { playing = !playing; pp.textContent = playing ? '暂停' : '播放'; needsDraw = true; };
+  re.onclick = () => { t = 0; playing = true; pp.textContent = '暂停'; needsDraw = true; };
+  sp.onclick = () => { si = (si+1)%3; speed = SPEEDS[si]; sp.textContent = SPEEDS[si] + '×'; needsDraw = true; };
+
+  function loop(ts) {
+    const dt = Math.min((ts - last)/1000, .05); last = ts;
+    if (playing) {
+      t += dt * speed;
+      if (t >= TOTAL) t -= TOTAL;
+      needsDraw = true;
+    }
+    if (needsDraw) { draw(); updateUI(); needsDraw = false; }
+    raf = requestAnimationFrame(loop);
+  }
+  function startLoop() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+  function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  document.addEventListener('visibilitychange', () => document.hidden ? stopLoop() : startLoop());
+
+  function fit() {
+    const r = c.getBoundingClientRect(), d = devicePixelRatio || 1;
+    if (!r.width) return;
+    c.width = Math.round(r.width*d); c.height = Math.round(r.height*d);
+    g.setTransform(d,0,0,d,0,0);
+    W = r.width; H = r.height; sizes(); needsDraw = true;
+  }
+  new ResizeObserver(() => { fit(); draw(); updateUI(); }).observe(c);
+  const st = document.querySelector('style[data-dsh-app]');
+  if (st) new MutationObserver(() => { theme(); needsDraw = true; }).observe(st, { childList:true, characterData:true, subtree:true });
+
+  theme(); fit(); draw(); updateUI();
+  if (!document.hidden) startLoop();
+})();
+</script>
+</body>
+</html>
