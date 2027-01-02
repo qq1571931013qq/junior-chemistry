@@ -1,216 +1,255 @@
-<!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="电解水宏观到微观互动动画：通电分解与原子重组，2:1 气体体积比，2024 新人教版九年级化学。星辉/Gemini 娘主题单页。">
-<title>电解水：宏观到微观 · 星辉 Gemini 娘互动课堂</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="电解水宏观到微观互动动画：通电分解与原子重组，2:1 气体体积比，2024 新人教版九年级化学，星辉 Gemini 娘主题。">
+<title>星辉电解实验室 · 电解水宏观到微观（Gemini 娘互动课堂）</title>
 <style>
-/* ================= 星辉/Gemini 娘主题（默认：星辉暗夜） ================= */
 :root {
-  --g-bg-0:#10112e; --g-bg-1:#171942; --g-bg-2:#20235a;
-  --g-panel:rgba(31,34,86,.82); --g-panel-2:rgba(45,48,112,.72);
-  --g-border:rgba(154,140,255,.26); --g-border-strong:rgba(201,139,230,.55);
-  --g-text:#f2efff; --g-text-soft:#d5d0f7; --g-text-muted:#b6b0e2;
-  --g-lavender:#7b6fe0; --g-lavender-soft:#a79cff; --g-pink:#c98be6;
-  --g-gold:#c79a4b; --g-gold-bright:#f3cb6b; --g-cyan:#8fd3e8;
-  --g-ok:#6ef0c8; --g-danger:#ff8fa8;
-  --g-glow:rgba(123,111,224,.35); --g-shadow:0 12px 32px rgba(6,7,28,.38);
-}
-html[data-theme="bright"] {
-  --g-bg-0:#f6f1e6; --g-bg-1:#efe9fb; --g-bg-2:#e5defa;
-  --g-panel:rgba(255,253,248,.94); --g-panel-2:rgba(240,234,255,.85);
-  --g-border:rgba(123,111,224,.28); --g-border-strong:rgba(123,111,224,.65);
-  --g-text:#2a2a62; --g-text-soft:#383673; --g-text-muted:#56528c;
-  --g-lavender-soft:#6255c9; --g-gold-bright:#a8721d;
-  --g-ok:#0d8a67; --g-danger:#c93b5c;
-  --g-glow:rgba(123,111,224,.18); --g-shadow:0 10px 26px rgba(66,52,130,.12);
-}
-/* 基线动画的画布变量（深色默认值；切换主题时由 #geminiThemeVars 覆写，
-   动画脚本内的 MutationObserver 会随之重读变量并重绘 Canvas） */
-:root {
-  --dsh-bg:#0c0e2a; --dsh-surface:#15183f; --dsh-text:#f2efff; --dsh-text-2:#d8d3fa; --dsh-text-3:#aaa4d8;
-  --dsh-accent:#8fd3e8; --dsh-on-accent:#0b1024; --dsh-border:#3b3f7a; --dsh-success:#6ef0c8; --dsh-warning:#f3cb6b; --dsh-danger:#ff7a86;
+  --bg-0:#10112e; --bg-1:#171942; --bg-2:#20235a;
+  --panel:rgba(31,34,86,.82); --panel-solid:#1d204f; --panel-2:rgba(45,48,112,.72);
+  --border:rgba(154,140,255,.26); --border-strong:rgba(201,139,230,.55);
+  --text:#f2efff; --text-soft:#d5d0f7; --text-muted:#b6b0e2;
+  --lavender:#7b6fe0; --lavender-soft:#a79cff; --pink:#c98be6; --navy:#2a2a62;
+  --cream:#f6f1e6; --gold:#c79a4b; --gold-bright:#f3cb6b; --cyan:#8fd3e8;
+  --ok:#6ef0c8; --warn:#ffbd59; --danger:#ff8fa8;
+  --glow:rgba(123,111,224,.35); --shadow:0 12px 32px rgba(6,7,28,.38);
+  --fs-scale:1;
+  --dsh-bg:#10112e; --dsh-surface:#15183f; --dsh-text:#f2efff; --dsh-text-2:#d5d0f7; --dsh-text-3:#b6b0e2;
+  --dsh-accent:#8fd3e8; --dsh-on-accent:#0b1024; --dsh-border:rgba(154,140,255,.32);
+  --dsh-success:#6ef0c8; --dsh-warning:#ffbd59; --dsh-danger:#ff8fa8;
   --dsh-radius:14px; --dsh-pad:16px;
   --dsh-font:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
-  --dsh-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --dsh-mono:"Cascadia Code",Consolas,"Courier New",monospace;
 }
-*, *::before, *::after { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+body.light-mode {
+  --bg-0:#f6f1e6; --bg-1:#efe9fb; --bg-2:#e5defa;
+  --panel:rgba(255,253,248,.94); --panel-solid:#fffdf8; --panel-2:rgba(240,234,255,.85);
+  --border:rgba(123,111,224,.28); --border-strong:rgba(123,111,224,.65);
+  --text:#2a2a62; --text-soft:#383673; --text-muted:#56528c;
+  --lavender-soft:#6255c9; --gold-bright:#a8721d; --ok:#0d8a67; --warn:#b46400; --danger:#c93b5c;
+  --glow:rgba(123,111,224,.18); --shadow:0 10px 26px rgba(66,52,130,.12);
+  --dsh-bg:#f6f1e6; --dsh-surface:#fffdf8; --dsh-text:#2a2a62; --dsh-text-2:#383673; --dsh-text-3:#6b66a3;
+  --dsh-accent:#0f7f9e; --dsh-on-accent:#fffdf8; --dsh-border:rgba(123,111,224,.4);
+  --dsh-success:#0d8a67; --dsh-warning:#b46400; --dsh-danger:#c93b5c;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; background:#10112e; }
+html:has(body.light-mode) { background:#f6f1e6; }
 body {
-  margin:0; min-height:100vh; overflow-x:hidden;
-  font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
-  color:var(--g-text);
+  margin:0; font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:calc(16px * var(--fs-scale)); line-height:1.68; color:var(--text);
   background:
     radial-gradient(1100px 700px at 12% -5%, rgba(123,111,224,.28), transparent 60%),
     radial-gradient(900px 650px at 95% 20%, rgba(201,139,230,.2), transparent 60%),
     radial-gradient(900px 700px at 50% 100%, rgba(143,211,232,.14), transparent 65%),
-    linear-gradient(160deg, var(--g-bg-0), var(--g-bg-1) 45%, var(--g-bg-2));
-  background-attachment:fixed;
+    linear-gradient(160deg, var(--bg-0), var(--bg-1) 45%, var(--bg-2));
+  background-attachment:fixed; min-height:100vh; overflow-x:hidden;
 }
-html[data-theme="bright"] body {
+body.light-mode {
   background:
     radial-gradient(900px 600px at 10% 0%, rgba(201,139,230,.16), transparent 60%),
     radial-gradient(800px 600px at 95% 30%, rgba(143,211,232,.18), transparent 60%),
-    linear-gradient(160deg, #f6f1e6, #f1ecfa 50%, #f6f1e6);
+    linear-gradient(160deg,#f6f1e6,#f1ecfa 50%,#f6f1e6);
   background-attachment:fixed;
 }
-/* 星尘背景（凹边四芒星点阵，内联 SVG，无外部请求） */
 .star-dust-bg {
   position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.16;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M30 12 Q32 28 48 30 Q32 32 30 48 Q28 32 12 30 Q28 28 30 12Z' fill='%23a79cff'/%3E%3Cpath d='M92 74 Q93.4 85 104 86 Q93.4 87 92 98 Q90.6 87 80 86 Q90.6 85 92 74Z' fill='%23f3cb6b'/%3E%3C/svg%3E");
 }
-html[data-theme="bright"] .star-dust-bg { opacity:.1; }
-
-.page { position:relative; z-index:1; max-width:560px; margin:0 auto; padding:14px 12px 30px; }
-
-/* 顶部栏 */
+body.light-mode .star-dust-bg { opacity:.12; }
+b, strong { color:var(--gold-bright); font-weight:700; }
+h1,h2,h3,h4 { line-height:1.35; margin:0 0 10px; }
+button { font-family:inherit; cursor:pointer; }
+input,select { font-family:inherit; }
+.sidebar {
+  position:fixed; top:0; left:0; bottom:0; width:230px; z-index:50;
+  background:linear-gradient(180deg, rgba(24,26,68,.97), rgba(19,20,52,.98));
+  border-right:1px solid rgba(154,140,255,.24); display:flex; flex-direction:column;
+  padding:16px 12px 14px; backdrop-filter:blur(12px); transition:transform .25s ease;
+}
+body.light-mode .sidebar { background:linear-gradient(180deg,#fffaf0,#f0eafc); border-right-color:rgba(123,111,224,.3); }
+.brand { display:flex; align-items:center; gap:10px; padding:4px 8px 14px; border-bottom:1px solid var(--border); margin-bottom:10px; }
+.brand-star { width:38px; height:38px; flex:none; filter:drop-shadow(0 0 10px rgba(201,139,230,.6)); }
+.brand-title { font-size:17px; font-weight:800; letter-spacing:.5px; color:var(--text); }
+.brand-sub { font-size:11.5px; color:var(--text-muted); margin-top:1px; }
+.nav-list { display:flex; flex-direction:column; gap:5px; flex:1; overflow-y:auto; }
+.nav-item {
+  display:flex; align-items:center; gap:9px; width:100%; text-align:left; padding:10px;
+  border-radius:12px; border:1px solid transparent; background:transparent;
+  color:var(--text-soft); font-size:calc(14px * var(--fs-scale)); transition:all .18s ease; position:relative;
+}
+.nav-item:hover { background:rgba(123,111,224,.14); color:var(--text); }
+.nav-item.active {
+  background:linear-gradient(90deg, rgba(123,111,224,.34), rgba(201,139,230,.16));
+  border-color:rgba(201,139,230,.45); color:var(--text); font-weight:700;
+  box-shadow:inset 3px 0 0 var(--gold-bright);
+}
+.nav-item .nav-num { width:24px; height:24px; border-radius:8px; display:grid; place-items:center; font-size:12px; background:rgba(123,111,224,.22); color:var(--lavender-soft); flex:none; font-weight:700; }
+.nav-item.active .nav-num { background:linear-gradient(135deg,var(--lavender),var(--pink)); color:#fff; }
+.nav-item .nav-label { flex:1; line-height:1.3; }
+.sidebar-tools { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-top:10px; border-top:1px solid var(--border); }
+.side-tool-btn {
+  background:rgba(123,111,224,.14); color:var(--text-soft); border:1px solid var(--border);
+  border-radius:10px; padding:7px 6px; font-size:12px; transition:all .15s;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; text-decoration:none; cursor:pointer;
+}
+.side-tool-btn:hover, .side-tool-btn.on { background:rgba(123,111,224,.3); color:var(--text); border-color:var(--border-strong); }
+.progress-mini { margin-top:10px; font-size:12px; color:var(--text-muted); }
+.progress-mini-bar { height:6px; border-radius:99px; background:rgba(123,111,224,.2); overflow:hidden; margin-top:4px; }
+.progress-mini-bar > i { display:block; height:100%; background:linear-gradient(90deg,var(--lavender),var(--pink),var(--gold-bright)); transition:width .35s; width:20%; }
+.menu-fab { display:none; }
+.menu-close { display:none; position:absolute; top:12px; right:10px; width:32px; height:32px; border-radius:10px; border:1px solid var(--border); background:rgba(123,111,224,.14); color:var(--text-soft); font-size:14px; line-height:1; align-items:center; justify-content:center; }
+.nav-scrim { display:none; position:fixed; inset:0; z-index:49; background:rgba(4,6,22,.45); }
+.main-wrap { position:relative; z-index:1; margin-left:230px; padding:18px 24px 40px; }
+@media (min-width:1380px) { .main-wrap { margin-right:282px; } }
 .topbar {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
-  padding:10px 14px; margin-bottom:14px; border-radius:14px;
-  background:var(--g-panel); border:1px solid var(--g-border); backdrop-filter:blur(10px);
+  padding:10px 16px; margin-bottom:16px; border-radius:14px; background:var(--panel);
+  border:1px solid var(--border); backdrop-filter:blur(10px);
 }
-.brand { display:flex; align-items:center; gap:10px; min-width:0; }
-.brand-star { width:40px; height:40px; flex:none; filter:drop-shadow(0 0 10px rgba(201,139,230,.6)); }
-.brand-title { font-size:16px; font-weight:800; letter-spacing:.5px; line-height:1.3; }
-.brand-sub { font-size:11px; color:var(--g-text-muted); margin-top:1px; }
-.textbook-tag { font-size:11.5px; color:var(--g-text-muted); }
-.textbook-tag b { color:var(--g-gold-bright); font-weight:700; }
-
-/* 按钮（外层主题按钮独立 .btn，与基线动画按钮互不影响） */
-.btn {
-  display:inline-flex; align-items:center; justify-content:center; gap:6px;
-  border-radius:12px; padding:9px 16px; font-size:13.5px; font-weight:700; font-family:inherit;
-  border:1px solid var(--g-border-strong); background:rgba(123,111,224,.2); color:var(--g-text);
-  cursor:pointer; transition:transform .12s, box-shadow .2s, background .2s, opacity .2s;
-}
-.btn:hover { transform:translateY(-1px); background:rgba(123,111,224,.34); box-shadow:0 6px 18px var(--g-glow); }
-.btn:active { transform:translateY(0) scale(.98); }
-.btn-sm { padding:6px 12px; font-size:12.5px; border-radius:10px; }
+.textbook-tag { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--text-muted); flex-wrap:wrap; }
+.textbook-tag b { color:var(--gold-bright); font-size:12.5px; }
 .top-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-a.btn { text-decoration:none; }
-.btn-ghost { background:transparent; border-color:var(--g-border); color:var(--g-text-soft); }
-
-/* Hero 标题区 */
+.module-panel { display:none; animation:fadeUp .32s ease; }
+.module-panel.active { display:block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
 .hero-banner {
-  position:relative; overflow:hidden; border-radius:20px; padding:22px 20px; margin-bottom:14px;
-  background:linear-gradient(120deg, rgba(42,42,98,.92), rgba(76,58,138,.85) 55%, rgba(123,111,224,.55)), linear-gradient(90deg, #2a2a62, #7b6fe0);
+  position:relative; overflow:hidden; border-radius:22px; padding:26px 28px; margin-bottom:20px;
+  background:linear-gradient(120deg, rgba(42,42,98,.92), rgba(76,58,138,.85) 55%, rgba(123,111,224,.55)), linear-gradient(90deg,#2a2a62,#7b6fe0);
   border:1px solid rgba(243,203,107,.4); color:#f6f1e6; box-shadow:0 16px 40px rgba(10,8,40,.4);
 }
-.hero-banner h1 { font-size:clamp(22px, 5.6vw, 28px); color:#fff8ea; margin:0 0 8px; line-height:1.35; }
-.hero-banner p { color:#e6dfff; font-size:13.5px; margin:6px 0 12px; line-height:1.7; }
-.hero-stars-deco { position:absolute; right:14px; top:10px; width:130px; height:130px; opacity:.4; pointer-events:none; }
-.goal-pills { display:flex; gap:8px; flex-wrap:wrap; }
-.goal-pill {
-  background:rgba(255,255,255,.12); border:1px solid rgba(243,203,107,.35); color:#fff5da;
-  border-radius:99px; padding:4px 12px; font-size:12px; font-weight:600;
-}
-
-/* 玻璃拟态卡片 */
+.hero-banner h1 { font-size:calc(30px * var(--fs-scale)); color:#fff8ea; margin-bottom:8px; }
+.hero-banner p { color:#e6dfff; max-width:760px; margin:6px 0 14px; }
+.hero-kicker { font-size:12px; letter-spacing:2px; color:#f3cb6b; font-weight:700; margin-bottom:8px; }
+.hero-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.hero-pills { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 14px; }
+.hero-pill { display:inline-flex; align-items:center; gap:4px; padding:4px 12px; border-radius:99px; font-size:12.5px; font-weight:600; color:#f6f1e6; background:rgba(123,111,224,.28); border:1px solid rgba(201,139,230,.55); }
+.tag { display:inline-flex; align-items:center; gap:4px; padding:2px 9px; border-radius:99px; font-size:12px; font-weight:600; line-height:1.6; white-space:nowrap; }
+.tag-gold { background:rgba(199,154,75,.22); color:var(--gold-bright); border:1px solid rgba(199,154,75,.45); }
+.module-head { margin-bottom:16px; }
+.module-kicker { font-size:12.5px; letter-spacing:2px; color:var(--pink); font-weight:700; text-transform:uppercase; }
+.module-title { font-size:calc(27px * var(--fs-scale)); font-weight:800; margin-top:2px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.module-desc { color:var(--text-muted); font-size:calc(15px * var(--fs-scale)); margin:4px 0 0; }
 .card {
-  background:var(--g-panel); border:1px solid var(--g-border); border-radius:18px;
-  padding:16px; margin-bottom:14px; box-shadow:var(--g-shadow); backdrop-filter:blur(8px);
+  background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:18px 20px;
+  margin-bottom:16px; box-shadow:var(--shadow); backdrop-filter:blur(8px);
 }
-.card-title { font-size:16px; font-weight:800; margin:0 0 10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.mini-star { width:18px; height:18px; flex:none; }
-.card-note { font-size:11.5px; color:var(--g-text-muted); margin-top:8px; }
-
-/* Gemini 娘讲解员区域（页面内放置，移动端不遮挡动画按钮） */
-.companion-card { display:grid; grid-template-columns:minmax(0,1fr) 148px; gap:14px; align-items:start; }
-.gem-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
-.gem-avatar-wrap { position:relative; width:58px; height:58px; flex:none; }
-.gem-avatar-wrap > svg { position:absolute; inset:0; width:100%; height:100%; opacity:.9; }
-.gem-avatar {
-  position:relative; z-index:1; width:58px; height:58px; border-radius:50%;
-  object-fit:cover; object-position:top center;
-  background:radial-gradient(circle, rgba(201,139,230,.35), rgba(42,42,98,.9));
-  border:2px solid var(--g-gold-bright); box-shadow:0 0 12px rgba(243,203,107,.4);
+.card-title { font-size:calc(18px * var(--fs-scale)); font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.card-title .mini-star { width:18px; height:18px; flex:none; }
+.grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+@media (max-width:980px) { .grid-2 { grid-template-columns:1fr; } }
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:12px;
+  padding:9px 16px; font-size:calc(14px * var(--fs-scale)); font-weight:700;
+  border:1px solid var(--border-strong); background:rgba(123,111,224,.2); color:var(--text);
+  transition:transform .12s, box-shadow .2s, background .2s, opacity .2s; text-decoration:none;
 }
-.gem-name { font-weight:800; font-size:14px; color:var(--g-gold-bright); }
-.gem-tag { font-size:11px; color:var(--g-pink); font-weight:600; }
-.gem-bubble {
-  background:var(--g-panel-2); border:1px solid var(--g-border); border-radius:14px;
-  padding:10px 12px; font-size:13px; line-height:1.65; color:var(--g-text-soft); min-height:44px;
-}
-.gem-hero {
-  grid-row:1 / span 2; grid-column:2; width:100%; height:auto; max-height:230px;
-  object-fit:contain; object-position:top; user-select:none;
-  filter:drop-shadow(0 10px 18px rgba(8,8,32,.5));
-  animation:gemBreathe 4.2s ease-in-out infinite; transform-origin:bottom center;
-}
-@keyframes gemBreathe { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
-@media (max-width:640px) {
-  .companion-card { grid-template-columns:1fr; }
-  .gem-hero { display:none; } /* 移动端隐藏立绘，只保留头像与气泡 */
-}
-
-/* 底部教材/素材声明 */
+.btn:hover:not(:disabled) { transform:translateY(-1px); background:rgba(123,111,224,.34); box-shadow:0 6px 18px var(--glow); }
+.btn:active:not(:disabled) { transform:translateY(0); }
+.btn-primary { background:linear-gradient(135deg,#7b6fe0,#c98be6); border-color:rgba(255,255,255,.32); color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.2); }
+.btn-gold { background:linear-gradient(135deg,#c79a4b,#e6b85c); color:#231a06; border-color:#f3d48b; }
+.btn-gold:hover:not(:disabled) { background:linear-gradient(135deg,#d6aa58,#f2c56c); }
+.btn-ghost { background:transparent; border-color:var(--border); color:var(--text-soft); }
+.btn-sm { padding:5px 11px; font-size:13px; border-radius:9px; }
+.hero-banner .btn-ghost { color:#fff; border-color:rgba(255,255,255,.4); }
 .footer {
-  margin-top:4px; padding:14px 16px; border-radius:14px;
-  font-size:12px; color:var(--g-text-muted); line-height:1.75;
-  background:var(--g-panel); border:1px solid var(--g-border);
+  margin-top:26px; padding:14px 18px; border-radius:14px; font-size:12.5px; color:var(--text-muted);
+  background:var(--panel); border:1px solid var(--border); line-height:1.7;
 }
-.footer + .footer { margin-top:10px; }
-.footer b { color:var(--g-gold-bright); }
-
-/* ================= 基线动画样式（作用域限定在 .app，动画逻辑原样保留） ================= */
-.app { max-width:520px; margin:0 auto; }
-.app header { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:6px; }
-.app header h1 { margin:0; font-size:16px; }
-.app header small { color:var(--dsh-text-3); font-size:11px; white-space:nowrap; }
+.footer > div + div { margin-top:8px; }
+.companion-dock {
+  position:fixed; right:8px; bottom:6px; width:272px; z-index:45; display:flex; flex-direction:column;
+  align-items:center; pointer-events:none;
+}
+.companion-dock > * { pointer-events:auto; }
+.bubble-card {
+  width:100%; background:linear-gradient(155deg, rgba(36,38,96,.95), rgba(52,42,106,.94));
+  border:1.5px solid rgba(201,139,230,.55); border-radius:18px; padding:11px 12px 12px;
+  box-shadow:0 12px 34px rgba(6,6,30,.5); backdrop-filter:blur(10px); position:relative; color:#f2efff;
+}
+body.light-mode .bubble-card { background:rgba(255,253,248,.97); color:#2a2a62; }
+.bubble-head { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.mood-avatar-wrap { position:relative; width:58px; height:58px; flex:none; }
+.mood-avatar {
+  width:58px; height:58px; border-radius:50%; object-fit:cover; object-position:top center;
+  background:radial-gradient(circle, rgba(201,139,230,.35), rgba(42,42,98,.9));
+  border:2px solid var(--gold-bright); box-shadow:0 0 12px rgba(243,203,107,.4);
+}
+.mood-who { flex:1; min-width:0; }
+.mood-name { font-weight:800; font-size:14px; color:var(--gold-bright); }
+.mood-tag { font-size:11px; color:var(--pink); font-weight:600; }
+.bubble-close { border:none; background:transparent; color:var(--text-muted); font-size:15px; padding:2px 5px; line-height:1; }
+.bubble-text { font-size:13.5px; line-height:1.62; max-height:128px; overflow-y:auto; color:inherit; }
+.hero-stage { position:relative; width:100%; display:flex; justify-content:center; align-items:flex-end; margin-top:8px; }
+.hero-halo { position:absolute; bottom:4px; left:50%; transform:translateX(-50%); width:210px; height:210px; border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(201,139,230,.34), rgba(123,111,224,.14) 55%, transparent 72%); }
+.hero-img { height:236px; width:auto; position:relative; z-index:2; user-select:none; cursor:pointer; filter:drop-shadow(0 10px 18px rgba(8,8,32,.5)); animation:breathe 4.2s ease-in-out infinite; transform-origin:bottom center; transition:filter .3s; }
+.hero-img:hover { filter:drop-shadow(0 0 22px rgba(243,203,107,.55)); }
+@keyframes breathe { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-4px) rotate(-.8deg); } }
+.hero-img.anim-happy { animation:happyJump .7s ease; }
+@keyframes happyJump { 0%,100% { transform:translateY(0) scale(1); } 30% { transform:translateY(-22px) scale(1.05) rotate(-3deg); } 60% { transform:translateY(-4px) scale(1) rotate(3deg); } }
+.companion-mini-fab { display:none; position:fixed; right:14px; bottom:14px; z-index:46; align-items:center; gap:8px; padding:8px 14px 8px 8px; border-radius:99px; background:linear-gradient(135deg,#7b6fe0,#c98be6); color:#fff; border:1.5px solid var(--gold-bright); font-weight:700; box-shadow:0 8px 24px rgba(8,8,36,.45); }
+.companion-mini-fab img { width:38px; height:38px; border-radius:50%; background:#2a2a62; }
+.companion-dock.collapsed { display:none; }
+@media (max-width:1379px) {
+  .companion-dock { width:238px; }
+  .hero-img { height:176px; } .hero-halo { width:160px; height:160px; }
+  .bubble-text { font-size:12.5px; max-height:96px; }
+  .companion-dock.collapsed .bubble-card, .companion-dock.collapsed .hero-stage { display:none; }
+  .companion-dock.collapsed ~ .companion-mini-fab { display:flex; }
+}
+@media (min-width:1380px) {
+  .companion-dock.collapsed { display:none; }
+  .companion-dock.collapsed ~ .companion-mini-fab { display:flex; }
+}
+@media (max-width:820px) {
+  .sidebar { transform:translateX(-100%); width:250px; }
+  body.nav-open .sidebar { transform:none; }
+  .main-wrap { margin-left:0; padding:58px 12px 30px; }
+  .menu-fab { display:inline-flex; position:fixed; top:10px; left:10px; z-index:60; padding:7px 12px; }
+  body.nav-open .menu-fab { display:none; }
+  body.nav-open .menu-close { display:inline-flex; }
+  body.nav-open .nav-scrim { display:block; }
+  .card { padding:14px 12px; }
+  .hero-banner { padding:20px 18px; }
+}
+.app { max-width:760px; margin:0 auto; }
+.app button {
+  font:inherit; color:var(--dsh-on-accent); background:var(--dsh-accent); border:none;
+  border-radius:99px; padding:0 14px; min-height:44px; font-weight:600; cursor:pointer;
+}
+.app button:active { transform:scale(.98); }
 .app .legend { display:flex; gap:12px; font-size:11.5px; color:var(--dsh-text-2); margin:4px 0 6px; flex-wrap:wrap; }
 .app .legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
-.app canvas { display:block; width:100%; aspect-ratio:3/2; background:var(--dsh-surface);
-             border:1px solid var(--dsh-border); border-radius:var(--dsh-radius); touch-action:manipulation; }
+.app canvas { display:block; width:100%; aspect-ratio:3/2; background:var(--dsh-surface); border:1px solid var(--dsh-border); border-radius:var(--dsh-radius); touch-action:manipulation; }
 .app .phases { display:flex; gap:5px; margin:9px 0 2px; }
-.app .phases .chip { flex:1; min-height:44px; font-size:11px; color:var(--dsh-text-3);
-                    background:transparent; border:1px solid var(--dsh-border); border-radius:99px; padding:0 2px; }
+.app .phases .chip { flex:1; min-height:44px; font-size:11px; color:var(--dsh-text-3); background:transparent; border:1px solid var(--dsh-border); border-radius:99px; padding:0 2px; }
 .app .phases .chip.on { color:var(--dsh-on-accent); background:var(--dsh-accent); border-color:var(--dsh-accent); }
-.app .tip { min-height:32px; margin-top:5px; font-size:12px; line-height:1.45;
-           color:var(--dsh-text-2); text-align:center; }
+.app .tip { min-height:32px; margin-top:5px; font-size:12px; line-height:1.45; color:var(--dsh-text-2); text-align:center; }
 .app .eq { opacity:0; transition:opacity .5s; text-align:center; margin-top:4px; }
 .app .eq.show { opacity:1; }
-.app .eqline { display:flex; align-items:center; justify-content:center; gap:7px;
-              font:600 15.5px/1.2 var(--dsh-mono); padding-top:17px; }
-.app .eqsign { position:relative; display:inline-flex; align-items:center; justify-content:center;
-              width:38px; height:22px; flex:none; }
-.app .eqsign .lines { display:block; width:100%; height:8px;
-              border-top:2px solid var(--dsh-text); border-bottom:2px solid var(--dsh-text); }
-.app .eqsign .cond { position:absolute; bottom:calc(50% + 7px); left:50%; transform:translateX(-50%);
-              white-space:nowrap; font:500 11px/1 var(--dsh-font); color:var(--dsh-accent); }
+.app .eqline { display:flex; align-items:center; justify-content:center; gap:7px; font:600 15.5px/1.2 var(--dsh-mono); padding-top:17px; }
+.app .eqsign { position:relative; display:inline-flex; align-items:center; justify-content:center; width:38px; height:22px; flex:none; }
+.app .eqsign .lines { display:block; width:100%; height:8px; border-top:2px solid var(--dsh-text); border-bottom:2px solid var(--dsh-text); }
+.app .eqsign .cond { position:absolute; bottom:calc(50% + 7px); left:50%; transform:translateX(-50%); white-space:nowrap; font:500 11px/1 var(--dsh-font); color:var(--dsh-accent); }
 .app .eq small { display:block; color:var(--dsh-text-3); margin-top:5px; font-size:11px; }
 .app .row { display:flex; gap:8px; margin-top:10px; }
 .app .row > button { flex:1; min-height:44px; }
-.app button {
-  font:inherit; color:var(--dsh-on-accent); background:var(--dsh-accent);
-  border:none; border-radius:99px; padding:0 14px; min-height:44px;
-  font-weight:600; cursor:pointer;
-}
-.app button:active { transform:scale(.98); }
 .app button.ghost { background:transparent; color:var(--dsh-text); box-shadow:inset 0 0 0 1px var(--dsh-border); }
-.app .back { margin:14px 0 0; text-align:center; font-size:12px; }
-.app .back a { color:var(--dsh-text-3); text-decoration:none; }
-.app .back a:hover { color:var(--dsh-accent); }
-.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.app .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
 </style>
-<!-- 主题变量载体：动画脚本中的 MutationObserver 监听此元素，内容变化即重读 CSS 变量并重绘 Canvas -->
-<style data-dsh-app id="geminiThemeVars"></style>
 </head>
 <body>
-<!-- 共享 SVG：凹边四角星虹彩渐变（Gemini 娘专属星形，非五角星）与猫耳徽章 -->
+
 <svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true">
   <defs>
     <linearGradient id="iridStar" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8fd3e8"/>
-      <stop offset="38%" stop-color="#c98be6"/>
-      <stop offset="72%" stop-color="#7b6fe0"/>
-      <stop offset="100%" stop-color="#f3cb6b"/>
+      <stop offset="0%" stop-color="#8fd3e8"/><stop offset="38%" stop-color="#c98be6"/><stop offset="72%" stop-color="#7b6fe0"/><stop offset="100%" stop-color="#f3cb6b"/>
     </linearGradient>
     <linearGradient id="iridStar2" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f3cb6b"/>
-      <stop offset="50%" stop-color="#c98be6"/>
-      <stop offset="100%" stop-color="#8fd3e8"/>
+      <stop offset="0%" stop-color="#f3cb6b"/><stop offset="50%" stop-color="#c98be6"/><stop offset="100%" stop-color="#8fd3e8"/>
     </linearGradient>
     <symbol id="gemBadge" viewBox="-60 -62 120 124">
       <path d="M-31 -28 L-26 -56 L-5 -39 Z" fill="url(#iridStar)" stroke="#e3b75c" stroke-width="3" stroke-linejoin="round"/>
@@ -223,108 +262,136 @@ a.btn { text-decoration:none; }
   </defs>
 </svg>
 <div class="star-dust-bg" aria-hidden="true"></div>
-
-<div class="page">
-  <header class="topbar">
-    <div class="brand">
-      <svg class="brand-star" viewBox="-60 -62 120 124" aria-hidden="true"><use href="#gemBadge"/></svg>
-      <div>
-        <div class="brand-title">星辉化学实验室</div>
-        <div class="brand-sub">Gemini 娘 · 电解水专题</div>
-      </div>
+<button class="btn btn-primary menu-fab" id="menuFab" type="button">☰ 目录</button>
+<aside class="sidebar" id="sidebar" aria-label="实验目录">
+  <div class="brand">
+    <svg class="brand-star" viewBox="-60 -62 120 124" aria-hidden="true"><use href="#gemBadge"/></svg>
+    <div>
+      <div class="brand-title">星辉化学实验室</div>
+      <div class="brand-sub">Gemini 娘 · 电解水专题</div>
     </div>
+  </div>
+  <button class="menu-close" id="menuClose" type="button" aria-label="关闭目录">✕</button>
+  <nav class="nav-list" id="navList">
+    <button class="nav-item active" type="button" data-chip="0"><span class="nav-num">01</span><span class="nav-label">宏观装置</span></button>
+    <button class="nav-item" type="button" data-chip="1"><span class="nav-num">02</span><span class="nav-label">放大到微观</span></button>
+    <button class="nav-item" type="button" data-chip="2"><span class="nav-num">03</span><span class="nav-label">通电分解</span></button>
+    <button class="nav-item" type="button" data-chip="3"><span class="nav-num">04</span><span class="nav-label">原子重组</span></button>
+    <button class="nav-item" type="button" data-chip="4"><span class="nav-num">05</span><span class="nav-label">回到宏观</span></button>
+  </nav>
+  <div class="sidebar-tools">
+    <button class="side-tool-btn" id="btnTheme" type="button">🌙 明亮课堂</button>
+    <button class="side-tool-btn" id="btnFullscreen" type="button">⛶ 全屏演示</button>
+    <button class="side-tool-btn" id="btnReplay" type="button">↺ 重播动画</button>
+    <a class="side-tool-btn" href="./">← 返回合集</a>
+  </div>
+  <div class="progress-mini">
+    <span id="stageProgressText">阶段进度：1 / 5</span>
+    <div class="progress-mini-bar"><i id="stageProgressBar" style="width:20%"></i></div>
+  </div>
+</aside>
+<div class="nav-scrim" id="navScrim"></div>
+<div class="main-wrap">
+  <header class="topbar">
+    <div class="textbook-tag">📘 教材依据：<b>2024 新人教版《义务教育教科书·化学》九年级上册 · 第四单元〈自然界的水〉课题2〈水的组成〉（电解水实验）</b> <span class="tag tag-gold">电解水 · 互动演示</span></div>
     <div class="top-actions">
-      <a class="btn btn-sm btn-ghost" href="./">← 返回合集</a>
-      <button class="btn btn-sm btn-ghost" id="btnTheme" type="button" title="切换深色星辉 / 明亮课堂投影模式" aria-label="切换明亮课堂或星辉暗夜主题">☀️ 明亮课堂</button>
+      <button class="btn btn-sm btn-ghost" id="btnPrev" type="button">← 上一幕</button>
+      <button class="btn btn-sm btn-primary" id="btnNext" type="button">下一幕 →</button>
     </div>
   </header>
-  <p class="textbook-tag" style="margin:0 2px 12px;">📘 教材依据：<b>2024 新人教版《义务教育教科书·化学》九年级上册 · 第四单元〈自然界的水〉课题2〈水的组成〉（电解水实验）</b></p>
-
-  <section class="hero-banner">
-    <svg class="hero-stars-deco" viewBox="0 0 160 160" aria-hidden="true">
-      <path d="M40 18 Q43 35 60 38 Q43 41 40 58 Q37 41 20 38 Q37 35 40 18Z" fill="url(#iridStar)" opacity=".9"/>
-      <path d="M118 60 Q120 72 132 74 Q120 76 118 88 Q116 76 104 74 Q116 72 118 60Z" fill="url(#iridStar2)" opacity=".85"/>
-      <path d="M70 108 Q72 118 82 120 Q72 122 70 132 Q68 122 58 120 Q68 118 70 108Z" fill="#f3cb6b" opacity=".75"/>
-      <circle cx="140" cy="30" r="3" fill="#8fd3e8" opacity=".8"/>
-      <circle cx="30" cy="90" r="2.5" fill="#c98be6" opacity=".8"/>
-    </svg>
-    <h1>电解水：宏观到微观 ⚡</h1>
-    <p>从宏观实验装置一路拉近到水分子内部，看通电后水分子分解、原子重新组合成氢分子与氧分子——「正氧负氢、氢二氧一」不再是口诀，而是看得见的过程。</p>
-    <div class="goal-pills">
-      <span class="goal-pill">装置 → 分子 → 原子 → 气体</span>
-      <span class="goal-pill">5 幕时间轴 · 可暂停变速</span>
-      <span class="goal-pill">体积比 2∶1</span>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2 class="card-title"><svg class="mini-star" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 -46 Q5 -5 46 0 Q5 5 0 46 Q-5 5 -46 0 Q-5 -5 0 -46Z" fill="url(#iridStar)"/></svg>互动动画 · 电解水全过程</h2>
-
-    <!-- ===== 基线动画区（DOM 与脚本逻辑原样保留，仅样式作用域化到 .app） ===== -->
-    <div class="app">
-      <header><h1>电解水 · 宏观到微观</h1><small>装置 → 分子 → 原子 → 气体</small></header>
-      <div class="legend">
-        <span><i style="background:var(--dsh-text)"></i>氢原子 H</span>
-        <span><i style="background:var(--dsh-danger)"></i>氧原子 O</span>
-        <span><i style="background:var(--dsh-accent)"></i>电子 e⁻</span>
-      </div>
-      <canvas id="c" aria-label="电解水宏观到微观动画" role="img"></canvas>
-      <div class="phases" id="ph">
-        <button class="chip" type="button">宏观</button>
-        <button class="chip" type="button">放大</button>
-        <button class="chip" type="button">通电分解</button>
-        <button class="chip" type="button">原子重组</button>
-        <button class="chip" type="button">回宏观</button>
-      </div>
-      <div class="tip" id="tip" aria-live="polite"></div>
-      <div class="sr" id="sr" aria-live="polite"></div>
-      <div class="eq" id="eq">
-        <div class="eqline">
-          <span>2H<sub>2</sub>O</span>
-          <span class="eqsign"><span class="cond">通电</span><span class="lines"></span></span>
-          <span>2H<sub>2</sub>↑ ＋ O<sub>2</sub>↑</span>
+  <main>
+    <section class="module-panel active" id="panel-m0">
+      <div class="hero-banner">
+        <div class="hero-kicker">STARLIGHT CHEMISTRY LAB · GEMINI 娘互动课堂</div>
+        <h1>电解水：从宏观装置到微观粒子</h1>
+        <p>跟着 Gemini 娘一起，把电解水的实验装置拉近到水分子内部：通电后水分子分解成氢原子和氧原子，原子重新组合成氢分子与氧分子，最后回到宏观的 2∶1 收集结果。</p>
+        <div class="hero-pills">
+          <span class="hero-pill">✦ 装置 → 分子 → 原子 → 气体</span>
+          <span class="hero-pill">✦ 五幕时间轴 · 可暂停变速</span>
+          <span class="hero-pill">✦ 体积比 2∶1</span>
         </div>
-        <small>生成氢气与氧气的体积比约为 2∶1（正氧负氢、氢二氧一）</small>
-      </div>
-      <div class="row">
-        <button id="pp">暂停</button>
-        <button class="ghost" id="re">重播</button>
-        <button class="ghost" id="sp">1×</button>
-      </div>
-      <p class="back"><a href="./">← 返回星辉化学实验室</a></p>
-    </div>
-    <p class="card-note">✦ 提示条随阶段实时更新；「通电分解」阶段会展示 Na⁺ / OH⁻ 定向移动（增强导电性）。</p>
-  </section>
-
-  <section class="card companion-card" id="geminiCompanion">
-    <div>
-      <div class="gem-head">
-        <div class="gem-avatar-wrap">
-          <svg viewBox="-60 -62 120 124" aria-hidden="true"><use href="#gemBadge"/></svg>
-          <img class="gem-avatar" src="assets/gemini-avatar.webp" alt="Gemini 娘头像" decoding="async" onerror="this.style.display='none'">
-        </div>
-        <div>
-          <div class="gem-name">Gemini 娘 ✦ 星辉讲解员</div>
-          <div class="gem-tag">四角星猫耳 · 气泡跟随动画阶段实时解说</div>
+        <div class="hero-actions">
+          <button class="btn btn-gold" id="heroStartBtn" type="button">▶ 从第 1 幕开始</button>
+          <a class="btn btn-ghost" href="./">返回专题合集</a>
         </div>
       </div>
-      <div class="gem-bubble" id="gemBubble">欢迎来到星辉化学实验室！我是 Gemini 娘～点上方动画的播放按钮或阶段胶囊切换场景，我会跟着提示条一路讲解 ✦</div>
-    </div>
-    <img class="gem-hero" src="assets/gemini-hero.webp" alt="Gemini 娘立绘（四角星猫耳）" decoding="async" onerror="this.style.display='none'">
-  </section>
-
-  <footer class="footer">
-    <div><b>角色与素材声明</b>：本页使用的「Gemini 娘（四角星猫耳）」为社区同人拟人形象，非 Google 官方 IP。原角色设计：<b>ZipZipPipe（胖次狐）</b>。角色原设及衍生整理遵循 <b>CC BY-NC-SA 4.0</b> 协议，本页仅限课堂教学与个人学习等非商业用途使用，二次分享请保留署名。头像与立绘素材来自仓库 assets/ 目录，页面离线运行、无任何外部网络请求。</div>
-  </footer>
-  <footer class="footer">
-    <div><b>教材与化学规范</b>：内容依据 2024 年义务教育教科书人教版《化学》九年级上册第四单元〈自然界的水〉课题2〈水的组成〉（电解水实验）。化学方程式采用连续无缝长等号、反应条件「通电」标于长等号正上方，气体符号 ↑ 规范标注；结论「正氧负氢、氢二氧一」，H₂ 与 O₂ 体积比约 2∶1。页面与本地 assets 素材共同离线运行，无需联网。</div>
-  </footer>
+      <div class="module-head">
+        <div class="module-kicker">STAGE 0 · ELECTROLYSIS</div>
+        <h2 class="module-title"><svg class="mini-star" viewBox="-50 -50 100 100" width="28" height="28" aria-hidden="true"><path d="M0 -46 Q5 -5 46 0 Q5 5 0 46 Q-5 5 -46 0 Q-5 -5 0 -46Z" fill="url(#iridStar)"/></svg>电解水 · 五幕互动动画</h2>
+        <p class="module-desc">宏观装置 → 放大微观 → 通电分解 → 原子重组 → 缩小回宏观，五幕时间轴可暂停、重播与变速。</p>
+      </div>
+      <div class="card" id="stageCard">
+        <div class="card-title"><svg class="mini-star" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 -46 Q5 -5 46 0 Q5 5 0 46 Q-5 5 -46 0 Q-5 -5 0 -46Z" fill="url(#iridStar)"/></svg>互动实验台 · 点击阶段胶囊或左侧目录切换</div>
+        <div class="app">
+<div class="legend">
+  <span><i style="background:var(--dsh-text)"></i>氢原子 H</span>
+  <span><i style="background:var(--dsh-danger)"></i>氧原子 O</span>
+  <span><i style="background:var(--dsh-accent)"></i>电子 e⁻</span>
 </div>
+<canvas id="c" aria-label="电解水宏观到微观动画" role="img"></canvas>
+<div class="phases" id="ph">
+  <button class="chip" type="button">宏观</button>
+  <button class="chip" type="button">放大</button>
+  <button class="chip" type="button">通电分解</button>
+  <button class="chip" type="button">原子重组</button>
+  <button class="chip" type="button">回宏观</button>
+</div>
+<div class="tip" id="tip" aria-live="polite"></div>
+<div class="sr" id="sr" aria-live="polite"></div>
+<div class="eq" id="eq">
+  <div class="eqline">
+    <span>2H<sub>2</sub>O</span>
+    <span class="eqsign"><span class="cond">通电</span><span class="lines"></span></span>
+    <span>2H<sub>2</sub>↑ ＋ O<sub>2</sub>↑</span>
+  </div>
+  <small>生成氢气与氧气的体积比约为 2∶1（正氧负氢、氢二氧一）</small>
+</div>
+<div class="row">
+  <button id="pp">暂停</button>
+  <button class="ghost" id="re">重播</button>
+  <button class="ghost" id="sp">1×</button>
+</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">✦ 实验要点</div>
+          <p style="margin:4px 0 6px">通电后，<b>阴极</b>产生 H₂，<b>阳极</b>产生 O₂；相同条件下氢气与氧气的体积比约为 <b>2∶1</b>，口诀「正氧负氢、氢二氧一」。</p>
+          <p style="margin:4px 0 0">纯水导电性弱，实验时常加入少量 <b>NaOH</b> 或稀 <b>H₂SO₄</b> 增强导电性；电子只在导线中移动。</p>
+        </div>
+        <div class="card">
+          <div class="card-title">✦ 微观本质</div>
+          <p style="margin:4px 0 6px">化学变化中分子可分、<b>原子不可分</b>：水分子分解成氢原子和氧原子，氢原子结合成氢分子，氧原子结合成氧分子。</p>
+          <p style="margin:4px 0 0">反应前后原子的种类和个数不变，分子种类改变；化学方程式：<b>2H₂O ═通电═ 2H₂↑ ＋ O₂↑</b>（长等号，条件在等号正上方）。</p>
+        </div>
+      </div>
+      <footer class="footer">
+        <div><b>角色与素材声明</b>：本页使用的「Gemini 娘（四角星猫耳）」为社区同人拟人形象，非 Google 官方 IP。原角色设计：<b>ZipZipPipe（胖次狐）</b>。角色原设及衍生整理遵循 <b>CC BY-NC-SA 4.0</b> 协议，本页仅限课堂教学与个人学习等非商业用途使用，二次分享请保留署名。头像与立绘素材来自仓库 assets/ 目录，页面离线运行、无外部网络请求。</div>
+        <div><b>教材与化学规范</b>：内容依据 2024 年义务教育教科书人教版《化学》九年级上册第四单元〈自然界的水〉课题2〈水的组成〉（电解水实验）。化学方程式采用连续无缝长等号、反应条件「通电」标于长等号正上方，气体符号 ↑ 规范标注；结论「正氧负氢、氢二氧一」，H₂ 与 O₂ 体积比约 2∶1。</div>
+      </footer>
+    </section>
+  </main>
+</div>
+<div class="companion-dock" id="companionDock">
+  <div class="bubble-card" id="bubbleCard">
+    <div class="bubble-head">
+      <div class="mood-avatar-wrap"><img class="mood-avatar" id="moodAvatar" src="assets/gemini-avatar.webp" alt="Gemini 娘表情" decoding="async"></div>
+      <div class="mood-who"><div class="mood-name">Gemini 娘</div><div class="mood-tag" id="moodLabel">星辉讲解员 · 陪伴观察</div></div>
+      <button class="bubble-close" id="btnCollapseCompanion" type="button" title="收起讲解员" aria-label="收起 Gemini 娘">✕</button>
+    </div>
+    <div class="bubble-text" id="gemBubble">欢迎来到星辉化学实验室！我是 Gemini 娘～点动画里的播放按钮或左侧目录切换场景，我会跟着提示条一路讲解 ✦</div>
+  </div>
+  <div class="hero-stage"><div class="hero-halo"></div><img class="hero-img" id="companionHero" src="assets/gemini-hero.webp" alt="Gemini 娘立绘（四角星猫耳）" decoding="async"></div>
+</div>
+<button class="companion-mini-fab" id="companionFab" type="button" aria-label="唤出 Gemini 娘"><img src="assets/gemini-avatar.webp" alt=""><span>唤出 Gemini 娘</span></button>
 
+<script>
+try { if (localStorage.getItem('gemini_electrolysis_starlight_v1') === 'light') document.body.classList.add('light-mode'); } catch (e) {}
+</script>
 <script>
 (function(){
   const c = document.getElementById('c'), g = c.getContext('2d');
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
   const lerp = (a,b,k) => a + (b-a)*k;
@@ -379,7 +446,8 @@ a.btn { text-decoration:none; }
   }
   function text(s,x,y,size,color,align,baseline,weight) {
     g.fillStyle = color;
-    g.font = `${weight||500} ${size}px ${col.font}`;
+    const fscale = Math.max(1, W / 360);
+    g.font = `${weight||500} ${size * fscale}px ${col.font}`;
     g.textAlign = align || 'center';
     g.textBaseline = baseline || 'middle';
     g.fillText(s,x,y);
@@ -793,6 +861,7 @@ a.btn { text-decoration:none; }
     if (chip !== lastChip) {
       chips.forEach((el,k) => el.classList.toggle('on', k === chip));
       lastChip = chip;
+      try { document.dispatchEvent(new CustomEvent('electrolysis-stage', { detail: { chip } })); } catch (e) {}
     }
     const tip = tipFor(info);
     if (tip !== lastTip) { tipEl.textContent = tip; lastTip = tip; }
@@ -828,50 +897,102 @@ a.btn { text-decoration:none; }
     W = r.width; H = r.height; sizes(); needsDraw = true;
   }
   new ResizeObserver(() => { fit(); draw(); updateUI(); }).observe(c);
-  const st = document.querySelector('style[data-dsh-app]');
-  if (st) new MutationObserver(() => { theme(); needsDraw = true; }).observe(st, { childList:true, characterData:true, subtree:true });
+  new MutationObserver(() => { theme(); needsDraw = true; }).observe(document.body, { attributes:true, attributeFilter:['class'] });
 
   theme(); fit(); draw(); updateUI();
   if (!document.hidden) startLoop();
 })();
 </script>
 <script>
-/* ===== 主题切换 + Gemini 娘讲解员伴侣脚本（不改动上方基线动画脚本） ===== */
+
 (function(){
   'use strict';
-  // 画布主题变量：写入 <style data-dsh-app> 后，基线动画脚本内的 MutationObserver
-  // 会触发 theme() 重读 CSS 变量并置 needsDraw，Canvas 随主题切换自动重绘。
-  var DARK_VARS = ':root{--dsh-text:#f2efff;--dsh-text-2:#d8d3fa;--dsh-text-3:#aaa4d8;--dsh-surface:#15183f;--dsh-accent:#8fd3e8;--dsh-on-accent:#0b1024;--dsh-border:#3b3f7a;--dsh-success:#6ef0c8;--dsh-warning:#f3cb6b;--dsh-danger:#ff7a86;}';
-  var LIGHT_VARS = ':root{--dsh-text:#2a2a62;--dsh-text-2:#383673;--dsh-text-3:#6b66a3;--dsh-surface:#fffdf8;--dsh-accent:#0f7f9e;--dsh-on-accent:#fffdf8;--dsh-border:rgba(123,111,224,.4);--dsh-success:#0d8a67;--dsh-warning:#b46400;--dsh-danger:#c93b5c;}';
-  var themeVarsEl = document.getElementById('geminiThemeVars');
+  var THEME_KEY = 'gemini_electrolysis_starlight_v1';
   var btnTheme = document.getElementById('btnTheme');
-  function applyTheme(name) {
-    var bright = name === 'bright';
-    document.documentElement.setAttribute('data-theme', bright ? 'bright' : 'dark');
-    if (themeVarsEl) themeVarsEl.textContent = bright ? LIGHT_VARS : DARK_VARS;
-    if (btnTheme) {
-      btnTheme.textContent = bright ? '🌙 星辉暗夜' : '☀️ 明亮课堂';
-      btnTheme.title = bright ? '切换到星辉暗夜（深色投影）模式' : '切换到明亮课堂（浅色投影）模式';
-    }
-    try { localStorage.setItem('gemini_electrolysis_starlight_v1', bright ? 'bright' : 'dark'); } catch (e) {}
-  }
-  if (btnTheme) btnTheme.addEventListener('click', function () {
-    applyTheme(document.documentElement.getAttribute('data-theme') === 'bright' ? 'dark' : 'bright');
-  });
-  var saved = 'dark';
-  try { saved = localStorage.getItem('gemini_electrolysis_starlight_v1') || 'dark'; } catch (e) {}
-  applyTheme(saved === 'bright' ? 'bright' : 'dark');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#ph .chip'));
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+  var progressText = document.getElementById('stageProgressText');
+  var progressBar = document.getElementById('stageProgressBar');
+  var current = 0;
 
-  // 讲解员气泡：镜像动画提示条（#tip）内容，随阶段实时联动
-  var tipEl = document.getElementById('tip');
-  var bubbleEl = document.getElementById('gemBubble');
+  function setTheme(light, persist) {
+    document.body.classList.toggle('light-mode', !!light);
+    if (btnTheme) {
+      btnTheme.textContent = light ? '✦ 星辉暗夜' : '🌙 明亮课堂';
+      btnTheme.classList.toggle('on', !!light);
+      btnTheme.setAttribute('aria-pressed', light ? 'true' : 'false');
+    }
+    if (persist) { try { localStorage.setItem(THEME_KEY, light ? 'light' : 'dark'); } catch (e) {} }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+  setTheme(saved === 'light', false);
+  if (btnTheme) btnTheme.addEventListener('click', function(){
+    setTheme(!document.body.classList.contains('light-mode'), true);
+  });
+
+  function setStage(k) {
+    current = k;
+    navItems.forEach(function(el){ el.classList.toggle('active', Number(el.getAttribute('data-chip')) === k); });
+    if (progressText) progressText.textContent = '阶段进度：' + (k + 1) + ' / 5';
+    if (progressBar) progressBar.style.width = ((k + 1) / 5 * 100) + '%';
+  }
+  function jumpTo(k) {
+    if (!chips[k]) return;
+    chips[k].click();
+    setStage(k);
+    document.body.classList.remove('nav-open');
+    try { document.getElementById('stageCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  navItems.forEach(function(el){ el.addEventListener('click', function(){ jumpTo(Number(el.getAttribute('data-chip'))); }); });
+  document.addEventListener('electrolysis-stage', function(e){ if (e.detail && typeof e.detail.chip === 'number') setStage(e.detail.chip); });
+  function activeChip() { var i = chips.findIndex(function(el){ return el.classList.contains('on'); }); return i < 0 ? current : i; }
+  var btnPrev = document.getElementById('btnPrev'), btnNext = document.getElementById('btnNext');
+  if (btnPrev) btnPrev.addEventListener('click', function(){ jumpTo((activeChip() + 4) % 5); });
+  if (btnNext) btnNext.addEventListener('click', function(){ jumpTo((activeChip() + 1) % 5); });
+  var heroStart = document.getElementById('heroStartBtn');
+  if (heroStart) heroStart.addEventListener('click', function(){
+    var re = document.getElementById('re'); if (re) re.click();
+    document.body.classList.remove('nav-open');
+    try { document.getElementById('stageCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  });
+  var btnReplay = document.getElementById('btnReplay');
+  if (btnReplay) btnReplay.addEventListener('click', heroStart ? function(){ heroStart.click(); } : function(){});
+  var btnFull = document.getElementById('btnFullscreen');
+  if (btnFull) btnFull.addEventListener('click', function(){
+    try {
+      if (document.fullscreenElement) { document.exitFullscreen(); }
+      else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+    } catch (e) {}
+  });
+  var menuFab = document.getElementById('menuFab');
+  if (menuFab) menuFab.addEventListener('click', function(){ document.body.classList.toggle('nav-open'); });
+  var menuClose = document.getElementById('menuClose');
+  if (menuClose) menuClose.addEventListener('click', function(){ document.body.classList.remove('nav-open'); });
+  var navScrim = document.getElementById('navScrim');
+  if (navScrim) navScrim.addEventListener('click', function(){ document.body.classList.remove('nav-open'); });
+
+  // Gemini 娘讲解员
+  var dock = document.getElementById('companionDock');
+  var btnCollapse = document.getElementById('btnCollapseCompanion');
+  var fab = document.getElementById('companionFab');
+  if (dock && window.innerWidth < 1000) dock.classList.add('collapsed');
+  if (btnCollapse && dock) btnCollapse.addEventListener('click', function(){ dock.classList.add('collapsed'); });
+  if (fab && dock) fab.addEventListener('click', function(){ dock.classList.remove('collapsed'); });
+  var hero = document.getElementById('companionHero');
+  if (hero) hero.addEventListener('click', function(){
+    hero.classList.remove('anim-happy'); void hero.offsetWidth; hero.classList.add('anim-happy');
+    setTimeout(function(){ hero.classList.remove('anim-happy'); }, 800);
+  });
+  var tipEl = document.getElementById('tip'), bubbleEl = document.getElementById('gemBubble');
   if (tipEl && bubbleEl) {
-    new MutationObserver(function () {
+    new MutationObserver(function(){
       var t = (tipEl.textContent || '').trim();
       if (t) bubbleEl.textContent = '✦ ' + t;
     }).observe(tipEl, { childList:true, characterData:true, subtree:true });
   }
 })();
+
 </script>
 </body>
 </html>
