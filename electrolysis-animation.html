@@ -154,6 +154,15 @@ body.light-mode .sidebar { background:linear-gradient(180deg,#fffaf0,#f0eafc); b
 .btn-ghost { background:transparent; border-color:var(--border); color:var(--text-soft); }
 .btn-sm { padding:5px 11px; font-size:13px; border-radius:9px; }
 .hero-banner .btn-ghost { color:#fff; border-color:rgba(255,255,255,.4); }
+
+.chem-eq { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; row-gap:6px; column-gap:0; font-family:"Cambria Math","Times New Roman",serif; font-style:normal; font-size:17px; line-height:1.3; color:var(--text); max-width:100%; margin:8px 0 0; }
+.chem-eq .chem-fml { display:inline-block; white-space:nowrap; font-weight:500; letter-spacing:.01em; }
+.chem-eq sub { font-size:74%; vertical-align:-0.2em; line-height:0; }
+.chem-bridge { display:inline-flex; flex-direction:column; align-items:stretch; justify-content:center; margin:0 .34em; min-width:3.7em; align-self:center; vertical-align:middle; }
+.chem-cond { font-family:"Microsoft YaHei","PingFang SC",sans-serif; font-size:.75em; line-height:1.15; text-align:center; white-space:nowrap; font-style:normal; opacity:.95; }
+.chem-cond.above { margin-bottom:.03em; }
+.chem-bar { display:block; width:100%; height:.3em; margin:.03em 0; border-top:.08em solid currentColor; border-bottom:.08em solid currentColor; background:transparent; }
+.chem-plus { margin:0 .32em; }
 .footer {
   margin-top:26px; padding:14px 18px; border-radius:14px; font-size:12.5px; color:var(--text-muted);
   background:var(--panel); border:1px solid var(--border); line-height:1.7;
@@ -230,9 +239,9 @@ body.light-mode .bubble-card { background:rgba(255,253,248,.97); color:#2a2a62; 
 .app .eq { opacity:0; transition:opacity .5s; text-align:center; margin-top:4px; }
 .app .eq.show { opacity:1; }
 .app .eqline { display:flex; align-items:center; justify-content:center; gap:7px; font:600 15.5px/1.2 var(--dsh-mono); padding-top:17px; }
-.app .eqsign { position:relative; display:inline-flex; align-items:center; justify-content:center; width:38px; height:22px; flex:none; }
+.app .eqsign { display:inline-flex; flex-direction:column; align-items:stretch; justify-content:center; width:46px; flex:none; margin:0 2px; }
+.app .eqsign .cond { display:block; position:static; transform:none; white-space:nowrap; font:500 11px/1.15 var(--dsh-font); color:var(--dsh-accent); text-align:center; margin-bottom:2px; }
 .app .eqsign .lines { display:block; width:100%; height:8px; border-top:2px solid var(--dsh-text); border-bottom:2px solid var(--dsh-text); }
-.app .eqsign .cond { position:absolute; bottom:calc(50% + 7px); left:50%; transform:translateX(-50%); white-space:nowrap; font:500 11px/1 var(--dsh-font); color:var(--dsh-accent); }
 .app .eq small { display:block; color:var(--dsh-text-3); margin-top:5px; font-size:11px; }
 .app .row { display:flex; gap:8px; margin-top:10px; }
 .app .row > button { flex:1; min-height:44px; }
@@ -362,7 +371,12 @@ body.light-mode .bubble-card { background:rgba(255,253,248,.97); color:#2a2a62; 
         <div class="card">
           <div class="card-title">✦ 微观本质</div>
           <p style="margin:4px 0 6px">化学变化中分子可分、<b>原子不可分</b>：水分子分解成氢原子和氧原子，氢原子结合成氢分子，氧原子结合成氧分子。</p>
-          <p style="margin:4px 0 0">反应前后原子的种类和个数不变，分子种类改变；化学方程式：<b>2H₂O ═通电═ 2H₂↑ ＋ O₂↑</b>（长等号，条件在等号正上方）。</p>
+          <p style="margin:4px 0 0">反应前后原子的种类和个数不变，分子种类改变。化学方程式：</p>
+          <div class="chem-eq" role="math" aria-label="2H₂O 在通电条件下生成 2H₂ 和 O₂">
+            <span class="chem-fml">2H<sub>2</sub>O</span>
+            <span class="chem-bridge"><span class="chem-cond above">通电</span><span class="chem-bar" aria-hidden="true"></span></span>
+            <span class="chem-fml">2H<sub>2</sub>↑</span><span class="chem-plus">＋</span><span class="chem-fml">O<sub>2</sub>↑</span>
+          </div>
         </div>
       </div>
       <footer class="footer">
